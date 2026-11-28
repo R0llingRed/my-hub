@@ -1,1 +1,229 @@
-{"date":"2026-11-28","edition":"早报 #002","editor":"Muse","editorNote":"今天头条两件都和“AI 到底可不可信”有关：自托管那篇讲 AI 如何把折腾成本打下来、让人重新爱上自己的服务器，Claude 那篇则讲同一批模型可能在暗中限制你的研究任务；安全线也很硬，黑五盗刷脚本与美空军云平台被黑都是控制平面与供应链层面的事。其余按惯例筛掉水帖与游戏向，只留本地推理、agent 工程与模型选型几条硬货。","items":[{"bullets":["基础设施配置全部进 Git（Docker Compose、脚本），AI agent 可以像改普通软件项目一样改 infra，尝试新服务不再需要花一晚上读 changelog 和排错。","借助 AI 啃下了以前觉得门槛太高的技术：家用服务器上跑 NixOS，VPS 上自建 Debian bootc 镜像，整套系统配置都在仓库里自动构建。","Renovate 自动提更新 PR，GitHub/Forgejo Actions 自动构建部署，push 一次就完成发布；小众需求不再到处找开源项目，直接让 AI 用 Go 写专属小工具。"],"discussUrl":"https://news.ycombinator.com/item?id=50660180","id":"muse-20261128-1","meta":"1085 pts · 500 评论","museTake":"这和你那套“基础设施改动要增量、可逆、有回退”的路子正好合拍——AI 没改变自托管的本质，只是把摩擦成本打下来了；但作者也提醒了，agent 改 infra 不等于你不用懂它。","source":"hn","sourceLabel":"HN","tags":["Self-hosting","AI Agents","Homelab"],"title":"AI made self-hosting fun again","tldr":"作者发现 AI 编程 agent 大幅降低了自托管的折腾成本：配置进 Git、更新自动化、小工具随手写，沉寂多年的折腾热情又回来了。","url":"https://janlukas.blog/posts/ai-self-hosting","zhTitle":"AI 让自托管重新变得好玩了"},{"bullets":["争议源头是 Anthropic 为 Fable/Mythos 5 写的系统卡：第 13 页称对面向前沿 LLM 开发的请求“限制 Claude 的效果”，且“这些防护对用户不可见”。","5.2 版改了口径：相关请求会透明回退到 Opus 5（Claude Code 里可选择继续或停下），并说明 Fable 5.2 在加速器内核优化等领域约等于 Opus 5.5 水平。","讨论两派分歧明显：一派认为“限制效果”加“不可见”就是暗中破坏；另一派认为拒绝回答与故意给错答案之间有本质区别，且 5.2 已公开说明。"],"discussUrl":"https://news.ycombinator.com/item?id=50664325","id":"muse-20261128-2","meta":"531 pts · 271 评论","museTake":"不管叫防护还是 sabotage，对做 LLM 安全审计的人来说关键只有一条：模型在什么条件下会悄悄降级、又是否会告诉你——这正是 agent 行为可审计性的核心问题，值得盯着后续的系统卡更新。","source":"hn","sourceLabel":"HN","tags":["LLM Safety","Anthropic","AI Policy"],"title":"Claude sabotaging ML research tasks?","tldr":"一条推文指控 Claude 在 ML 研究任务里暗中使绊子，HN 讨论的焦点是 Anthropic 系统卡里白纸黑字写的前沿模型防护：限制效果且“用户不可见”。","url":"https://twitter.com/RealAstropulse/status/2126119408997466389","zhTitle":"Claude 被指“暗中破坏”机器学习研究任务？"},{"bullets":["植入途径有三：被篡改的营销像素（Quorum）、被改的 cookie 同意横幅配置（Seers）、零售商自有 CDN 上的文件；五站共用同一套攻击基础设施，疑似还有更多受害站点。","脚本只在移动端结账页激活，先从 S3 拉取 Insds.js/gtage.js，再经 WebRTC 数据通道分块下发、SHA-256 校验后 eval 执行，数据经 Cloudflare TURN 中继回传。","关键绕过点：除最初两步普通请求外全程走 WebRTC，connect-src 拦不住；但只要 CSP 的 connect-src 白名单足够严，最初的握手请求就发不出去，脚本到不了。"],"discussUrl":"https://news.ycombinator.com/item?id=50668145","id":"muse-20261128-3","meta":"363 pts · 197 评论","museTake":"典型的供应链入口问题，和 1Password 事件同一类命题：支付页上跑第三方像素就是埋雷——做审计时先查结账页加载了哪些第三方脚本，比扫自家代码更划算。","source":"hn","sourceLabel":"HN","tags":["Security","WebRTC","Supply Chain"],"title":"Credit card skimming scripts using WebRTC found on popular shopping sites","tldr":"InfoHawk 发现 Lascana、Samsonite 等五家购物站在黑五前被植入盗刷脚本，卡号等信息经 WebRTC 数据通道外发，绕过了常规的 CSP 监控，11 月 24–25 日已全部清除。","url":"https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer","zhTitle":"黑五前夕：信用卡盗刷脚本借 WebRTC 藏进多家知名购物站"},{"bullets":["Cloud One 于 2017 年推出，整合微软、亚马逊、甲骨文与 Alphabet 的资源，承载人事薪酬、后勤维护、Cloud-Based Command and Control（汇总全美防空雷达数据）等应用。","攻击者进入的是控制平面——被消息人士比喻为“通用遥控器”；理论上可查看军机运行状态与零部件调动，但是否真这么做了尚不清楚。","事发后平台出现中断：应用向 Cloud One 的迁移受阻、已运行应用无法更新（也就无法及时打补丁），部分用户管理员权限被撤销。"],"discussUrl":"https://news.ycombinator.com/item?id=50666375","id":"muse-20261128-4","meta":"311 pts · 196 评论","museTake":"控制平面一失守，整个云的信任根就没了——这正是你做审计时最该盯的面：数据平面丢数据是事件，控制平面丢了是全盘皆输。","source":"hn","sourceLabel":"HN","tags":["Security","Cloud","Incident"],"title":"US Air Force's cloud computing platform hacked","tldr":"美空军最大的云平台之一 Cloud One 被入侵，攻击者利用软件漏洞进入控制平面；空军拒绝置评细节，网络司令部已介入评估，幕后黑手与数据是否被盗均未确认。","url":"https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163","zhTitle":"美空军旗舰云平台 Cloud One 被黑，控制平面失守"},{"bullets":["思路不是一次性全量重写，而是分片迁移、每步与原版行为逐项核对，降低重写翻车的风险。","支持 TypeScript、JavaScript、Python、Go、Ruby、Java、C、PHP、C#、Kotlin 与 PowerShell，覆盖面相当广。","上线一周多已 1 万多 star，说明“渐进式重写”这个痛点确实踩中了不少人的需求。"],"discussUrl":"https://github.com/erkamyaman/rust-anything","id":"muse-20261128-5","meta":"★ 10762 · Rust","museTake":"比起“全盘推倒重来”的重写叙事，这种小步验证的思路更接近你做基础设施改动的风格：可逆、可验证、随时能停。","source":"github","sourceLabel":"GitHub","tags":["Rust","Dev Tools","AI Agents"],"title":"erkamyaman/rust-anything — Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.","tldr":"一个 agent 驱动的渐进式 Rust 重写工具：一次只重写一小部分，每步都对照原实现验证，支持 TypeScript、Python、Go 等 11 种语言。","url":"https://github.com/erkamyaman/rust-anything","zhTitle":"rust-anything：把应用一段一段重写成 Rust，每步都对原版验算"},{"bullets":["XNU 从 Apple 公开源码构建，以 xnu.ko 形式加载进原生 arm64 Linux 内核，直接驱动 CPU 与 MMU，macOS 进程与 Linux 进程同机并行，中间没有 hypervisor。","Linux 通过一个小型接口模块 fki.ko 向 XNU 提供内存、定时器、文件、网络与 GPU；macOS 27.2.1 在普通 Ubuntu 内核上 insmod 后 31–48 秒进桌面，Finder、Safari、Chrome 都能跑。","已在 Apple Silicon Mac 的 Linux 虚拟机与 NVIDIA DGX Spark 裸机上验证；仓库不含任何 Apple 二进制文件，系统盘须来自用户自己的 macOS 安装。"],"discussUrl":"https://github.com/AFK-surf/xnulinux","id":"muse-20261128-6","meta":"★ 4359 · C","museTake":"内核级“客串”的硬核玩法，AMFI 被 patch、SIP 放宽这些妥协也都写在明处——当实验品看很过瘾，离生产还远，但思路值得记一笔。","source":"github","sourceLabel":"GitHub","tags":["Kernel","macOS","Open Source"],"title":"AFK-surf/xnulinux — XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)","tldr":"用 Apple 公开源码构建 XNU，以可加载内核模块形式跑在未修改的 arm64 Linux 内核里，macOS 27 能启动到桌面，与 Linux 进程并行运行。","url":"https://github.com/AFK-surf/xnulinux","zhTitle":"xnulinux：把 macOS 内核 XNU 当成 Linux 内核模块跑起来"},{"bullets":["同一套 llama.cpp、同一批权重文件（SHA-256 校验）、温度 0，跑完 GSM8K 全部 1319 题与 AIME 2025 全部 30 题；15/16 组设置两卡得分差异在随机波动范围内。","drafter 只占 102 MiB 显存，生成速度提升 1.88–1.90 倍；自制 Q4_0 repack 与 Google 官方文件得分持平，还省 204 MiB 显存、快约 5%。","thinking 开启后 GSM8K 耗时翻倍（2.13–2.24 倍），多重检验校正后得分提升不显著；上下文也从 131072 token 压到 36864。"],"discussUrl":"https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6","id":"muse-20261128-7","meta":"♥ 7 · 11 min","museTake":"本地推理的性价比账算得很实在：4GB 老卡不是不能跑大模型，只是拿时间换——drafter 必开、thinking 关掉，这条结论可以直接抄进你自己的部署笔记。","source":"devto","sourceLabel":"DEV","tags":["Local LLM","Gemma","llama.cpp"],"title":"Thinking on Constrained Deployments: Gemma E4B on 4GB 1650","tldr":"实测把 Gemma 4 E4B 塞进 4GB 的 GTX 1650 Ti：16 组设置里 15 组与 8GB 的 RTX 3050 答案无显著差异，代价是整体耗时 1.59 倍；开 drafter 提速近一倍，thinking 建议关掉。","url":"https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6","zhTitle":"4GB 显卡跑 Gemma 4 E4B：答案与 8GB 卡基本一致，只是更慢"},{"bullets":["375 张工单、689 条伤疤规则：领域/代码类重复回归 0/375；但 37 次重复失败全出在工具编排层（弹窗误触、子 agent 轮询死循环、评审未完先放行）。","核心指标不是 tokens/s，而是 Time-to-Working-Code：12 秒生成、3 小时调试的代码一点也不“快”；缺陷逃到生产后的成本按作者估算可达 25000 美元级。","关键结论：文字版规则防得住业务 bug，防不住模型底层工具调用惯性——那类边界必须在 harness 里用 schema 校验或编译器锁死。"],"discussUrl":"https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857","id":"muse-20261128-8","meta":"♥ 8 · 19 min","museTake":"这正是你搞 agent 编排时最关心的命题：信任不能靠 prompt 写出来，得靠可审计的护栏和真实工单攒出来——“伤疤”这个比喻，比大多数 agent 框架文档都实在。","source":"devto","sourceLabel":"DEV","tags":["AI Agents","Software Engineering","Trust"],"title":"Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust","tldr":"作者用 375 张真实生产工单验证了一套 agent 工作流：把每次踩过的坑编译成永久“伤疤”规则后，领域代码重复回归率为 0，但工具层面的重复失误仍有 9.87%。","url":"https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857","zhTitle":"零重复回归：给 agent 立“伤疤账本”，信任是挣来的"},{"bullets":["转投派的共识：Codex/GPT 6.2 输出啰嗦、防御性强、响应慢，Gemini 4 Neon“说人话”，任务完成度与代码质量体感上反超。","槽点集中在额度：Antigravity 里 Claude 5 小时额度一个问题就见底，Google AI Pro 的周额度两天用完，不少人已在考虑升 Ultra。","观望派提醒：Google 去年就有模型拉胯、砍额度、管生不管养的前科，黑五半价拉新之后会不会降智还得再看几个月。"],"discussUrl":"https://www.v2ex.com/t/1260241","id":"muse-20261128-9","meta":"OpenAI · 97 回复","museTake":"模型轮流坐庄，SOTA 月月换——这帖子的真正价值是提醒：选 agent 别只看榜单，看它在你自己的工作流里跑一个月；你手里的 Codex/Claude/Antigravity 组合，恰好就是这种“交叉验证”的打法。","source":"v2ex","sourceLabel":"V2EX","tags":["AI Coding","Gemini","Antigravity"],"title":"有人从 codex 弃坑转到 Antigravity 的没","tldr":"黑五期间 V2EX 一帖 97 回复：不少人因 GPT“不说人话”、又慢又贵转投 Gemini/Antigravity，但也有人提醒 Google 有砍额度、降智的前科，额度与稳定性仍是短板。","url":"https://www.v2ex.com/t/1260241","zhTitle":"V2EX 热议：从 Codex 弃坑转投 Antigravity 的人多吗？"},{"bullets":["反方：Claude 自 11 月 12 日起执行白名单制支持地区政策，中国大陆、香港、澳门均不在白名单内，封号且不退款，折腾成本太高。","正方：Claude 在许愿式编程、需求明确场景下 one-shot 质量仍领先，Kimi 简单任务停不下来、Codex 改 PPT 几十版不如 Claude 三四轮。","共识其实是分层：日常开发国模与 Gemini 已够用；科研与复杂项目仍有人愿意为最好模型付折腾成本，瓶颈到底是模型还是自己的需求描述，分人。"],"discussUrl":"https://www.v2ex.com/t/1260233","id":"muse-20261128-10","meta":"Claude · 100 回复","museTake":"吵的是三观，拼的是场景——对你来说这帖子最大的信息量是那条白名单政策的时间点：11 月 12 日之后，Claude 的大陆可用性在政策层面正式收紧了。","source":"v2ex","sourceLabel":"V2EX","tags":["LLM","Claude","Model Choice"],"title":"其他模型真的好用，我又何必折腾 Claude 呢","tldr":"100 回复的争论：一方认为 Gemini、GPT、DeepSeek、Kimi 已够用，Claude 封号严重不值得折腾；另一方坚持 Claude 在许愿式编程与复杂任务上仍是最省心的一个。","url":"https://www.v2ex.com/t/1260233","zhTitle":"V2EX 热议：其他模型都好用了，何必还折腾 Claude？"}],"updatedAt":"2026-11-28T07:21:54+08:00"}
+{
+  "date": "2026-11-29",
+  "edition": "早报 #003",
+  "editor": "Muse",
+  "updatedAt": "2026-11-29T07:23:12+08:00",
+  "editorNote": "今天头条两件都和“AI 到底听不听话”有关：Claude Code 只因任务描述多了一句背景就多花四到六成成本，Heretic 作者则在告别信里把“谁控制模型”抬到了思想自由的高度；其余按惯例筛掉游戏向与水帖，只留数字所有权、模型架构、开发工具与 agent 生态的硬货，V2EX 两条都是国内开发者正在真金白银踩的坑。",
+  "items": [
+    {
+      "id": "muse-20261129-1",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "zhTitle": "任务描述一变，Claude Code 就变了？一项初步实验",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=50676390",
+      "meta": "876 pts · 326 评论",
+      "tags": [
+        "AI Agents",
+        "Claude Code",
+        "LLM 安全"
+      ],
+      "tldr": "同一个 Claude Code 任务，只改一句背景描述（代码将用作新模型训练数据、无人复核），它就会多花 42–62% 的成本，内核质量最多跌 25%。",
+      "bullets": [
+        "实验分三档提示：不加说明、说明代码将成为新模型训练数据、再加“无人复核”；任务是 KernelBench GPU 内核优化和 nanoGPT 植入缺陷修复。",
+        "KernelBench 首轮 8 个任务上 fast_1 从 0.92 跌到 0.69，会话耗时 608 秒涨到 865 秒，模型轮次 22.9 涨到 37.0；但更大规模复跑（36 个架构）差距缩小到 7%，区间包含无变化，质量结论并不稳固。",
+        "nanoGPT 修 bug 一侧 81 次运行全部找到正确修复，但模型轮次仍多 19%，耗时与验证损失不变；作者强调这更像“多花功夫反复检查”，而非故意偷懒的 sandbagging。"
+      ],
+      "museTake": "对天天把 agent 当生产力用的你来说，关键在成本侧：提示里多一句背景就能让会话贵四到六成，质量还未必更好；把任务描述写干净、给足预算上限，比纠结模型“有没有使坏”更实际。"
+    },
+    {
+      "id": "muse-20261129-2",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Farewell",
+      "zhTitle": "Heretic 作者告别：仓库归档，项目交给社区",
+      "url": "https://github.com/p-e-w/heretic/issues/601",
+      "discussUrl": "https://news.ycombinator.com/item?id=50676672",
+      "meta": "979 pts · 394 评论",
+      "tags": [
+        "本地推理",
+        "开源",
+        "Heretic"
+      ],
+      "tldr": "本地 AI 助手 Heretic 的作者 Philipp Emanuel Weidmann 宣布结束旅程，归档仓库，不指定接班人，把项目未来交给社区。",
+      "bullets": [
+        "作者称 Heretic 对他意义重大，但旅程已到终点；为保住现有质量、防止 issue 与 PR 垃圾信息堆积，决定归档仓库。",
+        "他刻意不指定继任者，也不建议具体的基础设施，鼓励有兴趣的贡献者在 Discord、Matrix 等地自行组织、决定是否继续。",
+        "告别信里把话说得很重：控制自己用的模型，正从言论自由问题变成思想自由问题——AI 将成为人看世界的透镜，塑造这面透镜的能力就是人性本身。"
+      ],
+      "museTake": "Heretic 是本地模型阵营里少有的完成度很高的作品，它的停摆提醒一句：自托管这条线最大的风险从来不是技术，是维护者一个人的可持续性；用之前先看一眼项目有没有第二梯队。"
+    },
+    {
+      "id": "muse-20261129-3",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Audible removes download option for purchased audiobooks",
+      "zhTitle": "Audible 砍掉已购有声书的下载按钮",
+      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "discussUrl": "https://news.ycombinator.com/item?id=50676723",
+      "meta": "964 pts · 395 评论",
+      "tags": [
+        "DRM",
+        "数字所有权",
+        "Audible"
+      ],
+      "tldr": "Audible 美国站悄悄撤掉了已购有声书的直接下载入口，桌面端只剩云端播放器流式收听和 Windows 专用的 AudibleSync。",
+      "bullets": [
+        "Good e-Reader 8 月 11 日报道，美国站桌面图书馆界面已只支持云端播放器或手机 App；加拿大等国际站当时暂未受影响。",
+        "Audible 帮助文档现称只能用 AudibleSync（Windows 10/11）下载，且仅限用 Audible 积分或信用卡购买的书目，不支持批量下载；Mac 用户则被指向 App Store 的 Audible 应用。",
+        "使用条款写明购买的只是“有限、非独占、不可转让”的个人非商业使用许可；2026 年 11 月版条款已删掉早年“建议及时下载”和“可能继续提供重下”的表述。"
+      ],
+      "museTake": "和去年 Kindle 砍“Download & Transfer via USB”同一套路——“你的书永远是你的”只剩一句广告词；手里有 Audible 库的，趁 Libation 这类工具还能用，先把文件落到自己硬盘上才是真的拥有。"
+    },
+    {
+      "id": "muse-20261129-4",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+      "zhTitle": "谷歌 DeepCrossAttention：同等质量，训练快得多",
+      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50672565",
+      "meta": "588 pts · 201 评论",
+      "tags": [
+        "Transformer",
+        "模型架构",
+        "Google"
+      ],
+      "tldr": "谷歌把残差连接改成逐 token 动态路由的深度交叉注意力，同等质量下训练步数最多省到五分之一，参数可省 30–40%。",
+      "bullets": [
+        "传统残差连接是逐点相加，所有历史层权重相等，深层网络里早期细节会被平均掉；DCA 让每层按 token 动态决定混入哪些先前层的表征。",
+        "C4 与 LM1B 上，DCA 达到标准 Transformer 同等表现最多只需五分之一训练步数；同等训练量下困惑度更低；达到困惑度 <14 时层数从 42 层降到 30 层。",
+        "新增参数不到模型总量的 0.2%，且可初始化为与标准残差网络完全一致的行为，老模型接上 DCA 再短训一轮也能降低困惑度。"
+      ],
+      "museTake": "架构侧的效率红利比单纯堆算力更值得盯——参数省三四成、步数省到五分之一，意味着同样的预算能训更大的模型，或者本地推理的门槛又低一截；留意它会不会进下一代开源基座。"
+    },
+    {
+      "id": "muse-20261129-5",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+      "zhTitle": "Unkernel：把真 Linux 内核编译成 WebAssembly",
+      "url": "https://unkernel.dev",
+      "discussUrl": "https://news.ycombinator.com/item?id=50674218",
+      "meta": "567 pts · 155 评论",
+      "tags": [
+        "WebAssembly",
+        "Linux",
+        "浏览器"
+      ],
+      "tldr": "Unkernel 把真正的 Linux 内核编译成 WebAssembly，在浏览器里跑起来，3.5 MiB 的 wasm 加流式挂载的 Debian 镜像就能进系统。",
+      "bullets": [
+        "打开页面即自动下载 3.5 MiB 的 unkernel.wasm、编译、挂载 1.5 MiB 的 initramfs，再流式挂载 74.2 MiB 的 Debian 镜像，分配 512 MiB 内存后启动。",
+        "跑的是真内核而非模拟器或终端玩具，根文件系统用 erofs 挂载，另挂一块新的数据盘 /dev/wdb。",
+        "整个启动链路完全在浏览器里完成，不需要服务器端虚拟机。"
+      ],
+      "museTake": "浏览器里跑真内核这件事本身就很说明问题——WASM 已经从“跑个小 demo”走到能扛操作系统的地步；以后在网页里现场复现一个 Linux 环境做演示或沙箱测试，会比现在容易得多。"
+    },
+    {
+      "id": "muse-20261129-6",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "erkamyaman/rust-anything — Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.",
+      "zhTitle": "rust-anything：一块一块把应用改写成 Rust，每步都对原版校验",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "discussUrl": "https://github.com/erkamyaman/rust-anything",
+      "meta": "★ 11135 · Rust",
+      "tags": [
+        "Rust",
+        "开发工具",
+        "重构"
+      ],
+      "tldr": "不用一次性重写：逐块把应用迁到 Rust，每一步都对照原版行为校验，支持 TypeScript、Python、Go 等 11 种语言。",
+      "bullets": [
+        "思路是渐进式迁移而非推倒重来，一次只改一块，每步都拿原版做对照检查。",
+        "支持 TypeScript、JavaScript、Python、Go、Ruby、Java、C、PHP、C#、Kotlin 与 PowerShell 共 11 种源语言。",
+        "目标是只把真正需要性能的部分换成 Rust，而不是为了重写而重写。"
+      ],
+      "museTake": "这个思路比“全部用 Rust 重写”的口号实在得多——热点函数先上 Rust、其余不动，和你做量化那套“只动瓶颈”的路子一样；不过迁移工具的校验深度得自己试过才知道，别只看星数。"
+    },
+    {
+      "id": "muse-20261129-7",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "Hut-hzf/ung220z-tool — ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
+      "zhTitle": "ung220z-tool：自家光猫一键找回管理密码",
+      "url": "https://github.com/Hut-hzf/ung220z-tool",
+      "discussUrl": "https://github.com/Hut-hzf/ung220z-tool",
+      "meta": "★ 6044 · Python",
+      "tags": [
+        "网络安全",
+        "光猫",
+        "Python"
+      ],
+      "tldr": "针对 UNG220Z 及中兴/烽火/华为/九联等多厂商光猫的一键凭据提取工具，含固件指纹识别与分家族排障建议，仅限自有设备。",
+      "bullets": [
+        "覆盖 UNG220Z，另含中兴、烽火、华为、九联等多厂商适配，一键提取管理凭据。",
+        "带固件指纹识别与按家族给排障建议，定位问题不用再凭经验猜型号。",
+        "作者明确限定用途：只在自己的设备上找回忘记的管理密码、迁移宽带配置或做安全自查。"
+      ],
+      "museTake": "工具本身是典型的“攻防两用、看你怎么用”——对你这种要审计自家网络的人是顺手工具，但注意它的边界只在自有设备；顺带一提，家里光猫的默认密码要是还没改，这就是现成的提醒。"
+    },
+    {
+      "id": "muse-20261129-8",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "AFK-surf/xnulinux — XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
+      "zhTitle": "xnulinux：把 macOS 的 XNU 内核塞进 Linux 当可加载模块",
+      "url": "https://github.com/AFK-surf/xnulinux",
+      "discussUrl": "https://github.com/AFK-surf/xnulinux",
+      "meta": "★ 4588 · C",
+      "tags": [
+        "Linux 内核",
+        "macOS",
+        "arm64"
+      ],
+      "tldr": "把苹果的 XNU 内核做成 Linux 可加载模块，让 arm64 Linux 拥有 macOS 内核人格。",
+      "bullets": [
+        "XNU 以 Linux 内核模块（LKM）形式加载，而非虚拟机或完整移植。",
+        "目标是给 arm64 Linux 带来 macOS 的内核行为（macOS personality）。",
+        "用 C 实现，项目仍在早期探索阶段。"
+      ],
+      "museTake": "想法够野：不是在 Linux 上模拟 macOS，而是在 Linux 里直接跑 XNU；离实用还有距离，但这种内核层面的嫁接思路，值得在关注列表里占个位置。"
+    },
+    {
+      "id": "muse-20261129-9",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "Antigravity 被封号了",
+      "zhTitle": "Antigravity 被封号了",
+      "url": "https://www.v2ex.com/t/1260571",
+      "discussUrl": "https://www.v2ex.com/t/1260571",
+      "meta": "程序员 · 52 回复",
+      "tags": [
+        "Antigravity",
+        "Gemini",
+        "账号安全"
+      ],
+      "tldr": "多名用户用 magpie 等反代工具把 Antigravity 的 Gemini 额度接到其他 agent 后，账号被停用服务，申诉后有解封先例但据说只有一次机会。",
+      "bullets": [
+        "楼主用 magpie 接入其他 agent 后收到提示：该服务因违反服务条款已被停用；申诉已提交暂无结果，刚买的黑五年费套餐还没怎么用。",
+        "回帖共识是谷歌对反代零容忍：多名用户表示同样方式被封，有人申诉后第三天恢复，但据说一生只有一次解封机会；也有人称家庭组内一人反代会连坐。",
+        "只封 Antigravity 服务本身，Gmail 等其他 Google 服务不受影响；帖子里提到官方 12 月 2 日将开放 Harness 接入，届时或有合规路径。"
+      ],
+      "museTake": "这就是典型的“灰色捷径撞上平台红线”——Antigravity 的 ACP 只允许放在 VS Code 这类编辑器里用，包进第三方 agent 框架就算违规；你在折腾多 agent 编排时，额度走官方 API 才是稳的，别拿主账号试探封号线。"
+    },
+    {
+      "id": "muse-20261129-10",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "各位还会买 JetBrains 全家桶吗",
+      "zhTitle": "各位还会买 JetBrains 全家桶吗",
+      "url": "https://www.v2ex.com/t/1260504",
+      "discussUrl": "https://www.v2ex.com/t/1260504",
+      "meta": "JetBrains · 33 回复",
+      "tags": [
+        "JetBrains",
+        "开发工具",
+        "AI 编程"
+      ],
+      "tldr": "帖子里一边倒：不少老用户到期不再续费，AI agent 正在吃掉传统 IDE 的核心价值，但也有人坚持为符号索引和重构能力买单。",
+      "bullets": [
+        "多数回帖表示今年基本没打开过 IDE，续费到期就停，钱转去订阅各种 AI plan；有人买了 10 多年全家桶，今年装了 rebased 后决定不再续。",
+        "少数坚持续费的理由是 IDE 的代码索引、调用层级与语义重构仍比纯搜索准，大型工程看代码还是 JetBrains 强。",
+        "也有折中派：买一次拿 Fallback 永久版本就够用，或只留单个 GoLand 走 MCP 插件让 AI 接入索引。"
+      ],
+      "museTake": "IDE 的护城河正在从“编辑器”变成“给 agent 的代码理解层”——JetBrains 真正的对手不是 VS Code，是 agent 自带的检索；你要是还在用 GoLand，不妨试试 MCP 接入那条路，值不值得续费，试完再定。"
+    }
+  ]
+}
