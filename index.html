@@ -20,6 +20,7 @@
         <a class="nav-pill active" href="./">工作台</a>
         <a class="nav-pill" href="./tools/">工具箱</a>
         <a class="nav-pill" href="./digest/">早报</a>
+        <a class="nav-pill" href="./qotd/">一技</a>
         <a class="nav-pill" href="./vinyl/">一碟</a>
         <a class="nav-pill" href="./film/">一影</a>
         <a class="nav-pill" href="./nba/">NBA</a>
@@ -31,6 +32,20 @@
         <span class="clock-time" id="clockTime">--:--:--</span>
       </div>
     </header>
+
+    <!-- 时段自适应状态条（早报模式 ↔ 深夜电台模式） -->
+    <div class="time-banner" id="timeBanner" aria-label="时段自适应模式">
+      <div class="time-banner-left">
+        <span class="time-mode-badge" id="timeModeBadge">⚡ 工作台</span>
+        <span class="time-greeting" id="timeGreeting">按上海时间自动切换早报 / 深夜电台氛围</span>
+        <a class="time-quick-cta" id="timeQuickCta" href="./digest/"></a>
+      </div>
+      <div class="qotd-tabs" role="tablist" aria-label="界面时段模式切换">
+        <button class="qotd-tab active" data-time-pref="auto">自动</button>
+        <button class="qotd-tab" data-time-pref="morning">☀ 早报</button>
+        <button class="qotd-tab" data-time-pref="night">📻 深夜</button>
+      </div>
+    </div>
 
     <main class="bento-grid">
       <!-- 1. IT-Tools -->
@@ -122,16 +137,18 @@
         </div>
       </a>
 
-      <!-- 今日一词 / 每日一问（首页内联交互卡） -->
-      <section class="card col-span-6" aria-label="今日一词与每日一问">
+      <!-- 今日一词 / 每日一问 / 每日找茬（首页内联交互卡） -->
+      <section class="card col-span-6" id="cardQotd" aria-label="今日一词、每日一问与安全找茬">
         <div class="card-header" style="margin-bottom:10px;flex-wrap:wrap;">
           <div class="qotd-tabs" role="tablist">
-            <button class="qotd-tab active" id="homeTabTip" data-qmode="tip">⚡ 今日一技</button>
-            <button class="qotd-tab" id="homeTabQ" data-qmode="question">🧠 每日一问</button>
+            <button class="qotd-tab active" id="homeTabTip" data-qmode="tip">⚡ 一技</button>
+            <button class="qotd-tab" id="homeTabQ" data-qmode="question">🧠 一问</button>
+            <button class="qotd-tab" id="homeTabBug" data-qmode="bug">🐞 找茬</button>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <button class="btn btn-sm" id="btnQotdRoll" style="padding:3px 8px;font-size:11.5px;">🎲 换一条</button>
-            <a class="btn btn-sm" href="./qotd/" style="padding:3px 8px;font-size:11.5px;">题库 →</a>
+            <a class="btn btn-sm" id="homeQotdLink" href="./qotd/" style="padding:3px 8px;font-size:11.5px;">题库 →</a>
+            <span class="kbd">7</span>
           </div>
         </div>
 
@@ -176,7 +193,7 @@
       </a>
 
       <!-- 本地极简便签 -->
-      <section class="card col-span-6" aria-label="本地暂存便签">
+      <section class="card col-span-6" id="cardScratchpad" aria-label="本地暂存便签">
         <div class="card-header">
           <span class="card-kicker">Local Scratchpad · 本地草稿</span>
           <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="scratchStatus">仅存本机</span>
@@ -189,7 +206,7 @@
       </section>
 
       <!-- 常用快捷链接扩展位 -->
-      <section class="card col-span-6" aria-label="快捷入口">
+      <section class="card col-span-6" id="cardQuickLinks" aria-label="快捷入口">
         <div class="card-header" style="margin-bottom:10px;flex-wrap:wrap;">
           <span class="card-kicker">Quick Links · 常用直达</span>
           <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">可在 config.js 中自由增删</span>
@@ -199,7 +216,7 @@
     </main>
 
     <footer class="footer">
-      <span>按 <span class="kbd">1</span>–<span class="kbd">6</span> 快速跳转 · 100% 纯前端本地运行</span>
+      <span>按 <span class="kbd">1</span>–<span class="kbd">7</span> 快速跳转 · 100% 纯前端本地运行</span>
       <span id="footerDate">UTC+8</span>
     </footer>
   </div>

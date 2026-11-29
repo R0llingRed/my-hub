@@ -21,6 +21,8 @@ const dateTabs = document.getElementById('dateTabs');
 const boardSubtitle = document.getElementById('boardSubtitle');
 const favTeamSelect = document.getElementById('favTeamSelect');
 const autoRefreshSelect = document.getElementById('autoRefreshSelect');
+const btnAlerts = document.getElementById('btnAlerts');
+const alertToast = document.getElementById('alertToast');
 const btnSpoiler = document.getElementById('btnSpoiler');
 
 const boxscoreDrawer = document.getElementById('boxscoreDrawer');
@@ -33,10 +35,16 @@ const btnCloseDrawer = document.getElementById('btnCloseDrawer');
 const PRE_GAME_WAKE_LEAD_MS = 5 * 60 * 1000;
 const PRE_GAME_POLL_MAX_AFTER_MS = 2 * 60 * 60 * 1000;
 const MAX_WAKE_WAIT_MS = 12 * 60 * 60 * 1000;
+const ALERTS_STORAGE_KEY = 'nba_alerts_enabled';
+const ALERTS_SENT_KEY = 'nba_alerts_sent_v1';
 
 let currentView = 'games'; // 'games' | 'standings'
 let currentOffset = 0;
 let spoilerFree = localStorage.getItem('nba_spoiler_free') === '1';
+let alertsEnabled =
+  localStorage.getItem(ALERTS_STORAGE_KEY) === '1' &&
+  typeof Notification !== 'undefined' &&
+  Notification.permission === 'granted';
 let favTeam = localStorage.getItem('nba_fav_team') ?? SITE_CONFIG.nba.defaultFavoriteTeam;
 let refreshIntervalSec = Number(localStorage.getItem('nba_refresh_sec') ?? '15');
 if (!Number.isFinite(refreshIntervalSec) || refreshIntervalSec < 0) {
@@ -50,6 +58,7 @@ let gamesWakeTimer = null;
 let isFetching = false;
 let gamesRequestId = 0;
 let standingsRequestId = 0;
+let toastTimer = null;
 
 let activeDrawerEventId = null;
 let drawerGameState = null; // 'pre' | 'in' | 'post' | null
@@ -58,15 +67,146 @@ let drawerRevealed = false;
 let drawerConfirmedSpoiler = false;
 let drawerActiveTeamIdx = 0;
 let drawerActiveTeamKey = null;
+let drawerPlayFilter = 'auto'; // 'auto' | 'clutch' | 'recent'
 let drawerLastUpdatedStr = '';
 let drawerRefreshTimer = null;
 let drawerWakeTimer = null;
 let isDrawerFetching = false;
 let drawerSessionId = 0;
 
+function loadSentAlerts() {
+  try {
+    return new Set(JSON.parse(sessionStorage.getItem(ALERTS_SENT_KEY) || '[]'));
+  } catch (_) {
+    return new Set();
+  }
+}
+
+function saveSentAlerts(set) {
+  try {
+    sessionStorage.setItem(ALERTS_SENT_KEY, JSON.stringify(Array.from(set).slice(-80)));
+  } catch (_) {}
+}
+
+const sentAlerts = loadSentAlerts();
+
 favTeamSelect.value = favTeam;
 autoRefreshSelect.value = String(refreshIntervalSec);
 updateSpoilerBtn();
+updateAlertsBtn();
+
+function showAlertToast(msg, duration = 3800) {
+  if (!alertToast) return;
+  alertToast.textContent = msg;
+  alertToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    alertToast.classList.remove('show');
+  }, duration);
+}
+
+function updateAlertsBtn() {
+  if (!btnAlerts) return;
+  btnAlerts.textContent = alertsEnabled ? '🔔 提醒：开' : '🔔 提醒：关';
+  btnAlerts.classList.toggle('btn-primary', alertsEnabled);
+}
+
+function parseClockSeconds(clockValue, displayClock = '') {
+  if (typeof clockValue === 'number' && Number.isFinite(clockValue) && clockValue >= 0) {
+    return clockValue;
+  }
+  const str = String(displayClock || clockValue || '').trim();
+  if (!str) return Infinity;
+  if (str.includes(':')) {
+    const [m, s] = str.split(':');
+    const mins = Number(m);
+    const secs = Number(s);
+    if (Number.isFinite(mins) && Number.isFinite(secs)) return mins * 60 + secs;
+  }
+  const plain = Number(str);
+  return Number.isFinite(plain) ? plain : Infinity;
+}
+
+function isCrunchTimeGame(ev) {
+  if (ev?.status?.type?.state !== 'in') return false;
+  const period = Number(ev.status?.period || 0);
+  if (period < 4) return false;
+  const clockSec = parseClockSeconds(ev.status?.clock, ev.status?.displayClock);
+  if (clockSec > 120) return false;
+  const comps = ev.competitions?.[0]?.competitors || [];
+  if (comps.length < 2) return false;
+  const s0 = Number(comps[0]?.score ?? 0);
+  const s1 = Number(comps[1]?.score ?? 0);
+  return Math.abs(s0 - s1) <= 5;
+}
+
+function fireDesktopAlert(key, title, body, eventMeta = null) {
+  if (!alertsEnabled || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  if (sentAlerts.has(key)) return;
+  sentAlerts.add(key);
+  saveSentAlerts(sentAlerts);
+  try {
+    const n = new Notification(title, {
+      body,
+      icon: '../assets/icon.svg',
+      tag: key,
+    });
+    n.onclick = () => {
+      try {
+        window.focus();
+      } catch (_) {}
+      if (eventMeta?.id) {
+        openBoxScoreDrawer(eventMeta.id, eventMeta.matchup, eventMeta.state);
+      }
+      n.close();
+    };
+  } catch (_) {}
+}
+
+function checkGameAlerts(events) {
+  if (!alertsEnabled || !Array.isArray(events) || !events.length) return;
+  const now = Date.now();
+
+  for (const ev of events) {
+    const comp = ev.competitions?.[0];
+    const away = comp?.competitors?.find((c) => c.homeAway === 'away');
+    const home = comp?.competitors?.find((c) => c.homeAway === 'home');
+    const awayAbbr = away?.team?.abbreviation || 'AWY';
+    const homeAbbr = home?.team?.abbreviation || 'HME';
+    const matchup = `${awayAbbr} @ ${homeAbbr}`;
+    const state = ev.status?.type?.state;
+    const fav = isFavGame(ev);
+
+    // 1. 主队开赛前 5 分钟提醒
+    if (fav && state === 'pre' && ev.date) {
+      const tipoffMs = new Date(ev.date).getTime();
+      const diff = tipoffMs - now;
+      if (Number.isFinite(diff) && diff >= -60 * 1000 && diff <= PRE_GAME_WAKE_LEAD_MS) {
+        const tipoff = formatShanghaiEventTime(ev.date);
+        fireDesktopAlert(
+          `tipoff:${ev.id}`,
+          `🏀 主队即将开赛 · ${matchup}`,
+          `预计 ${tipoff.hm}（上海时间）跳球，点击查看站内统计`,
+          { id: ev.id, matchup, state }
+        );
+      }
+    }
+
+    // 2. 末节/加时决胜时刻（≤ 2 分钟且分差 ≤ 5 分）提醒
+    if (isCrunchTimeGame(ev)) {
+      const detail = ev.status?.type?.shortDetail || `Q${ev.status?.period}`;
+      const scoreText = spoilerFree
+        ? '末节决胜时刻（分差 ≤ 5 分），点击查看站内统计'
+        : `${awayAbbr} ${away?.score ?? 0} : ${home?.score ?? 0} ${homeAbbr} · ${detail}`;
+      fireDesktopAlert(
+        `crunch:${ev.id}:p${ev.status?.period || 4}`,
+        `${fav ? '★ 主队' : '🔥 '}决胜时刻 · ${matchup}`,
+        scoreText,
+        { id: ev.id, matchup, state }
+      );
+    }
+  }
+}
 
 function updateSpoilerBtn() {
   btnSpoiler.textContent = spoilerFree ? '🙈 防剧透：开' : '👀 防剧透：关';
@@ -463,6 +603,7 @@ function closeDrawer() {
   drawerConfirmedSpoiler = false;
   drawerActiveTeamIdx = 0;
   drawerActiveTeamKey = null;
+  drawerPlayFilter = 'auto';
   drawerLastUpdatedStr = '';
   isDrawerFetching = false;
   setDrawerRefreshButtonState(false);
@@ -497,6 +638,7 @@ async function openBoxScoreDrawer(eventId, matchup, state) {
   drawerGameTipoffMs = matchedEvent?.date ? new Date(matchedEvent.date).getTime() : null;
   drawerActiveTeamIdx = 0;
   drawerActiveTeamKey = null;
+  drawerPlayFilter = 'auto';
   drawerLastUpdatedStr = '';
   isDrawerFetching = false;
   setDrawerRefreshButtonState(false);
@@ -573,6 +715,244 @@ async function loadAndRenderBoxscore(eventId, { silent = false, preserveContent 
 function getTeamStatValue(teamStatsArr, key) {
   const item = (teamStatsArr || []).find((s) => s.name === key);
   return item?.displayValue ?? '-';
+}
+
+function formatPeriodShort(periodNum) {
+  const n = Number(periodNum || 0);
+  if (!n) return '';
+  return n <= 4 ? `Q${n}` : `OT${n - 4}`;
+}
+
+function buildWinProbabilitySection(data, away, home) {
+  const rawWp = data.winprobability || [];
+  if (rawWp.length < 2) return { html: '', points: [] };
+
+  const playsById = new Map();
+  for (const p of data.plays || []) {
+    if (p?.id != null) playsById.set(String(p.id), p);
+  }
+
+  const enriched = rawWp.map((pt, idx) => {
+    const pct = Math.max(0, Math.min(1, Number(pt.homeWinPercentage ?? 0.5)));
+    const play = pt.playId != null ? playsById.get(String(pt.playId)) : null;
+    return {
+      idx,
+      homePct: pct,
+      play,
+      period: Number(play?.period?.number || 0),
+      clock: play?.clock?.displayValue || '',
+      score: play ? `${play.awayScore ?? 0}-${play.homeScore ?? 0}` : '',
+      text: play?.text || '',
+    };
+  });
+
+  // 找出最大胜率转折点
+  let biggestSwing = null;
+  for (let i = 1; i < enriched.length; i++) {
+    const delta = enriched[i].homePct - enriched[i - 1].homePct;
+    if (!biggestSwing || Math.abs(delta) > Math.abs(biggestSwing.delta)) {
+      biggestSwing = { delta, point: enriched[i] };
+    }
+  }
+
+  // 记录各节起始点位置（用于垂直分割线）
+  const quarterStarts = [];
+  let seenPeriod = 0;
+  for (let i = 0; i < enriched.length; i++) {
+    const p = enriched[i].period;
+    if (p > seenPeriod) {
+      if (seenPeriod > 0) {
+        quarterStarts.push({ period: p, ratio: i / Math.max(1, enriched.length - 1) });
+      }
+      seenPeriod = p;
+    }
+  }
+
+  // 下采样到最多 140 个点（保留首尾与最大转折点）
+  const maxPts = 140;
+  let sampled = enriched;
+  if (enriched.length > maxPts) {
+    const picked = new Set([0, enriched.length - 1]);
+    if (biggestSwing) picked.add(biggestSwing.point.idx);
+    const step = (enriched.length - 1) / (maxPts - 1);
+    for (let i = 0; i < maxPts; i++) {
+      picked.add(Math.round(i * step));
+    }
+    sampled = Array.from(picked)
+      .sort((a, b) => a - b)
+      .map((i) => enriched[i]);
+  }
+
+  const W = 560;
+  const H = 140;
+  const padX = 8;
+  const padY = 10;
+  const plotW = W - padX * 2;
+  const plotH = H - padY * 2;
+  const midY = padY + plotH / 2;
+
+  const coords = sampled.map((pt, i) => {
+    const x = padX + (i / Math.max(1, sampled.length - 1)) * plotW;
+    const y = padY + (1 - pt.homePct) * plotH;
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), pt };
+  });
+
+  const linePoints = coords.map((c) => `${c.x},${c.y}`).join(' ');
+  const firstX = coords[0].x;
+  const lastCoord = coords[coords.length - 1];
+  const areaPath = `M ${firstX},${midY} ` + coords.map((c) => `L ${c.x},${c.y}`).join(' ') + ` L ${lastCoord.x},${midY} Z`;
+
+  const awayAbbr = away?.team?.abbreviation || 'AWY';
+  const homeAbbr = home?.team?.abbreviation || 'HME';
+  const latestHomePct = Math.round(lastCoord.pt.homePct * 100);
+  const latestAwayPct = 100 - latestHomePct;
+
+  const dividers = quarterStarts.length
+    ? quarterStarts
+    : [
+        { period: 2, ratio: 0.25 },
+        { period: 3, ratio: 0.5 },
+        { period: 4, ratio: 0.75 },
+      ];
+
+  const dividerSvg = dividers
+    .map((d) => {
+      const x = (padX + d.ratio * plotW).toFixed(1);
+      return `
+        <line x1="${x}" y1="${padY}" x2="${x}" y2="${H - padY}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+        <text x="${Number(x) + 3}" y="${H - 2}" fill="rgba(161,161,170,0.65)" font-size="9" font-family="monospace">${formatPeriodShort(d.period)}</text>
+      `;
+    })
+    .join('');
+
+  let swingSummary = '移动鼠标或点击曲线查看任意回合胜率变化';
+  if (biggestSwing && Math.abs(biggestSwing.delta) >= 0.04) {
+    const bp = biggestSwing.point;
+    const swingTeam = biggestSwing.delta > 0 ? homeAbbr : awayAbbr;
+    const swingVal = Math.round(Math.abs(biggestSwing.delta) * 100);
+    const qLabel = bp.period ? `${formatPeriodShort(bp.period)} ${bp.clock}` : '';
+    swingSummary = `最大转折：${qLabel ? `${qLabel} · ` : ''}${swingTeam} +${swingVal}%${bp.text ? `（${bp.text}）` : ''}`;
+  }
+
+  const clipUid = `wp-${Date.now().toString(36)}-${Math.floor(Math.random() * 999)}`;
+  const html = `
+    <div class="wp-box">
+      <div class="wp-head">
+        <span class="card-kicker">胜率走势 · Win Probability</span>
+        <div class="wp-legend">
+          <span class="wp-legend-item" style="color:#a5b4fc;">
+            <span class="wp-dot" style="background:#6366f1;"></span>
+            ${escapeHtml(homeAbbr)} ${latestHomePct}%
+          </span>
+          <span class="wp-legend-item" style="color:#fcd34d;">
+            <span class="wp-dot" style="background:#f59e0b;"></span>
+            ${escapeHtml(awayAbbr)} ${latestAwayPct}%
+          </span>
+        </div>
+      </div>
+      <div class="wp-svg-wrap" id="wpSvgWrap">
+        <svg class="wp-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="比赛胜率走势图">
+          <defs>
+            <clipPath id="${clipUid}-home">
+              <rect x="0" y="0" width="${W}" height="${midY}" />
+            </clipPath>
+            <clipPath id="${clipUid}-away">
+              <rect x="0" y="${midY}" width="${W}" height="${H - midY}" />
+            </clipPath>
+          </defs>
+          <rect x="${padX}" y="${padY}" width="${plotW}" height="${plotH}" rx="6" fill="rgba(0,0,0,0.26)" stroke="rgba(255,255,255,0.06)" />
+          <line x1="${padX}" y1="${midY}" x2="${W - padX}" y2="${midY}" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 4" />
+          ${dividerSvg}
+          <text x="${padX + 4}" y="${padY + 11}" fill="rgba(165,180,252,0.8)" font-size="9.5" font-family="monospace">${escapeHtml(homeAbbr)} 100%</text>
+          <text x="${padX + 4}" y="${H - padY - 4}" fill="rgba(252,211,77,0.8)" font-size="9.5" font-family="monospace">${escapeHtml(awayAbbr)} 100%</text>
+          <path d="${areaPath}" fill="rgba(99,102,241,0.26)" clip-path="url(#${clipUid}-home)" />
+          <path d="${areaPath}" fill="rgba(245,158,11,0.24)" clip-path="url(#${clipUid}-away)" />
+          <polyline fill="none" stroke="#818cf8" stroke-width="2" points="${linePoints}" clip-path="url(#${clipUid}-home)" />
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${linePoints}" clip-path="url(#${clipUid}-away)" />
+          <line id="wpHoverLine" x1="${lastCoord.x}" y1="${padY}" x2="${lastCoord.x}" y2="${H - padY}" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="2 2" opacity="0" />
+          <circle id="wpHoverDot" cx="${lastCoord.x}" cy="${lastCoord.y}" r="4" fill="#fff" stroke="${lastCoord.pt.homePct >= 0.5 ? '#6366f1' : '#f59e0b'}" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="wp-tooltip" id="wpTooltip" data-default="${escapeHtml(swingSummary)}">${escapeHtml(swingSummary)}</div>
+    </div>
+  `;
+
+  return { html, coords, awayAbbr, homeAbbr, plotX: padX, plotW };
+}
+
+function buildPlaysSection(data, away, home) {
+  const allPlays = (data.plays || []).filter((p) => p && p.text);
+  if (!allPlays.length) return { html: '' };
+
+  const awayId = String(away?.team?.id ?? away?.id ?? '');
+  const homeId = String(home?.team?.id ?? home?.id ?? '');
+  const awayAbbr = away?.team?.abbreviation || 'AWY';
+  const homeAbbr = home?.team?.abbreviation || 'HME';
+
+  const clutchPlays = allPlays.filter((p) => {
+    const period = Number(p.period?.number || 0);
+    if (period < 4) return false;
+    const sec = parseClockSeconds(null, p.clock?.displayValue);
+    const isEndWindow = period > 4 || sec <= 120;
+    if (!isEndWindow) return false;
+    const typeText = String(p.type?.text || '').toLowerCase();
+    const isNoise = typeText.includes('substitution') || typeText.includes('timeout') || typeText.includes('end period');
+    return !isNoise;
+  });
+
+  const activeFilter =
+    drawerPlayFilter === 'auto'
+      ? clutchPlays.length > 0
+        ? 'clutch'
+        : 'recent'
+      : drawerPlayFilter;
+
+  const recentPlays = allPlays
+    .filter((p) => !String(p.type?.text || '').toLowerCase().includes('substitution'))
+    .slice(-14)
+    .reverse();
+
+  const renderRows = (mode) => {
+    const list = mode === 'clutch' ? [...clutchPlays].reverse() : recentPlays;
+    if (!list.length) {
+      return `<div style="padding:18px 12px;text-align:center;font-size:12px;color:var(--text-muted);border:1px solid rgba(255,255,255,0.06);border-radius:10px;">尚未进入末节最后 2 分钟关键时刻（Clutch Time）</div>`;
+    }
+    return list
+      .map((p) => {
+        const periodTag = formatPeriodShort(p.period?.number);
+        const clockTag = p.clock?.displayValue || '';
+        const scoreTag = `${p.awayScore ?? 0}:${p.homeScore ?? 0}`;
+        const teamId = String(p.team?.id ?? '');
+        const teamTag = teamId === awayId ? awayAbbr : teamId === homeId ? homeAbbr : '';
+        const isScoring = Boolean(p.scoringPlay && Number(p.scoreValue) > 0);
+        const isHot = isScoring && Math.abs(Number(p.awayScore ?? 0) - Number(p.homeScore ?? 0)) <= 5 && Number(p.period?.number || 0) >= 4;
+        const rowClass = isHot ? 'clutch-hot' : isScoring ? 'scoring' : '';
+        const ptsBadge = isScoring ? `<span class="play-pts-badge">+${escapeHtml(p.scoreValue)}</span>` : '';
+        return `
+          <div class="play-row ${rowClass}">
+            <span class="play-clock">${escapeHtml(`${periodTag} ${clockTag}`.trim())}</span>
+            <span class="play-score">${escapeHtml(scoreTag)}</span>
+            <div class="play-text">${teamTag ? `<strong>${escapeHtml(teamTag)}</strong> · ` : ''}${escapeHtml(p.text)}${ptsBadge}</div>
+          </div>
+        `;
+      })
+      .join('');
+  };
+
+  const html = `
+    <div class="plays-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+        <span class="card-kicker">关键回合 · Clutch &amp; Live Plays</span>
+        <div class="qotd-tabs">
+          <button class="qotd-tab ${activeFilter === 'clutch' ? 'active' : ''}" data-play-filter="clutch">🔥 关键时刻${clutchPlays.length ? ` (${clutchPlays.length})` : ''}</button>
+          <button class="qotd-tab ${activeFilter === 'recent' ? 'active' : ''}" data-play-filter="recent">⚡ 最新回合</button>
+        </div>
+      </div>
+      <div class="plays-list" id="playsListContainer">${renderRows(activeFilter)}</div>
+    </div>
+  `;
+
+  return { html, renderRows };
 }
 
 function renderBoxscoreBody(data) {
@@ -791,9 +1171,16 @@ function renderBoxscoreBody(data) {
     drawerActiveTeamKey = getTeamTabKey(playersTeams[drawerActiveTeamIdx], drawerActiveTeamIdx);
   }
 
+  const wpSection = buildWinProbabilitySection(data, away, home);
+  const playsSection = buildPlaysSection(data, away, home);
+
+  const prevPlaysScrollTop = document.getElementById('playsListContainer')?.scrollTop || 0;
+
   drawerBody.innerHTML = `
     ${matchupHtml}
     ${linescoreHtml}
+    ${wpSection.html}
+    ${playsSection.html}
     ${teamCompareHtml}
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
       <span class="card-kicker">球员数据 · Player Box Score</span>
@@ -815,6 +1202,67 @@ function renderBoxscoreBody(data) {
       el.scrollLeft = prevBoxScrollLefts[idx];
     }
   });
+  const nextPlaysList = document.getElementById('playsListContainer');
+  if (nextPlaysList && prevPlaysScrollTop) {
+    nextPlaysList.scrollTop = prevPlaysScrollTop;
+  }
+
+  // 绑定胜率走势图悬停/点击提示
+  if (wpSection.coords?.length) {
+    const svgWrap = document.getElementById('wpSvgWrap');
+    const tooltip = document.getElementById('wpTooltip');
+    const hoverLine = document.getElementById('wpHoverLine');
+    const hoverDot = document.getElementById('wpHoverDot');
+    if (svgWrap && tooltip && hoverLine && hoverDot) {
+      const updateHover = (clientX) => {
+        const rect = svgWrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const idx = Math.round(ratio * (wpSection.coords.length - 1));
+        const item = wpSection.coords[idx];
+        if (!item) return;
+        const hp = Math.round(item.pt.homePct * 100);
+        const ap = 100 - hp;
+        hoverLine.setAttribute('x1', String(item.x));
+        hoverLine.setAttribute('x2', String(item.x));
+        hoverLine.setAttribute('opacity', '1');
+        hoverDot.setAttribute('cx', String(item.x));
+        hoverDot.setAttribute('cy', String(item.y));
+        hoverDot.setAttribute('stroke', hp >= 50 ? '#6366f1' : '#f59e0b');
+        const qInfo = item.pt.period ? `${formatPeriodShort(item.pt.period)} ${item.pt.clock}` : '';
+        const scoreInfo = item.pt.score ? ` · 比分 ${item.pt.score}` : '';
+        const textInfo = item.pt.text ? ` · ${item.pt.text}` : '';
+        tooltip.textContent = `${qInfo ? `${qInfo} · ` : ''}${wpSection.homeAbbr} ${hp}% / ${wpSection.awayAbbr} ${ap}%${scoreInfo}${textInfo}`;
+      };
+      const resetHover = () => {
+        const last = wpSection.coords[wpSection.coords.length - 1];
+        hoverLine.setAttribute('opacity', '0');
+        hoverDot.setAttribute('cx', String(last.x));
+        hoverDot.setAttribute('cy', String(last.y));
+        hoverDot.setAttribute('stroke', last.pt.homePct >= 0.5 ? '#6366f1' : '#f59e0b');
+        tooltip.textContent = tooltip.dataset.default || '';
+      };
+      svgWrap.addEventListener('pointermove', (e) => updateHover(e.clientX));
+      svgWrap.addEventListener('click', (e) => updateHover(e.clientX));
+      svgWrap.addEventListener('pointerleave', resetHover);
+    }
+  }
+
+  // 绑定关键回合 / 最新回合切换
+  if (playsSection.renderRows) {
+    drawerBody.querySelectorAll('[data-play-filter]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        drawerBody.querySelectorAll('[data-play-filter]').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        drawerPlayFilter = tab.dataset.playFilter;
+        const container = document.getElementById('playsListContainer');
+        if (container) {
+          container.innerHTML = playsSection.renderRows(drawerPlayFilter);
+          container.scrollTop = 0;
+        }
+      });
+    });
+  }
 
   drawerBody.querySelectorAll('[data-box-team]').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -873,6 +1321,7 @@ async function loadGames(offset, { silent = false } = {}) {
     cachedEvents = data.events || [];
     lastUpdatedStr = getShanghaiDate(0).timeStr;
     if (currentView === 'games') renderGames();
+    if (offset === 0) checkGameAlerts(cachedEvents);
   } catch (err) {
     if (reqId !== gamesRequestId) return;
     if (!silent && currentView === 'games') {
@@ -998,6 +1447,52 @@ autoRefreshSelect.addEventListener('change', () => {
     scheduleDrawerAutoRefresh();
   }
 });
+
+if (btnAlerts) {
+  btnAlerts.addEventListener('click', async () => {
+    if (alertsEnabled) {
+      alertsEnabled = false;
+      localStorage.setItem(ALERTS_STORAGE_KEY, '0');
+      updateAlertsBtn();
+      showAlertToast('已关闭 NBA 赛况桌面提醒');
+      return;
+    }
+
+    if (typeof Notification === 'undefined') {
+      showAlertToast('当前浏览器环境不支持桌面通知（需 HTTPS 或 localhost）');
+      return;
+    }
+
+    let perm = Notification.permission;
+    if (perm === 'default') {
+      try {
+        perm = await Notification.requestPermission();
+      } catch (_) {
+        perm = 'denied';
+      }
+    }
+
+    if (perm !== 'granted') {
+      alertsEnabled = false;
+      localStorage.setItem(ALERTS_STORAGE_KEY, '0');
+      updateAlertsBtn();
+      showAlertToast('通知权限未授予，请在浏览器地址栏权限设置中允许通知');
+      return;
+    }
+
+    alertsEnabled = true;
+    localStorage.setItem(ALERTS_STORAGE_KEY, '1');
+    updateAlertsBtn();
+    showAlertToast('已开启提醒：主队开赛前 5 分钟 & 末节最后 2 分钟分差≤5 分时通知');
+    try {
+      new Notification('🏀 NBA 赛况提醒已开启', {
+        body: '将在主队开赛前 5 分钟或比赛进入末节决胜时刻时通知你',
+        icon: '../assets/icon.svg',
+      });
+    } catch (_) {}
+    if (currentOffset === 0) checkGameAlerts(cachedEvents);
+  });
+}
 
 btnSpoiler.addEventListener('click', () => {
   spoilerFree = !spoilerFree;

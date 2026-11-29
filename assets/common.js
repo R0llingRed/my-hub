@@ -160,14 +160,136 @@ export function formatCountdown(ms) {
   return `${h}:${m}:${s}`;
 }
 
+export const TIME_MODE_PREF_KEY = 'hub_time_mode_v1';
+const VALID_TIME_PREFS = ['auto', 'morning', 'night'];
+const timeModeListeners = new Set();
+let timeStorageBound = false;
+
+export function getTimeModePref() {
+  try {
+    const val = localStorage.getItem(TIME_MODE_PREF_KEY) || 'auto';
+    return VALID_TIME_PREFS.includes(val) ? val : 'auto';
+  } catch (_) {
+    return 'auto';
+  }
+}
+
+export function resolveEffectiveTimeMode(pref = getTimeModePref()) {
+  if (pref === 'morning' || pref === 'night') return pref;
+  const sh = getShanghaiDate(0);
+  const hour = Number((sh.timeStr || '12:00:00').split(':')[0]);
+  if (hour >= 6 && hour < 12) return 'morning';
+  if (hour >= 21 || hour < 6) return 'night';
+  return 'day';
+}
+
+function updateTopbarTimeToggle(pref, effectiveMode) {
+  if (typeof document === 'undefined') return;
+  const btn = document.getElementById('topbarTimeToggle');
+  if (!btn) return;
+  const icon = effectiveMode === 'morning' ? '☀' : effectiveMode === 'night' ? '📻' : '⚡';
+  const modeName = effectiveMode === 'morning' ? '早报模式' : effectiveMode === 'night' ? '深夜电台' : '专注工作台';
+  if (pref === 'auto') {
+    btn.textContent = `${icon} 自动`;
+    btn.title = `当前：${modeName}（按上海时间自动）· 点击切换 自动 / 早报 / 深夜`;
+  } else if (pref === 'morning') {
+    btn.textContent = '☀ 早报';
+    btn.title = '当前：早报模式（手动锁定）· 点击切换为深夜电台';
+  } else {
+    btn.textContent = '📻 深夜';
+    btn.title = '当前：深夜电台（手动锁定）· 点击恢复自动模式';
+  }
+}
+
+export function applyGlobalTimeMode() {
+  const pref = getTimeModePref();
+  const effectiveMode = resolveEffectiveTimeMode(pref);
+  if (typeof document !== 'undefined' && document.body?.classList) {
+    document.body.classList.remove('mode-morning', 'mode-day', 'mode-night');
+    document.body.classList.add(`mode-${effectiveMode}`);
+  }
+  updateTopbarTimeToggle(pref, effectiveMode);
+  for (const fn of timeModeListeners) {
+    try {
+      fn({ pref, mode: effectiveMode });
+    } catch (_) {}
+  }
+  return { pref, mode: effectiveMode };
+}
+
+export function setTimeModePref(nextPref) {
+  const safe = VALID_TIME_PREFS.includes(nextPref) ? nextPref : 'auto';
+  try {
+    localStorage.setItem(TIME_MODE_PREF_KEY, safe);
+  } catch (_) {}
+  return applyGlobalTimeMode();
+}
+
+export function onTimeModeChange(listener) {
+  if (typeof listener !== 'function') return () => {};
+  timeModeListeners.add(listener);
+  return () => timeModeListeners.delete(listener);
+}
+
+function mountTopbarTimeToggle(dateEl) {
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') return;
+  // 首页已有完整的时段切换状态条，子页面在顶部时钟旁挂载紧凑循环切换钮
+  if (document.getElementById('timeBanner') || document.getElementById('topbarTimeToggle')) return;
+  const clockBox = dateEl?.parentElement || document.querySelector?.('.clock-box');
+  if (!clockBox || typeof clockBox.appendChild !== 'function') return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'topbarTimeToggle';
+  btn.className = 'time-mini-toggle';
+  btn.setAttribute('aria-label', '切换界面时段氛围（自动 / 早报 / 深夜）');
+  btn.addEventListener('click', () => {
+    const cur = getTimeModePref();
+    const next = cur === 'auto' ? 'morning' : cur === 'morning' ? 'night' : 'auto';
+    setTimeModePref(next);
+  });
+  if (typeof clockBox.prepend === 'function') {
+    clockBox.prepend(btn);
+  } else {
+    clockBox.appendChild(btn);
+  }
+}
+
+function bindTimeModeStorageSync() {
+  if (timeStorageBound) return;
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    timeStorageBound = true;
+    window.addEventListener('storage', (e) => {
+      if (e.key === TIME_MODE_PREF_KEY) {
+        applyGlobalTimeMode();
+      }
+    });
+  }
+}
+
+// 模块加载时立即应用全站时段氛围，避免切换页面时闪回默认主题
+if (typeof document !== 'undefined' && document.body?.classList) {
+  applyGlobalTimeMode();
+}
+
 /**
- * 启动顶部实时时钟
+ * 启动顶部实时时钟（同时驱动全站时段氛围同步与子页顶栏快捷切换钮）
  */
 export function startClock(dateEl, timeEl) {
+  mountTopbarTimeToggle(dateEl);
+  bindTimeModeStorageSync();
+  let lastModeMinuteKey = '';
+
   const tick = () => {
     const bj = getBeijingDate(0);
     if (dateEl) dateEl.textContent = bj.displayDate;
     if (timeEl) timeEl.textContent = bj.timeStr;
+
+    const minuteKey = `${getTimeModePref()}:${bj.timeStr.slice(0, 5)}`;
+    if (minuteKey !== lastModeMinuteKey) {
+      lastModeMinuteKey = minuteKey;
+      applyGlobalTimeMode();
+    }
   };
   tick();
   return setInterval(tick, 1000);

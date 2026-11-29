@@ -317,7 +317,203 @@
       padding: 0 12px;
     }
 
+    /* Palette Quiz Panel */
+    .film-quiz-panel {
+      margin-bottom: 18px;
+      padding: 24px;
+      border-color: rgba(99, 102, 241, 0.36);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.12), transparent 55%),
+        var(--bg-elevated);
+    }
+
+    .film-quiz-layout {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .film-quiz-layout > * {
+      min-width: 0;
+    }
+
+    .quiz-poster-box {
+      position: relative;
+      width: 180px;
+      aspect-ratio: 2 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141418;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .quiz-poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      z-index: 3;
+    }
+
+    .quiz-poster-img.revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .quiz-poster-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.35s ease;
+    }
+
+    .quiz-poster-mask.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .quiz-mystery-q {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .quiz-palette-bars {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-swatch-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quiz-swatch-color {
+      height: 46px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .quiz-swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .quiz-quote-clue {
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #f4f4f5;
+      margin-bottom: 12px;
+    }
+
+    .quiz-extra-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-option-btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-option-btn.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #a7f3d0;
+    }
+
+    .quiz-option-btn.wrong {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.6);
+      color: #fda4af;
+    }
+
+    .quiz-result-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
     @media (max-width: 860px) {
+      .film-quiz-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .quiz-poster-box {
+        width: 150px;
+        margin: 0 auto;
+      }
+
       .film-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
@@ -363,6 +559,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
+
+      .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .quiz-swatch-color {
+        height: 36px;
+      }
     }
   </style>
 </head>
@@ -381,6 +585,7 @@
         <a class="nav-pill" href="../">工作台</a>
         <a class="nav-pill" href="../tools/">工具箱</a>
         <a class="nav-pill" href="../digest/">早报</a>
+        <a class="nav-pill" href="../qotd/">一技</a>
         <a class="nav-pill" href="../vinyl/">一碟</a>
         <a class="nav-pill active" href="./">一影</a>
         <a class="nav-pill" href="../nba/">NBA</a>
@@ -400,10 +605,44 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-sm" id="btnToday" style="display:none;">回到今日</button>
+        <button class="btn btn-sm" id="btnToggleQuiz">🎨 色盘猜片</button>
         <button class="btn btn-sm" id="btnRandomFilm">🎲 随机片单</button>
         <button class="btn btn-sm" id="btnToggleShelf">🎞️ 近期 / 全部片单</button>
       </div>
     </div>
+
+    <!-- 色盘猜片挑战面板 -->
+    <section class="card film-quiz-panel" id="filmQuizPanel" style="display:none;" aria-label="色盘猜片挑战">
+      <div class="card-header" style="margin-bottom:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="card-kicker">Palette Challenge · 看色盘猜电影</span>
+          <span class="pill-badge" id="filmQuizScore">答对 0 / 0 · 连胜 0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btnQuizHint">💡 导演/年代提示</button>
+          <button class="btn btn-sm" id="btnQuizNext">下一题 →</button>
+          <button class="btn btn-sm" id="btnQuizClose">✕ 退出</button>
+        </div>
+      </div>
+
+      <div class="film-quiz-layout">
+        <div class="quiz-poster-box" id="quizPosterBox">
+          <div class="quiz-poster-mask" id="quizPosterMask">
+            <div class="quiz-mystery-q">?</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.75);">答完揭晓电影海报</div>
+          </div>
+          <img class="quiz-poster-img" id="quizPosterImg" alt="揭晓海报" referrerpolicy="no-referrer" />
+        </div>
+
+        <div>
+          <div class="quiz-palette-bars" id="quizPaletteBars"></div>
+          <div class="quiz-quote-clue" id="quizQuoteClue">“—”</div>
+          <div class="quiz-extra-hint" id="quizExtraHint" style="display:none;"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-result-bar" id="quizResultBar" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
 
     <main class="card film-main-card">
       <div class="film-layout">

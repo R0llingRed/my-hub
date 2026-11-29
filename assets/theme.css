@@ -24,6 +24,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   margin: 0;
@@ -38,7 +42,7 @@ body {
 
 body {
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.14), transparent 70%),
     linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
@@ -62,24 +66,35 @@ button {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: 18px 20px 64px;
 }
 
-/* Top Navigation Bar */
+/* Top Navigation Bar — Fixed-position sticky & zero-shift 3-column grid */
 .topbar {
-  display: flex;
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 28px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: rgba(12, 12, 16, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.72);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  justify-self: start;
 }
 
 .brand-icon {
@@ -103,23 +118,30 @@ button {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-sub {
   font-size: 12px;
   color: var(--text-muted);
-  margin-left: 8px;
+  margin-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .nav-pills {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px;
+  justify-self: center;
 }
 
 .nav-pill {
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   font-size: 13px;
   color: var(--text-secondary);
@@ -142,10 +164,14 @@ button {
 .clock-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
+  justify-self: end;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .clock-time {
@@ -737,7 +763,260 @@ button {
   padding: 20px 22px 36px;
 }
 
+/* Time-of-Day Adaptive Home Atmosphere & Layout */
+.time-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+.time-banner-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.time-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+  white-space: nowrap;
+}
+
+.time-greeting {
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.time-quick-cta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #a5b4fc;
+  white-space: nowrap;
+}
+
+.time-quick-cta:hover {
+  text-decoration: underline;
+}
+
+.time-mini-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 64px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.time-mini-toggle:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Morning Mode (06:00 - 11:59) */
+body.mode-morning {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 30% -15%, rgba(56, 189, 248, 0.14), transparent 68%),
+    radial-gradient(ellipse 65% 45% at 85% -10%, rgba(99, 102, 241, 0.12), transparent 65%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+body.mode-morning .topbar {
+  background: rgba(11, 14, 20, 0.8);
+  border-color: rgba(56, 189, 248, 0.18);
+}
+
+body.mode-morning .nav-pill.active {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+
+body.mode-morning .time-mini-toggle {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #bae6fd;
+}
+
+body.mode-morning .time-banner {
+  border-color: rgba(56, 189, 248, 0.25);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.07), rgba(99, 102, 241, 0.04));
+}
+
+body.mode-morning .time-mode-badge {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #bae6fd;
+}
+
+body.mode-morning #cardDigest { order: 1; }
+body.mode-morning #cardQotd { order: 2; }
+body.mode-morning #cardNba { order: 3; }
+body.mode-morning #cardItTools { order: 4; }
+body.mode-morning #cardVinyl { order: 5; }
+body.mode-morning #cardFilm { order: 6; }
+body.mode-morning #cardHana { order: 7; }
+body.mode-morning #cardScratchpad { order: 8; }
+body.mode-morning #cardQuickLinks { order: 9; }
+
+/* Night Radio Mode (21:00 - 05:59) */
+body.mode-night {
+  --bg-elevated: rgba(20, 19, 24, 0.78);
+  background-color: #07070a;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 20% -10%, rgba(245, 158, 11, 0.12), transparent 68%),
+    radial-gradient(ellipse 65% 50% at 85% 5%, rgba(244, 63, 94, 0.11), transparent 68%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+body.mode-night .topbar {
+  background: rgba(12, 10, 14, 0.84);
+  border-color: rgba(245, 158, 11, 0.18);
+}
+
+body.mode-night .nav-pill.active {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fef3c7;
+}
+
+body.mode-night .time-mini-toggle {
+  border-color: rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+}
+
+body.mode-night .time-banner {
+  border-color: rgba(245, 158, 11, 0.26);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), rgba(244, 63, 94, 0.06));
+}
+
+body.mode-night .time-mode-badge {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+}
+
+body.mode-night .time-quick-cta {
+  color: #fda4af;
+}
+
+body.mode-night #cardVinyl,
+body.mode-night #cardFilm,
+body.mode-night #cardHana {
+  border-color: rgba(245, 158, 11, 0.22);
+}
+
+body.mode-night #cardVinyl { order: 1; }
+body.mode-night #cardFilm { order: 2; }
+body.mode-night #cardHana { order: 3; }
+body.mode-night #cardQotd { order: 4; }
+body.mode-night #cardDigest { order: 5; }
+body.mode-night #cardNba { order: 6; }
+body.mode-night #cardItTools { order: 7; }
+body.mode-night #cardScratchpad { order: 8; }
+body.mode-night #cardQuickLinks { order: 9; }
+
+/* Home Compact Spot-the-Bug Code Lines */
+.home-bug-box {
+  margin: 8px 0;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: auto;
+  max-height: 175px;
+  padding: 4px 0;
+}
+
+.home-bug-line {
+  display: flex;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #d4d4d8;
+}
+
+.home-bug-line:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.home-bug-line.selected {
+  background: rgba(99, 102, 241, 0.3);
+  color: #fff;
+  box-shadow: inset 3px 0 0 #818cf8;
+}
+
+.home-bug-line.correct-line {
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
+.home-bug-line.wrong-line {
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+  box-shadow: inset 3px 0 0 #f43f5e;
+}
+
+.home-bug-no {
+  width: 24px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  text-align: right;
+  padding-right: 10px;
+  user-select: none;
+}
+
+.home-bug-text {
+  white-space: pre;
+}
+
 /* Responsive */
+@media (max-width: 1080px) {
+  .brand-sub,
+  #clockDate {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .col-span-4,
   .col-span-5,
@@ -752,11 +1031,19 @@ button {
   }
 
   .topbar {
+    display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
+    top: 8px;
+    padding: 10px 12px;
+    gap: 8px 12px;
   }
 
-  .brand-sub {
-    display: none;
+  .nav-pills {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
   .nav-pill {
@@ -780,9 +1067,9 @@ button {
   }
 
   .topbar {
-    gap: 10px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
+    gap: 8px 10px;
+    margin-bottom: 16px;
+    padding: 9px 12px;
   }
 
   .clock-box {

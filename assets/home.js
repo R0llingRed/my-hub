@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from '../config.js';
 import {
+  applyGlobalTimeMode,
   buildFallbackCover,
   copyText,
   escapeHtml,
@@ -14,6 +15,8 @@ import {
   getDailyItemIndex,
   getShanghaiDate,
   isSameNbaTeam,
+  onTimeModeChange,
+  setTimeModePref,
   startClock,
 } from './common.js';
 
@@ -26,6 +29,55 @@ startClock(
   document.getElementById('clockDate'),
   document.getElementById('clockTime')
 );
+
+// 1.5 时段自适应状态条（与 common.js 全站氛围状态共享同步）
+const timeModeBadge = document.getElementById('timeModeBadge');
+const timeGreeting = document.getElementById('timeGreeting');
+const timeQuickCta = document.getElementById('timeQuickCta');
+const timePrefTabs = Array.from(document.querySelectorAll('[data-time-pref]'));
+
+function renderTimeBanner({ pref, mode }) {
+  const sh = getShanghaiDate(0);
+  const hm = (sh.timeStr || '--:--').slice(0, 5);
+  const autoSuffix = pref === 'auto' ? ' · 自动' : ' · 手动';
+
+  timePrefTabs.forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.timePref === pref);
+  });
+
+  if (mode === 'morning') {
+    if (timeModeBadge) timeModeBadge.textContent = `☀ 早报模式${autoSuffix}`;
+    if (timeGreeting) timeGreeting.textContent = `${hm} 上海 · 先花 3 分钟刷极客早报和今日 NBA，再从容开工`;
+    if (timeQuickCta) {
+      timeQuickCta.textContent = '📰 读今日早报 →';
+      timeQuickCta.href = './digest/';
+    }
+  } else if (mode === 'night') {
+    if (timeModeBadge) timeModeBadge.textContent = `📻 深夜电台${autoSuffix}`;
+    if (timeGreeting) timeGreeting.textContent = `${hm} 上海 · 慢下来，听一张旧唱片、挑一部电影，或读 Hana 的深夜故事`;
+    if (timeQuickCta) {
+      timeQuickCta.textContent = '🎧 开雨声番茄钟 →';
+      timeQuickCta.href = './vinyl/';
+    }
+  } else {
+    if (timeModeBadge) timeModeBadge.textContent = `⚡ 专注工作台${autoSuffix}`;
+    if (timeGreeting) timeGreeting.textContent = `${hm} 上海 · 工具箱、安全找茬与每日一技已就绪`;
+    if (timeQuickCta) {
+      timeQuickCta.textContent = '🐞 30 秒安全找茬 →';
+      timeQuickCta.href = './qotd/#bugs';
+    }
+  }
+}
+
+onTimeModeChange(renderTimeBanner);
+
+timePrefTabs.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setTimeModePref(btn.dataset.timePref);
+  });
+});
+
+applyGlobalTimeMode();
 
 // 2. 渲染 IT-Tools 卡片
 function getToolHref(cfg) {
@@ -183,11 +235,13 @@ async function initDigestWidget() {
   }
 }
 
-// 7. 首页内联「今日一词 / 每日一问」互动卡片
+// 7. 首页内联「今日一词 / 每日一问 / 每日找茬」互动卡片
 async function initQotdWidget() {
   const bodyEl = document.getElementById('homeQotdBody');
   const tabTip = document.getElementById('homeTabTip');
   const tabQ = document.getElementById('homeTabQ');
+  const tabBug = document.getElementById('homeTabBug');
+  const qotdLink = document.getElementById('homeQotdLink');
   const btnRoll = document.getElementById('btnQotdRoll');
 
   let data;
@@ -199,14 +253,23 @@ async function initQotdWidget() {
     return;
   }
 
-  let qMode = 'tip'; // 'tip' | 'question'
+  const bugs = data.bugs || [];
+  let qMode = 'tip'; // 'tip' | 'question' | 'bug'
   let tipIdx = getDailyItemIndex(data.tips.length, 0, 13);
   let qIdx = getDailyItemIndex(data.questions.length, 0, 29);
+  let bugIdx = bugs.length ? getDailyItemIndex(bugs.length, 0, 43) : 0;
   let answerVisible = false;
+  let bugSelectedLine = null;
+  let bugWrongLine = null;
+  let bugSolved = false;
 
   function renderQotd() {
     tabTip.classList.toggle('active', qMode === 'tip');
     tabQ.classList.toggle('active', qMode === 'question');
+    if (tabBug) tabBug.classList.toggle('active', qMode === 'bug');
+    if (qotdLink) {
+      qotdLink.href = qMode === 'bug' ? './qotd/#bugs' : qMode === 'question' ? './qotd/#questions' : './qotd/';
+    }
 
     if (qMode === 'tip') {
       const tip = data.tips[tipIdx];
@@ -230,7 +293,7 @@ async function initQotdWidget() {
           btn.textContent = '复制命令/片段';
         }, 1400);
       });
-    } else {
+    } else if (qMode === 'question') {
       const q = data.questions[qIdx];
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
@@ -249,6 +312,83 @@ async function initQotdWidget() {
         answerVisible = !answerVisible;
         renderQotd();
       });
+    } else if (bugs.length) {
+      const bug = bugs[bugIdx];
+      const bugLineSet = new Set(bug.bugLines || []);
+      const linesHtml = (bug.code || [])
+        .map((line, i) => {
+          const lineNo = i + 1;
+          const cls = bugSolved
+            ? bugLineSet.has(lineNo)
+              ? 'correct-line'
+              : ''
+            : bugWrongLine === lineNo
+            ? 'wrong-line'
+            : bugSelectedLine === lineNo
+            ? 'selected'
+            : '';
+          return `
+            <button type="button" class="home-bug-line ${cls}" data-home-bug-line="${lineNo}" ${bugSolved ? 'disabled' : ''}>
+              <span class="home-bug-no">${String(lineNo).padStart(2, '0')}</span>
+              <span class="home-bug-text">${escapeHtml(line || ' ')}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      bodyEl.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <strong style="font-size:14.5px;">${escapeHtml(bug.title)}</strong>
+          <span class="tag">${escapeHtml(bug.lang)} · ${escapeHtml(bug.category)}</span>
+        </div>
+        <div class="home-bug-box">${linesHtml}</div>
+        ${
+          !bugSolved
+            ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:12px;color:${bugWrongLine ? '#fda4af' : 'var(--text-muted)'};">
+                  ${bugWrongLine ? `✕ 第 ${bugWrongLine} 行不是根因，再看看` : '点击存在安全漏洞的代码行并提交'}
+                </span>
+                <button class="btn btn-sm btn-primary" id="btnSubmitHomeBug" ${bugSelectedLine ? '' : 'disabled'}>
+                  ${bugSelectedLine ? `提交第 ${bugSelectedLine} 行` : '先选一行'}
+                </button>
+              </div>
+            `
+            : `
+              <div class="qotd-answer" style="margin-top:6px;">
+                <strong style="color:#6ee7b7;">✓ 命中第 ${(bug.bugLines || []).join(' / ')} 行（${escapeHtml(bug.cwe)}）</strong>
+                <div style="margin-top:4px;">${escapeHtml(bug.exploit)}</div>
+              </div>
+            `
+        }
+      `;
+
+      bodyEl.querySelectorAll('[data-home-bug-line]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bugSelectedLine = Number(btn.dataset.homeBugLine);
+          bugWrongLine = null;
+          renderQotd();
+        });
+      });
+
+      const submitBtn = document.getElementById('btnSubmitHomeBug');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          if (!bugSelectedLine) return;
+          if (bugLineSet.has(bugSelectedLine)) {
+            bugSolved = true;
+            bugWrongLine = null;
+            try {
+              const solvedSet = new Set(JSON.parse(localStorage.getItem('qotd_bugs_solved_v1') || '[]'));
+              solvedSet.add(bug.id);
+              localStorage.setItem('qotd_bugs_solved_v1', JSON.stringify(Array.from(solvedSet)));
+            } catch (_) {}
+          } else {
+            bugWrongLine = bugSelectedLine;
+          }
+          renderQotd();
+        });
+      }
     }
   }
 
@@ -263,6 +403,16 @@ async function initQotdWidget() {
     renderQotd();
   });
 
+  if (tabBug) {
+    tabBug.addEventListener('click', () => {
+      qMode = 'bug';
+      bugSelectedLine = null;
+      bugWrongLine = null;
+      bugSolved = false;
+      renderQotd();
+    });
+  }
+
   btnRoll.addEventListener('click', () => {
     if (qMode === 'tip' && data.tips.length > 1) {
       let next = tipIdx;
@@ -273,6 +423,13 @@ async function initQotdWidget() {
       while (next === qIdx) next = Math.floor(Math.random() * data.questions.length);
       qIdx = next;
       answerVisible = false;
+    } else if (qMode === 'bug' && bugs.length > 1) {
+      let next = bugIdx;
+      while (next === bugIdx) next = Math.floor(Math.random() * bugs.length);
+      bugIdx = next;
+      bugSelectedLine = null;
+      bugWrongLine = null;
+      bugSolved = false;
     }
     renderQotd();
   });
@@ -382,7 +539,7 @@ scratchEl.addEventListener('input', () => {
   }, 260);
 });
 
-// 10. 键盘快捷键 (1 - 6)
+// 10. 键盘快捷键 (1 - 7)
 document.addEventListener('keydown', (e) => {
   const tag = (e.target?.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -403,6 +560,9 @@ document.addEventListener('keydown', (e) => {
     window.location.href = './nba/';
   } else if (e.key === '6') {
     window.location.href = './hana/';
+  } else if (e.key === '7') {
+    const qotdLink = document.getElementById('homeQotdLink');
+    window.location.href = qotdLink?.getAttribute('href') || './qotd/';
   }
 });
 
