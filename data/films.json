@@ -782,5 +782,117 @@
       "阶级之火"
     ],
     "posterUrl": "https://m.media-amazon.com/images/M/MV5BZWU3YzgzMTgtOTIwYi00MmNkLWExYWEtZTEyOTAzYzEwM2Q2XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "shawshank-redemption",
+    "title": "肖申克的救赎",
+    "originalTitle": "The Shawshank Redemption",
+    "director": "弗兰克·德拉邦特",
+    "year": 1994,
+    "country": "美国",
+    "runtime": "142 min",
+    "genre": "Drama / Crime",
+    "rating": "9.7",
+    "accentColor": "#3b82f6",
+    "palette": [
+      "#0f172a",
+      "#1e3a5f",
+      "#64748b",
+      "#d97706",
+      "#e2e8f0"
+    ],
+    "quote": "Hope is a good thing, maybe the best of things, and no good thing ever dies.",
+    "review": "豆瓣 9.7 的榜首不是偶然。安迪用十九年挖一条隧道，瑞德用一生学会希望。最后那个海滩镜头一出来，前面所有的压抑都值了。适合在觉得生活卡住的时候重看。",
+    "tags": [
+      "希望",
+      "越狱",
+      "友谊",
+      "斯蒂芬·金"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "my-neighbor-totoro",
+    "title": "龙猫",
+    "originalTitle": "となりのトトロ",
+    "director": "宫崎骏",
+    "year": 1988,
+    "country": "日本",
+    "runtime": "86 min",
+    "genre": "Animation / Fantasy",
+    "rating": "9.2",
+    "accentColor": "#22c55e",
+    "palette": [
+      "#14532d",
+      "#16a34a",
+      "#4ade80",
+      "#fde68a",
+      "#fef3c7"
+    ],
+    "quote": "夢だけど、夢じゃなかった！",
+    "review": "宫崎骏最温柔的一部。没有反派，没有刻意的煽情，只有一个生病的妈妈和两个等她回家的孩子。龙猫巴士飞过田野的那一刻，童年就永远留在了 1988 年的夏天。",
+    "tags": [
+      "吉卜力",
+      "童年",
+      "猫巴士",
+      "治愈"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYWM3MDE3YjEtMzIzZC00ODE5LTgxNTItNmUyMTBkM2M2NmNiXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "dangal",
+    "title": "摔跤吧！爸爸",
+    "originalTitle": "Dangal",
+    "director": "尼特什·提瓦里",
+    "year": 2016,
+    "country": "印度",
+    "runtime": "161 min",
+    "genre": "Drama / Sport",
+    "rating": "9.0",
+    "accentColor": "#dc2626",
+    "palette": [
+      "#7f1d1d",
+      "#b45309",
+      "#f59e0b",
+      "#fef3c7",
+      "#1c1917"
+    ],
+    "quote": "Gold is gold, whether a boy wins it or a girl.",
+    "review": "阿米尔·汗为这部戏增重又减重，演活了一个把女儿们推上摔跤垫的父亲。体育片的外壳下是性别、家庭与梦想的硬仗，结尾那场金牌战，看一次激动一次。",
+    "tags": [
+      "体育励志",
+      "父女",
+      "阿米尔·汗",
+      "真实改编"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTQ4MzQzMzM2Nl5BMl5BanBnXkFtZTgwMTQ1NzU3MDI@._V1_UX600_.jpg"
+  },
+  {
+    "id": "in-the-heat-of-the-sun",
+    "title": "阳光灿烂的日子",
+    "originalTitle": "In the Heat of the Sun",
+    "director": "姜文",
+    "year": 1994,
+    "country": "中国大陆 / 香港",
+    "runtime": "134 min",
+    "genre": "Drama / Coming-of-Age",
+    "rating": "8.8",
+    "accentColor": "#f97316",
+    "palette": [
+      "#7c2d12",
+      "#ea580c",
+      "#fbbf24",
+      "#38bdf8",
+      "#fef9c3"
+    ],
+    "quote": "米兰，我喜欢你。——你说什么？——车掉沟里了。",
+    "review": "姜文的导演处女作，也是华语青春片的天花板。记忆真假难辨，但那个夏天的阳光、泳池和米兰，全是真的。夏雨拿威尼斯影帝那年才 18 岁。",
+    "tags": [
+      "姜文",
+      "青春",
+      "记忆",
+      "威尼斯影帝"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGE4MWRhNmEtMDAyYS00MjcyLTkyMDQtY2VlYzY1ZDcwY2VmXkEyXkFqcGc@._V1_UX600_.jpg"
   }
 ]

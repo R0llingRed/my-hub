@@ -1566,5 +1566,225 @@
         "duration": "1:53"
       }
     ]
+  },
+  {
+    "id": "let-it-bleed",
+    "title": "Let It Bleed",
+    "artist": "The Rolling Stones",
+    "year": 1969,
+    "genre": "Blues Rock",
+    "accentColor": "#b91c1c",
+    "itunesQuery": "The Rolling Stones Let It Bleed",
+    "review": "滚石最粗粝、最有血有肉的一张。开场《Gimme Shelter》的合唱像末日警报，收尾《You Can't Always Get What You Want》却温柔得近乎福音。建议深夜整张听，别跳过《Monkey Man》。",
+    "tracks": [
+      {
+        "title": "Gimme Shelter",
+        "duration": "4:32"
+      },
+      {
+        "title": "Love in Vain",
+        "duration": "4:19"
+      },
+      {
+        "title": "Country Honk",
+        "duration": "3:07"
+      },
+      {
+        "title": "Live with Me",
+        "duration": "3:33"
+      },
+      {
+        "title": "Let It Bleed",
+        "duration": "5:28"
+      },
+      {
+        "title": "Midnight Rambler",
+        "duration": "6:53"
+      },
+      {
+        "title": "You Got the Silver",
+        "duration": "2:51"
+      },
+      {
+        "title": "Monkey Man",
+        "duration": "4:12"
+      },
+      {
+        "title": "You Can't Always Get What You Want",
+        "duration": "7:30"
+      }
+    ]
+  },
+  {
+    "id": "sgt-peppers-lonely-hearts-club-band",
+    "title": "Sgt. Pepper's Lonely Hearts Club Band",
+    "artist": "The Beatles",
+    "year": 1967,
+    "genre": "Psychedelic Rock",
+    "accentColor": "#d97706",
+    "itunesQuery": "The Beatles Sgt. Pepper's Lonely Hearts Club Band",
+    "review": "概念专辑的起点，也是流行乐最大胆的一次变装。十三首歌像一场嘉年华巡游，从铜管到西塔琴无所不包。听的时候别只盯着《A Day in the Life》，《She's Leaving Home》同样动人。",
+    "tracks": [
+      {
+        "title": "Sgt. Pepper's Lonely Hearts Club Band",
+        "duration": "2:02"
+      },
+      {
+        "title": "With a Little Help from My Friends",
+        "duration": "2:44"
+      },
+      {
+        "title": "Lucy in the Sky with Diamonds",
+        "duration": "3:28"
+      },
+      {
+        "title": "Getting Better",
+        "duration": "2:48"
+      },
+      {
+        "title": "Fixing a Hole",
+        "duration": "2:36"
+      },
+      {
+        "title": "She's Leaving Home",
+        "duration": "3:35"
+      },
+      {
+        "title": "Being for the Benefit of Mr. Kite!",
+        "duration": "2:37"
+      },
+      {
+        "title": "Within You Without You",
+        "duration": "5:04"
+      },
+      {
+        "title": "When I'm Sixty-Four",
+        "duration": "2:37"
+      },
+      {
+        "title": "Lovely Rita",
+        "duration": "2:42"
+      },
+      {
+        "title": "Good Morning Good Morning",
+        "duration": "2:41"
+      },
+      {
+        "title": "Sgt. Pepper's Lonely Hearts Club Band (Reprise)",
+        "duration": "1:19"
+      },
+      {
+        "title": "A Day in the Life",
+        "duration": "5:39"
+      }
+    ]
+  },
+  {
+    "id": "low",
+    "title": "Low",
+    "artist": "David Bowie",
+    "year": 1977,
+    "genre": "Art Rock",
+    "accentColor": "#6366f1",
+    "itunesQuery": "David Bowie Low",
+    "review": "柏林三部曲的开篇，Bowie 把自己拆成两半：A 面是神经质的放克摇滚，B 面是无尽的合成器荒原。《Sound and Vision》一响，整个 1977 年都亮了。建议先听 A 面，再在深夜走完 B 面。",
+    "tracks": [
+      {
+        "title": "Speed of Life",
+        "duration": "2:47"
+      },
+      {
+        "title": "Breaking Glass",
+        "duration": "1:53"
+      },
+      {
+        "title": "What in the World",
+        "duration": "2:23"
+      },
+      {
+        "title": "Sound and Vision",
+        "duration": "3:04"
+      },
+      {
+        "title": "Always Crashing in the Same Car",
+        "duration": "3:34"
+      },
+      {
+        "title": "Be My Wife",
+        "duration": "2:57"
+      },
+      {
+        "title": "A New Career in a New Town",
+        "duration": "2:54"
+      },
+      {
+        "title": "Warszawa",
+        "duration": "6:24"
+      },
+      {
+        "title": "Art Decade",
+        "duration": "3:47"
+      },
+      {
+        "title": "Weeping Wall",
+        "duration": "3:28"
+      },
+      {
+        "title": "Subterraneans",
+        "duration": "5:41"
+      }
+    ]
+  },
+  {
+    "id": "blood-on-the-tracks",
+    "title": "Blood on the Tracks",
+    "artist": "Bob Dylan",
+    "year": 1975,
+    "genre": "Folk Rock",
+    "accentColor": "#92400e",
+    "itunesQuery": "Bob Dylan Blood on the Tracks",
+    "review": "Dylan 写给一段破碎婚姻的十首歌，冷峻、坦白、毫不留情。《Tangled Up in Blue》的时空跳跃至今仍是词作教科书。适合一个人慢慢读词听，别当背景音乐。",
+    "tracks": [
+      {
+        "title": "Tangled Up in Blue",
+        "duration": "5:43"
+      },
+      {
+        "title": "Simple Twist of Fate",
+        "duration": "4:18"
+      },
+      {
+        "title": "You're a Big Girl Now",
+        "duration": "4:36"
+      },
+      {
+        "title": "Idiot Wind",
+        "duration": "7:50"
+      },
+      {
+        "title": "You're Gonna Make Me Lonesome When You Go",
+        "duration": "2:56"
+      },
+      {
+        "title": "Meet Me in the Morning",
+        "duration": "4:22"
+      },
+      {
+        "title": "Lily, Rosemary and the Jack of Hearts",
+        "duration": "8:54"
+      },
+      {
+        "title": "If You See Her, Say Hello",
+        "duration": "4:49"
+      },
+      {
+        "title": "Shelter from the Storm",
+        "duration": "5:02"
+      },
+      {
+        "title": "Buckets of Rain",
+        "duration": "3:23"
+      }
+    ]
   }
 ]
