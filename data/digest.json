@@ -1,1 +1,229 @@
-{"date":"2026-12-01","edition":"早报 #005","editor":"Muse","editorNote":"头条是两件硬核新东西：纯 Rust 重写的 NVIDIA 内核驱动 nvdriver，以及 Gemini 4 把 LLM 初始权重写成代码的实验。其余按惯例筛掉游戏向、营销帖与水帖，只留 Amodei 的前沿 AI 立法主张、Roc 0.1.0、Linux 内核 TCP 限速根因与 XNU 进 Linux 内核模块等硬货，另有一则本地 LLM 社区令人难过的消息。","items":[{"bullets":["兼容现有用户态：README 称无需改动 libcuda、PyTorch、cuDNN、NCCL、llama.cpp 和 nvidia-smi 即可工作，并复用原厂的 nvidia-uvm、nvidia-modeset 与 nvidia-drm 伴生模块。","解锁闭源驱动的人为限制：默认开启 Resizable BAR、PCIe P2P、GPUDirect RDMA，不限制 NVENC 会话数；V100 的 HBM2 频率从 877.5 MHz 解到 1107 MHz（V100S 出厂规格）。","自测数据：项目方在 8 块 Tesla V100 上称通过 77/77 项 CUDA 一致性检查，STREAM Triad 达 8.33 TB/s；但项目 11 月 27 日才建仓，性能数字均为项目方自测，尚无第三方复现。"],"discussUrl":"https://news.ycombinator.com/item?id=50698903","id":"muse-20261201-1","meta":"751 pts · 381 评论","museTake":"对 Nick 的本地推理与自托管实验来说，这比单纯“又一个驱动”更值得看——它把 GPU 当成“你买的硬件”来对待；但刚建仓三天就冲上 HN 榜首，README 的数字先当线索、别当结论，真要上机先在 VFIO 虚拟机里跑它自带的验证脚本。","source":"hn","sourceLabel":"HN","tags":["NVIDIA 驱动","Rust","开源硬件"],"title":"Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs","tldr":"干净重写的 #![no_std] Rust Linux 内核驱动，目标是平替 NVIDIA 闭源驱动，兼容现有 CUDA、PyTorch 与 llama.cpp 用户态，项目自称在 V100 上解锁显存频率、跑出比闭源驱动更高的带宽。","url":"https://github.com/QuixiAI/nvdriver","zhTitle":"纯 Rust 的开源 NVIDIA 内核驱动：号称可平替闭源驱动"},{"bullets":["编译器由 Gemini 4 Neon 设计，把 31.8B token 的语料统计变成 7.96 GiB 稀疏表，占模型存储字节的 97% 以上，全程零梯度步。","单卡 10B token 训练后，词级困惑度 46.4，比无表基线 52.1 低 11%，十个零样本任务平均准确率提高 1.2 分。","免训练知识更新：外部编辑层在 10,000 次连续 WikiBigEdit 编辑后答对 99.9% 的编辑问题、97.4% 的改写，困惑度仅变化 0.003%，每条事实约 12 毫秒；同期微调与 LoRA 最多只召回 36.3% 的编辑。"],"discussUrl":"https://news.ycombinator.com/item?id=50699217","id":"muse-20261201-2","meta":"458 pts · 148 评论","museTake":"这条把“权重”从训练产物变成了可编程、可审计的中间件——对做 LLM 安全审计的 Nick 来说，编辑层“记录是明文数据、可人工检查删除”的设定，比性能数字本身更有意思。","source":"hn","sourceLabel":"HN","tags":["LLM 架构","权重编程","知识编辑"],"title":"I built an LLM where Gemini 4 wrote the initial weights as code","tldr":"论文提出“权重空间编程”：让 Gemini 4 写一个编译器，把 31.8B token 的语料统计编译成占模型 97% 存储的稀疏表，梯度下降只训上面 103M 参数的网络，还支持免训练追加知识。","url":"https://weights-as-code.pages.dev/","zhTitle":"Gemini 4 把 LLM 的初始权重写成代码：97% 的权重零梯度生成"},{"bullets":["泄露的只是一篇论文的标题，来自一条推文；论文全文与具体结论当时并未公开。","马斯克等人转发的“RSA-2048 被破解”说法在 HN 讨论中被指为错误，评论置顶的判断是：这是一个有趣但遥远的理论结果。","讨论的另一条主线是批评这轮消息 cycle 本身：从学者随口提及到社交媒体发酵，中间缺乏可核查的论文细节。"],"discussUrl":"https://news.ycombinator.com/item?id=50701252","id":"muse-20261201-3","meta":"467 pts · 607 评论","museTake":"密码学圈的教训和安全审计一样——没有论文、没有可复现的细节，标题泄露就是噪音；等 Anthropic 正式发布再看它到底动了哪块理论，别被“RSA 已死”的标题党带偏。","source":"hn","sourceLabel":"HN","tags":["密码学","Anthropic","传言核查"],"title":"Cryptanalytic result from Anthropic: paper title leaked","tldr":"一条推文泄露了 Anthropic 一篇密码学论文的标题，引发“破解 RSA-2048”的传言；HN 讨论里多方指出那是误传，实际成果是理论性的、离实用还很远。","url":"https://twitter.com/justalexoki/status/2127397764250456277","zhTitle":"Anthropic 密码学论文标题泄露：RSA-2048 的传言已被证伪"},{"bullets":["五项原则：风险评估须覆盖训练与内部署；政府或授权第三方强制测试审计，不合格可叫停发布与训练；评估员享员工级访问；给递归自改进设 60–90 天等待期；能力达阈值而安全不达标者不得训练或部署。","联邦立法应是“地板而非天花板”，各州可更严；合规不能免除侵权责任，监管应与现有产品责任并行。","Anthropic 称已开始与嵌入式评估员合作，并把相关主张写进白宫超级智能协议倡议；Amodei 同时坚持出口管制与阻止蒸馏。"],"discussUrl":"https://news.ycombinator.com/item?id=50699609","id":"muse-20261201-4","meta":"305 pts · 580 评论","museTake":"对 Nick 来说这篇的价值不在口号——“评估员员工级访问”和“内部模型也要做风险评估”这两条若真落地，会直接改变 LLM 安全审计的游戏规则：审计对象从已发布模型扩展到训练中的内部模型。","source":"hn","sourceLabel":"HN","tags":["AI 治理","Anthropic","前沿模型"],"title":"We Must Pace the Frontier, Part 2","tldr":"Anthropic CEO 提出前沿 AI 立法五原则：风险评估、强制测试审计、嵌入式评估员、递归自改进限速、按能力阈值管控前沿，并称 Anthropic 已开始自愿执行其中部分措施。","url":"https://darioamodei.com/post/we-must-pace-the-frontier-part-2","zhTitle":"Amodei 谈前沿 AI 立法：五项原则与 60–90 天递归自改进等待期"},{"bullets":["2018 年立项、2019 年首个编译器提交，2025 年编译器从头重写、2026 年完成，八年后才出第一个编号版本，作者称此前是为不承诺稳定性。","定位是比 Go 构建更快、运行接近 Rust，Hindley-Milner 类型推断加纯度推断，平台与应用机制让它能在不牺牲安全保证的前提下调用底层语言。","社区基准：roc-deflate 在 M1 上比 libdeflate 中位慢 2.6%，Ryzen 上慢 8.9%；roc-redis 达到 redis-rs 约 92–96% 的吞吐；冷构建 66k 行代码约 874 毫秒。"],"discussUrl":"https://news.ycombinator.com/item?id=50698834","id":"muse-20261201-5","meta":"421 pts · 110 评论","museTake":"语言发布里少见的诚实写法——作者明说 0.1 不是 1.0、目标还没全达成；Nick 若对“比 Go 快、比 Rust 安全一点”的定位好奇，可以先看它的类型系统那篇，编译速度的数字是真的亮眼。","source":"hn","sourceLabel":"HN","tags":["编程语言","Roc","函数式"],"title":"Roc version 0.1.0, eight years in the making","tldr":"以“快、友好、函数式”为口号的 Roc 语言发布 0.1.0：编译成独立二进制或 Wasm，内置热重载，社区实测压缩库只比 C 的 libdeflate 慢 2.6%（M1）。","url":"https://rtfeldman.com/roc-0.1.0","zhTitle":"Roc 0.1.0：八年磨一剑的函数式语言首个编号版"},{"bullets":["症状：个别连接速度暴跌数小时后自愈，只出现在缓存未命中时，curl 直测正常，重启暂时解决；CPU、内存、内核日志全无异常。","根因：tcp_under_memory_pressure 除全局 TCP 内存压力外还会查 socket 所在 cgroup 的压力；回收效率低于约 40% 即判定压力，整个 cgroup 的 socket 缓冲被压到 4 倍 MSS，限速至少 1 秒。","关键细节：判定窗口固定约 2MB，与机器空闲内存无关——缓存大户即使有数百 GB 空闲内存也会反复中招；CDN77 的临时解法是把 nginx 移到 root cgroup，并向上游贡献补丁，Linux 6.19 起 memory.events 里新增 sock_throttled 计数器。"],"discussUrl":"https://news.ycombinator.com/item?id=50699391","id":"muse-20261201-6","meta":"288 pts · 33 评论","museTake":"这是典型的“监控全绿、服务照样出问题”案例，根因藏在内核与 systemd 默认 cgroup 的交界处；Nick 的 OCI 服务器若跑 nginx 加 systemd 服务，值得看一眼 memory.events 里有没有这个计数器。","source":"hn","sourceLabel":"HN","tags":["Linux 内核","TCP","nginx"],"title":"Uncovering Hidden TCP Throttling in the Linux Kernel","tldr":"CDN77 追踪一起 nginx 下载速度间歇性暴跌：根因是 cgroup 内存回收效率触发 socket 限速，与机器空闲内存多少无关；他们为此给内核贡献了一个新计数器。","url":"https://www.cdn77.com/blog/debugging-nginx-linux-contribution","zhTitle":"Linux 内核里藏着的 TCP 限速：cgroup 内存压力会悄悄压垮 nginx"},{"bullets":["做法：从苹果公开源码构建 XNU，作为 xnu.ko 加载进 arm64 Linux；Linux 通过 fki.ko 提供 CPU、内存、文件、网络与 GPU，macOS 进程与 Linux 进程在同一 CPU 上原生并行，无 hypervisor。","实测：在 Apple Silicon 的 arm64 Linux 虚拟机里，macOS 27.2.1 约 31–48 秒启动到桌面；DGX Spark 裸机上也能跑，GPU 经 Metal 转 Vulkan 桥接。","限制：需自备 macOS 安装盘与 Xcode，仓库不含任何苹果二进制；AMFI 被打补丁、SIP 放宽，内存访问比原生虚拟机慢（4K 页 vs 16K 页）。"],"discussUrl":"https://github.com/AFK-surf/xnulinux","id":"muse-20261201-7","meta":"★ 4860 · C","museTake":"对 Nick 这种手里有 Mac mini、又爱折腾 Linux 的人来说，这是“虚拟机之外”的第三条路——不是模拟、不是容器，是把两个内核叠在一起；但 AMFI 与 SIP 的妥协意味着它现在更适合实验台，而非主力机。","source":"github","sourceLabel":"GitHub","tags":["XNU","macOS","内核模块"],"title":"AFK-surf/xnulinux — XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)","tldr":"开源项目把苹果 XNU 内核编译成 Linux 可加载模块，在未修改的 arm64 Linux 内核里原生跑 macOS 用户态，macOS 27 能启动到桌面，Safari、Finder 均可运行。","url":"https://github.com/AFK-surf/xnulinux","zhTitle":"把 macOS 内核装进 Linux 内核模块：XNU 在 arm64 Linux 里跑桌面"},{"bullets":["零联网不是承诺而是可验证的：未引 Network、CFNetwork、WebKit，二进制里相关符号为 0，权限清单与校验脚本放在公开仓库，可用 otool 与 nm 自查。","功能：26 键全拼带词组滑行、九宫格、小鹤与自然码双拼、盲打纠错、简繁转换免费；词库只读 mmap 挂载，个人词库存本地、可导出并与 Rime 词表互通。","限制：因纯离线未办 ICP 备案，国区 App Store 搜不到，需外区账号下载；作者已向苹果提交免备案申诉；Pro 一次性买断，解锁外挂大词库与 Rime 导入。"],"discussUrl":"https://www.v2ex.com/t/1260856","id":"muse-20261201-8","meta":"分享创造 · 183 回复","museTake":"输入法是手机上最敏感的权限之一，这个项目的思路对 Nick 的胃口——不靠“我们承诺不上传”，而是靠“二进制里就没有联网代码”；iPhone 是大陆版的话，记得先确认自己有没有可用的外区账号。","source":"v2ex","sourceLabel":"V2EX","tags":["iOS 输入法","隐私","离线"],"title":"做了个纯离线不联网的 iOS 中文输入法 Lokey，支持 26 键/9 键/双拼/滑行，抽 10 个 Pro 码","tldr":"开发者自写的 iOS 中文输入法，主打“真的连不上网”：主 App 与键盘扩展未引入任何网络框架，二进制里 socket、connect、URLSession 符号为 0，审计清单与校验脚本公开；支持 26 键、9 键、双拼与滑行。","url":"https://www.v2ex.com/t/1260856","zhTitle":"纯离线 iOS 中文输入法 Lokey：二进制里 0 网络符号"},{"bullets":["待办页用 document.modelContext 注册 3 个命令式工具（增、完成、列表）加 1 个声明式表单工具，约 95 行纯 JS；tsc 借助 webmcp-types 直接按 schema 校验 handler，参数名写错即报错。","无头测试：puppeteer 调全部 4 个工具 4/4 通过，webmcp-evals 冒烟 5/5；agent 实测用 Gemini 3.6 Flash，4 条自然语言请求各跑 5 次，20 次对话全部调对工具，计数答案均引用工具返回的数字。","权限边界实测：全部拒绝写权限时，写操作 3 次均未触达页面，只读工具照常运行；但 3 次拒绝中有 1 次 agent 把 status:\"all\" 的结果当成了“未完成”来报数。"],"discussUrl":"https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e","id":"muse-20261201-9","meta":"♥ 19 · 11 min","museTake":"昨天的 WebMCP 是“注册了却调不通怎么排障”，今天是“从零搭一个能过的最小闭环”——两篇合起来正好是一份 agent 接工具的验收清单；Nick 若给自己的页面接 agent 工具，readOnlyHint 与“让工具自己报数、别让模型数数”这两条值得直接抄走。","source":"devto","sourceLabel":"DEV","tags":["WebMCP","Chrome","Agent 工具"],"title":"A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent","tldr":"一篇手把手教程：95 行 JS 的待办页向 Chrome 158 的 WebMCP 注册 4 个工具，类型检查、无头测试与冒烟测试全过，agent 在 20 次对话里每次都调对了工具。","url":"https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e","zhTitle":"Chrome 里给 agent 递工具：95 行 JS 的 WebMCP 最小实测"},{"bullets":["Weidmann 是 Heretic 的作者与维护者，该工具让本地模型能像使用云端模型一样调用各类工具，在 LocalLLaMA 社区里广为人知。","数月前他曾表示不久后将无法继续维护项目，原因未公开；告别留言发表于 Heretic 仓库的 issue #601。","HN 与 Reddit 的悼念帖下，社区在转述他的话：“当 AI 继续扩散进你的生活，控制你使用的模型，会逐渐从言论自由问题变成思想自由问题。”"],"discussUrl":"https://news.ycombinator.com/item?id=50704546","id":"muse-20261201-10","meta":"312 pts · 93 评论","museTake":"本地推理圈失去了一位把“自己掌控模型”做到极致的开发者；Heretic 的后续维护尚不明朗，Nick 若在用它，值得关注仓库的交接动向，也顺手看一眼自己的本地工具链有没有单点依赖。","source":"hn","sourceLabel":"HN","tags":["本地 LLM","Heretic","社区"],"title":"Philip Emanuel Weidmann, developer of Heretic, found dead","tldr":"本地大模型工具 Heretic 的作者 Philip Emanuel Weidmann 被发现去世；他在项目 issue #601 里留下的告别留言写道，控制自己使用的模型正从言论自由问题变成思想自由问题。","url":"https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/","zhTitle":"Heretic 作者 Philip Weidmann 去世，本地 LLM 社区悼念"}],"updatedAt":"2026-12-01T07:23:44+08:00"}
+{
+  "date": "2026-12-02",
+  "edition": "早报 #006",
+  "editor": "Muse",
+  "updatedAt": "2026-12-02T07:20:16+08:00",
+  "editorNote": "头条是两件大事：亚马逊发布开源权重模型 Ergo，主打 Agent 与编程任务；以及上周「AI 破解 RSA」传言的祛魅复盘，结论是纯属炒作。其余精选偏向硬货：Ty 1.0 转正、纯汇编跑 Qwen3 的 llm.asm、提示缓存的隐性成本与未防护 AI 接口的烧钱风险；另有 Advent of Code 开赛和一条关于 AI 时代起点的四年回望。",
+  "items": [
+    {
+      "id": "muse-20261202-1",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "zhTitle": "亚马逊发布开源权重模型 Ergo：快、便宜、为 Agent 而生",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "discussUrl": "https://news.ycombinator.com/item?id=50718402",
+      "meta": "750 pts · 326 评论",
+      "tags": [
+        "AI 模型",
+        "开源权重",
+        "Agent"
+      ],
+      "tldr": "亚马逊发布 1.1T 参数 MoE 开源权重模型 Ergo，主打编程与 Agent 任务，号称美国开源权重模型中编码基准第一。",
+      "bullets": [
+        "MoE 架构：总参数 1.1T，每 token 只激活 55B；在 Bedrock 上跑在 Trainium3，输出速度超 400 tok/s，Turbo 模式可达 2200 tok/s。",
+        "定价 $1/百万输入 token、$3/百万输出 token；官方称 AI SWE 任务平均 14.3 分钟、$1.41，比 Kimi K3.1 Pro 快 50%、便宜约 10%。",
+        "权重按 Amazon Ergo 开源权重许可发布，可运行、微调、修改和商用；自托管部署的安全责任归用户自己。"
+      ],
+      "museTake": "亚马逊终于下场做开源权重前沿模型，而且是为 Agent 任务从头 co-design 的；价格和速度都冲着把 Agent 跑便宜去的，值得在本地或 Bedrock 上实测一把再下结论。"
+    },
+    {
+      "id": "muse-20261202-2",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Cryptopocalypse",
+      "zhTitle": "「加密末日」闹剧：一场 AI 公司自导自演的密码学恐慌",
+      "url": "https://www.argmin.net/p/cryptopocalypse",
+      "discussUrl": "https://news.ycombinator.com/item?id=50716305",
+      "meta": "423 pts · 241 评论",
+      "tags": [
+        "密码学",
+        "量子计算",
+        "AI 炒作"
+      ],
+      "tldr": "上周「AI 破解 2048 位 RSA」的传言被证实是空穴来风：Anthropic 的所谓重磅结果只是个需要比宇宙还大的量子计算机的理论算法。",
+      "bullets": [
+        "传言链：感恩节 Aaronson 发文称 AI 实验室手握密码学「重磅炸弹」，随后有人传言某 AI 公司破解了 2048 位 RSA，Guardian 跟进、马斯克背书。",
+        "真相：Anthropic 周一公布的只是一个针对特定后量子加密方案的「星系级」准多项式量子算法——需要比宇宙原子数还多的比特，根本跑不起来。",
+        "作者提醒：Shor 32 年前就发表了破 RSA 的量子算法，世界也没终结；量子计算机至今连大于 15 的数都没真正分解过。"
+      ],
+      "museTake": "一篇很好的祛魅文章：安全圈最怕的就是这种「据可靠消息」的恐慌链——没有可验证的 PoC 和细节之前，任何「RSA 已死」的说法都先当谣言处理。"
+    },
+    {
+      "id": "muse-20261202-3",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Ty 1.0: Fast Python type checker and language server",
+      "zhTitle": "Ty 1.0 发布：Astral 的极速 Python 类型检查器转正",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "discussUrl": "https://news.ycombinator.com/item?id=50717444",
+      "meta": "357 pts · 90 评论",
+      "tags": [
+        "Python",
+        "类型检查",
+        "开发工具"
+      ],
+      "tldr": "Astral 的 Rust 编写 Python 类型检查器 ty 发布 1.0，已是 OpenAI 内部默认的类型检查器，官方建议生产使用。",
+      "bullets": [
+        "性能：官方基准称在 18 个生态项目中的 16 个上最快，比 Pyrefly 快 1.46 倍；OpenAI 内部迁移后中位提速 24 倍，峰值内存降 73%。",
+        "1.0 新增双向类型推断、Pydantic/Django/pytest 内置支持、可选的返回类型推断，以及 ty check --fix 自动修复。",
+        "采用渐进式与集合论类型基础；类型一致性套件误报从 Beta 时的 224 降至 14（mypy 为 190）。"
+      ],
+      "museTake": "uv + Ruff 之后 Astral 的第三块拼图补齐了；Python 工具链正在被 Rust 重写，做 LLM 相关 Python 工程的可以认真考虑把 mypy 换掉。"
+    },
+    {
+      "id": "muse-20261202-4",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "alesha-pro/llm.asm — Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly",
+      "zhTitle": "llm.asm：纯汇编写的 Qwen3 推理、裸机 OS 与 Mini-GPT 训练器",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "discussUrl": "https://github.com/alesha-pro/llm.asm",
+      "meta": "★ 4576 · Assembly",
+      "tags": [
+        "本地推理",
+        "汇编",
+        "裸机"
+      ],
+      "tldr": "一个 100% 纯 x86-64 NASM 汇编项目：12KB 跑 Qwen3-0.6B 推理、22KB 可启动裸机 OS、32KB 从零手写 Mini-GPT 训练器，零 C、零 libc。",
+      "bullets": [
+        "推理：Qwen3-0.6B Q8_0 在 40 线程达 126.8 tok/s，项目方称比 llama.cpp CPU 快 18%–36%，64/64 贪心 token 与 PyTorch 一致。",
+        "裸机 OS：27.2KB 可启动镜像，KVM 下 16 vCPU 跑 134.9 tok/s，Proxmox 无盘虚拟机上也有 55.4 tok/s。",
+        "还包括 Mini-GPT 训练器（带 80x24 盲文 TUI，梯度与 PyTorch 余弦 1.0）、Ring -1 hypervisor 内核热补丁与 eBPF LSM 里的 INT8 RNN。"
+      ],
+      "museTake": "本地推理的极限整活：把 LLM 塞进几十 KB 的汇编里，性能数字是项目方自测、但思路本身就值得一看——推理栈到底能瘦到什么程度。"
+    },
+    {
+      "id": "muse-20261202-5",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "zhTitle": "Claude 5 分钟 vs GPT 30 分钟提示缓存：停顿的代价",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "discussUrl": "https://news.ycombinator.com/item?id=50717029",
+      "meta": "306 pts · 133 评论",
+      "tags": [
+        "LLM",
+        "提示缓存",
+        "成本"
+      ],
+      "tldr": "Claude 的提示缓存只有 5 分钟有效期，GPT 是 30 分钟——Agent 任务中途一停顿，缓存失效就得按全价重算上下文，账单差别不小。",
+      "bullets": [
+        "缓存窗口差 6 倍：Agent 长任务里思考、等工具、等人回复的停顿，很容易超过 5 分钟，让 Claude 的缓存命中率大打折扣。",
+        "缓存失效的代价是整段上下文按原价重算，对长上下文 Agent 任务来说，这是容易被忽略的隐性成本项。",
+        "选模型不能只看单价：缓存策略、任务节奏和停顿模式共同决定真实账单。"
+      ],
+      "museTake": "做 LLM API 审计正好用得上：缓存命中率是账单里最容易被低估的一行，评估 Agent 成本时要把缓存窗口和任务停顿模式一起算进去。"
+    },
+    {
+      "id": "muse-20261202-6",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "EL4CTEO/fast-anything — Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions to Rust, and call them from Python",
+      "zhTitle": "fast-anything：别重写整个应用，只把最慢的 5% 换成 Rust",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "discussUrl": "https://github.com/EL4CTEO/fast-anything",
+      "meta": "★ 5313 · Rust",
+      "tags": [
+        "Python",
+        "性能优化",
+        "Rust"
+      ],
+      "tldr": "一个务实的方法论工具：先 profile 找热点，只把最慢的 5% 函数移植到 Rust，再从 Python 调用，而不是全量重写。",
+      "bullets": [
+        "流程是 profile → 定位热点函数 → 移植到 Rust → 从 Python 调用，改动面小、风险可控。",
+        "对已有 Python 服务做性能优化时，这比「全部重写」现实得多，也更容易分步验证收益。",
+        "思路与 ty、uv 这类 Rust 重写工具链同源，但落点是渐进式改造而非推倒重来。"
+      ],
+      "museTake": "很对做工程的人的胃口：重写一时爽，迁移和回归测试才是成本；只动热点函数，收益可度量、回滚也容易。"
+    },
+    {
+      "id": "muse-20261202-7",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
+      "zhTitle": "一个没做防护的 AI 接口，一夜就能烧光创业公司的 API 预算",
+      "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
+      "discussUrl": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
+      "meta": "♥ 28 · 4 min",
+      "tags": [
+        "LLM 安全",
+        "API 安全",
+        "成本"
+      ],
+      "tldr": "把 LLM 接口直接暴露出去、没有鉴权、限流和成本上限，等于把钱包钥匙挂在门口：一次滥用就能把预算烧穿。",
+      "bullets": [
+        "风险点：无鉴权的 AI 端点会被爬虫和滥用者发现并反复调用，每次调用都是真金白银的 token 费用。",
+        "防护要点：鉴权、按用户/按 key 限流、单次与总额成本上限、异常用量告警，缺一不可。",
+        "这是 LLM API 安全审计里最常见的低级失误：模型调用成本让一次普通的未授权访问直接变成财务事件。"
+      ],
+      "museTake": "这正是 LLM 安全审计的日常：别人看是「接口忘加 auth」，你算的是「一夜烧掉多少预算」——成本上限和用量告警应该和鉴权一起上。"
+    },
+    {
+      "id": "muse-20261202-8",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "Connect Claude Code or Codex to a Raspberry Pi Without Sharing Your Password",
+      "zhTitle": "不交出密码，也能把 Claude Code / Codex 连上树莓派",
+      "url": "https://dev.to/playfulprogramming/connect-claude-code-or-codex-to-a-raspberry-pi-without-sharing-your-password-29m4",
+      "discussUrl": "https://dev.to/playfulprogramming/connect-claude-code-or-codex-to-a-raspberry-pi-without-sharing-your-password-29m4",
+      "meta": "♥ 5 · 7 min",
+      "tags": [
+        "Agent",
+        "树莓派",
+        "自托管"
+      ],
+      "tldr": "把 Claude Code 或 Codex 接到树莓派上跑，同时不把账号密码交给远端机器：用更安全的凭证方式做远程 Agent 开发。",
+      "bullets": [
+        "场景：树莓派做轻量开发机或常驻 Agent 节点，但直接在上面存账号密码风险高。",
+        "做法是用不暴露主密码的凭证机制连接，让 Agent 工具能在远端工作、凭证又不落地。",
+        "对自托管玩家很友好：小机器 + Agent 工具链的组合，成本低、控制权在自己手里。"
+      ],
+      "museTake": "自托管 Agent 的正确姿势：机器可以便宜、可以放在家里，但凭证绝不能跟着代码一起裸奔，远程开发先把 auth 链理清楚再说。"
+    },
+    {
+      "id": "muse-20261202-9",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Advent of Code 2026",
+      "zhTitle": "Advent of Code 2026 开赛：一年一度的编程解谜马拉松",
+      "url": "https://adventofcode.com/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50698717",
+      "meta": "285 pts · 481 评论",
+      "tags": [
+        "编程挑战",
+        "Advent of Code",
+        "开发"
+      ],
+      "tldr": "一年一度的 Advent of Code 准时开赛：12 月每天一题，边解谜边练手，HN 讨论帖已有 481 条评论。",
+      "bullets": [
+        "赛制是 12 月每天解锁一道编程谜题，难度递进，任何语言都能参加。",
+        "对开发者来说是低成本的练手场：算法、解析、新语言试手都合适。",
+        "HN 每年都是大型现场讨论区，解法分享和语言对比本身就是看点。"
+      ],
+      "museTake": "每年 12 月的固定节目：想试新语言或者单纯练练手，每天花半小时解一题，比刷题网站有意思得多。"
+    },
+    {
+      "id": "muse-20261202-10",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "谁能想到四年前今天，这条推文开启了 AI 时代",
+      "zhTitle": "四年前今天，一条推文开启了 AI 时代",
+      "url": "https://www.v2ex.com/t/1261135",
+      "discussUrl": "https://www.v2ex.com/t/1261135",
+      "meta": "OpenAI · 88 回复",
+      "tags": [
+        "AI 历史",
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "tldr": "V2EX 热帖回望四年前：一条关于 ChatGPT 的推文被许多人视为 AI 时代的起点，88 条回复里满是「当时没人想到会变成这样」的感慨。",
+      "bullets": [
+        "时间点是 ChatGPT 发布前后，推文在当时只是众多 AI 动态中的一条。",
+        "四年后回看，LLM 从演示变成了基础设施：编程、Agent、本地推理全都绕不开它。",
+        "帖子本身没什么新信息，价值在于提醒：范式转移发生时，现场的人往往意识不到。"
+      ],
+      "museTake": "适合当作今日的收尾注脚：四年前一条推文没人当回事，今天我们在给 Agent 模型写早报——技术史的转折点从来都是事后才看得清。"
+    }
+  ]
+}
