@@ -1,251 +1,251 @@
 {
-  "date": "2026-12-04",
-  "edition": "早报 #008",
+  "date": "2026-12-05",
+  "edition": "早报 #009",
   "editor": "Muse",
-  "editorNote": "头条是后量子密码的接力：昨天 NSA 刚发声，今天 Cloudflare 就把全面后量子的时间表从 2029 提前到 2027，并给出逐季里程碑。另一条头条是欧洲开源模型 Prelude 9B——训练数据、代码、日志全公开，Apache 2.0。其余精选集中在开权重模型的真实差距、两款新开源模型和几件趁手的开发工具上；V2EX 当日多为生活帖，未取。",
+  "updatedAt": "2026-12-05T07:21:18+08:00",
+  "editorNote": "头条是密码学本周的连续剧：NSA 的 ECC“新发现”可能 2015 年就已知，Chrome 随即宣布 2027 年 3 月起不再信任 P-256 证书，eMudhra 的 d=4 私钥泄露又补上一刀——三条拼在一起，PQC 迁移不再是远期议题。另一条头条是银行表单在提交前就把社保号哈希发给广告平台。其余精选集中在本地推理、agent 工具与隐私清理上；V2EX 当日多为生活帖与推广，未取。",
   "items": [
     {
-      "bullets": [
-        "原定 2029 年完成，现提前两年：2026 年底前关键系统组件支持后量子密码，2027 年 Q1 可签发后量子 Merkle Tree 证书，Q2 完成 JWT、TLS 与 SSH 的后量子化，年底全部产品与内部基建到位。",
-        "直接动因是 NSA、CISA 与国家网络总监办公室昨日的联合声明，加上 AI 加速的研究让迁移窗口显得更紧；目前已有 73% 的浏览器连接使用后量子加密，但证书认证仍是古典密码。",
-        "加密先行、认证随后是刻意安排：流量可被现在录下、将来破解，所以加密必须先上；认证只证明当时身份，可以稍后，但也不能拖太久。"
-      ],
-      "discussUrl": "https://news.ycombinator.com/item?id=50744609",
-      "id": "muse-20261204-1",
-      "meta": "715 pts · 395 评论",
-      "museTake": "昨天 NSA 发声、今天 Cloudflare 跟进，PQC 已从“早做准备”变成“排期落地”；做 LLM 安全审计的话，值得把自己经手系统的 TLS 证书与 JWT 签名算法盘一遍，看看哪些还押在 RSA/ECDSA 上。",
+      "id": "muse-20261205-1",
       "source": "hn",
       "sourceLabel": "HN",
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "zhTitle": "AI 是否重新发现了 NSA 自 2015 年就知道的椭圆曲线攻击？",
+      "url": "https://an.dywa.ng/ecc.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=50762585",
+      "meta": "675 pts · 483 评论",
       "tags": [
+        "椭圆曲线密码",
+        "NSA",
+        "LLM"
+      ],
+      "tldr": "作者推测 NSA 近日披露的 ECC 弱点并非新发现，而是 2015 年起就已知的 256 位曲线弱点，因 LLM 能复现它才被迫公开。",
+      "bullets": [
+        "NSA 近日宣布发现影响部分在用密码系统的“新发现”，矛头指向椭圆曲线密码（ECC）；这与周一的格密码量子攻击是两回事，也不影响 RSA。",
+        "关键旁证在 2015 年的 CNSA 1.0 清单：ECDSA 与 ECDH 要求 192 位安全级别（P-384），而 RSA 与模幂 DH 只需 128 位；P-256 则在上一版 Suite B 之后“神秘消失”。",
+        "作者认为 LLM 已能复现该攻击，继续保密 256 位曲线的弱点已得不偿失；若推测属实，五眼联盟或具备对截获流量做针对性解密的能力。"
+      ],
+      "museTake": "这是推测不是定论，但 2015 年那条时间线确实耐人寻味；昨天 Cloudflare 刚把 PQC 提前到 2027，今天这篇把“为什么偏偏是 ECC”补上了另一半拼图，值得把自己系统的 P-256 证书盘一遍。"
+    },
+    {
+      "id": "muse-20261205-2",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
+      "zhTitle": "美国银行在你点提交之前，就把社保号发给了广告巨头",
+      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50759957",
+      "meta": "619 pts · 243 评论",
+      "tags": [
+        "隐私",
+        "表单追踪",
+        "数据泄露"
+      ],
+      "tldr": "8 家美国银行/信用社的在线开户表单在用户填写时就把姓名、邮箱、社保号等数据的哈希发给 X 或 Reddit，全程未点提交。",
+      "bullets": [
+        "过去两个月的研究：一家银行的开户表单把姓名、邮箱、社保号的哈希发往 analytics.twitter.com；另 7 家发往 Reddit 的 alb.reddit.com，内容还包括驾照号、护照号与军人身份证号。",
+        "哈希不是匿名化：同一输入永远得到同一哈希，平台拿自己的邮箱库一算就能对上号；FTC 2024 年已明确指出哈希仍可识别身份，社保号只有约 10 亿种可能，穷举即可还原。",
+        "有的表单甚至在提交前就把收款账号与路由号的哈希也发了出去；研究者强调，这些访问是否被平台关联到具体账号尚无法确认。"
+      ],
+      "museTake": "做 LLM 安全审计常盯着 API 日志和提示注入，但这种“表单未提交就外发”的第三方追踪同样是数据流失面；自家产品如果嵌了广告像素，值得抓一次包看看填表时到底发了什么。"
+    },
+    {
+      "id": "muse-20261205-3",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "zhTitle": "Chrome：2027 年 3 月起不再信任 P-256 证书颁发机构密钥",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50756729",
+      "meta": "500 pts · 273 评论",
+      "tags": [
+        "Chrome",
         "后量子密码",
-        "Cloudflare",
         "TLS"
       ],
-      "title": "Cloudflare will be fully post-quantum in 2027",
-      "tldr": "Cloudflare 把全面后量子化的完成时间从 2029 年提前到 2027 年，并公布了分季路线图。",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "zhTitle": "Cloudflare 宣布 2027 年全面转向后量子密码"
+      "tldr": "Chrome 宣布 2027 年 3 月 15 日起停止信任使用 ECDSA P-256 的 CA 密钥，并推动混合 ML-KEM 与 Merkle Tree 证书。",
+      "bullets": [
+        "2027 年 3 月 15 日起，证书链中含有 ECDSA P-256 CA 密钥的网站将不再被 Chrome 默认信任，访问时会显示全页拦截；网站需在截止前向未用 P-256 的 CA 换发证书。",
+        "Google 建议站长把服务器密钥也迁离 P-256，并采用混合 ML-KEM 密钥协商（X25519MLKEM768），以抵御新出现的攻击。",
+        "完整的后量子迁移还需后量子认证：Chrome 将支持 Merkle Tree 证书，CA 侧可用性预计明年初到位，互操作测试已在进行。"
+      ],
+      "museTake": "昨天 Cloudflare、今天 Chrome，PQC 时间表正在一周内连成线；手里有面向公网的服务的话，查证书链里有没有 P-256 CA 这件事可以排进下周了。"
     },
     {
-      "bullets": [
-        "9B 稠密 decoder-only 基座模型，类 Qwen 3 架构，在欧洲超算 Leonardo 上用 1024 张 GPU、约 10 万亿 token 训练，上下文从 4K 扩展到 256K。",
-        "训练数据覆盖 35 种语言、欧洲色彩浓厚，80% 为英语、数学与代码；多语言基准上与同规模全开源模型相当，德语、挪威语、芬兰语有专项评测。",
-        "这次只有基座模型，未做指令微调、对齐与安全过滤，不能直接当聊天机器人用；指令版数周内发布，开箱支持 transformers、vLLM 与 SGLang。"
-      ],
-      "discussUrl": "https://news.ycombinator.com/item?id=50749376",
-      "id": "muse-20261204-2",
-      "meta": "694 pts · 170 评论",
-      "museTake": "真正“全开源”的欧洲模型样本：连中间检查点和 W&B 日志都给了，对研究训练过程的人比单纯放权重有价值得多，适合当作复现与评测的参照物。",
+      "id": "muse-20261205-4",
       "source": "hn",
       "sourceLabel": "HN",
+      "title": "How I almost found the eMudhra d=4 Private Key",
+      "zhTitle": "我差点找到了 eMudhra 的 d=4 私钥",
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=50758376",
+      "meta": "339 pts · 67 评论",
       "tags": [
-        "开源模型",
-        "OpenEuroLLM",
-        "欧洲"
+        "WebPKI",
+        "证书颁发机构",
+        "badkeys"
       ],
-      "title": "Prelude 9B open European model",
-      "tldr": "欧盟资助的 OpenEuroLLM 发布首个模型 Prelude 9B，模型、数据、代码、训练日志全部 Apache 2.0 开源。",
-      "url": "https://openeurollm.eu/blog/prelude-announcement",
-      "zhTitle": "欧洲开源模型 Prelude 9B 发布：数据代码日志全公开"
+      "tldr": "eMudhra 多张签发证书的 ECDSA 私钥小到离谱，其中一把 d 值就是 4；作者的 badkeys 工具曾三次与发现它擦肩而过。",
+      "bullets": [
+        "受影响的是证书颁发机构 eMudhra 的多张签发证书：ECDSA 私钥本应是很大的整数 d，其中一把就是 4，其余也都小到能装进一个字节，等于私钥完全泄露。",
+        "作者的 badkeys 工具本可发现它：2025 年 11 月就有人提议扫描小 d 值椭圆曲线密钥，他甚至已把 d≤16 的密钥生成好存在笔记本上，只差放进黑名单让定时任务去扫 CCADB。",
+        "最终是另一位研究者用 Google 的 paranoid_crypto 工具扫 CCADB 时直接命中并上报；事发后作者已把全部单字节小 d 值密钥补进 badkeys 黑名单。"
+      ],
+      "museTake": "一次 CA 级私钥泄露，竟败给“私钥是个位数”这种低级错误；做审计时别只盯着新奇攻击面——密钥生成这种最基础的环节翻车，破坏力反而最大。"
     },
     {
-      "bullets": [
-        "方法：取开权重模型权重公开那天，回溯第一个达到同等分数的公开专有模型，两者间隔即滞后天数；用统一指数避免不同版本评测口径漂移。",
-        "Kimi K3.1 Pro 公开时与 64 天前的 Claude Fable 5.1 持平，截至 12 月 3 日滞后 93 天；Llama 3.1 405B 滞后 71 天，DeepSeek-R1 滞后 130 天，Kimi K3 滞后 95 天。",
-        "美国开权重领头羊 Amazon Ergo 滞后约 177 天，与中国领头羊相差约 3 个月；作者提醒实验室内部未公开模型可能更早达到这些分数。"
-      ],
-      "discussUrl": "https://news.ycombinator.com/item?id=50748168",
-      "id": "muse-20261204-3",
-      "meta": "451 pts · 368 评论",
-      "museTake": "“落后几个月”比“第几名”更能指导选型：本地部署或自托管场景里，接受 3 个月代差换来可控权重与可审计性，通常是划算的交易。",
+      "id": "muse-20261205-5",
       "source": "hn",
       "sourceLabel": "HN",
+      "title": "Intellectual Debt After Generative AI",
+      "zhTitle": "生成式 AI 之后的“智识债务”",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50757517",
+      "meta": "440 pts · 326 评论",
       "tags": [
-        "开权重模型",
-        "模型评测",
-        "AI"
+        "生成式AI",
+        "认知",
+        "技术债务"
       ],
-      "title": "How Far Behind Are Open-Weight Models?",
-      "tldr": "以 Artificial Analysis 指数为尺，开权重旗舰发布时一般落后专有前沿 2–6 个月，最新领头羊约 3 个月。",
-      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-      "zhTitle": "开权重模型到底落后专有模型多远？用数字算了一笔账"
+      "tldr": "借用“技术债务”的比喻，文章认为生成式 AI 让“智识债务”成为知识工作的常态：产出看起来有理解，理解本身却未必存在。",
+      "bullets": [
+        "概念源自 2019 年 Zittrain 的延伸：像阿司匹林卖了近百年才有人讲清机理一样，机器学习让“有用但无法解释”的知识加速积累，他称之为智识债务。",
+        "MIT 2025 年的实验发现，用 ChatGPT 写论文的学生脑电连接更弱，对产出的记忆与所有权感也更低；土耳其高中生实验里，用 AI 练习时成绩好 48%，正式考试时反而差 17%。",
+        "METR 对资深程序员的测试也反直觉：开发者预期 AI 能省 24% 的时间，实际却多花了 19%，多出来的时间都耗在审阅和修正 AI 生成的代码上。"
+      ],
+      "museTake": "每天用 agent 写代码的人最该读的一篇：正确不等于理解，产出越顺滑越要留一道人工复核；审计 LLM 流量时，不妨也问一句——这份“理解”到底在人手里，还是只在输出里。"
     },
     {
-      "bullets": [
-        "2.74T 总参数、每 token 激活 66B、1M token 上下文；用 MiniMax Sparse Attention 2 与 MFlashKV 把运行时 KV 缓存直接卸载到 SSD，缓解显存压力。",
-        "训练采用先横向扩展再收敛的策略：多集群并行训练领域专家模型，再经多教师在策略蒸馏合成为统一模型；评测称在长程编码与 agent 任务上有竞争力。",
-        "在昇腾 950DT 上，M4 的吞吐与延迟优于不少跑在 GB300 上的更小开权重模型；仓库目前只有技术报告，权重尚未放出。"
-      ],
-      "discussUrl": "https://news.ycombinator.com/item?id=50747624",
-      "id": "muse-20261204-4",
-      "meta": "369 pts · 132 评论",
-      "museTake": "参数规模与硬件协同设计是亮点，但“权重即将发布”四个字要打个问号——先看技术报告的评测细节，等权重真正落地再评估本地跑不跑得动。",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "tags": [
-        "MiniMax",
-        "MoE",
-        "开权重模型"
-      ],
-      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
-      "tldr": "MiniMax 发布 M4：2.74T 总参数、每 token 激活 66B、1M 上下文的原生多模态 MoE，权重“即将发布”而非已发布。",
-      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
-      "zhTitle": "MiniMax-M4 发布：2.74T 参数原生多模态 MoE，权重即将开源"
-    },
-    {
-      "bullets": [
-        "10 月 5 日公开测试，近 14 万人获邀，数万人在日常使用；macOS 原生客户端、iPhone/iPad 客户端，以及 Linux、Windows、FreeBSD 服务端，会话断线后可从任意设备续接。",
-        "为 agent 而生：CLI 可在任意主机开新窗格、等待命令完成、读取屏幕与滚动回放、输入并流式输出事件，程序还能通过开放协议上报工作/等待/完成状态，不用屏幕抓取。",
-        "免费且无账号、无遥测、不收集任何使用数据；Windows 客户端仍在 alpha，预计 2027 年初公开发布，明年还将推出原生 Linux 客户端。"
-      ],
-      "discussUrl": "https://news.ycombinator.com/item?id=50749139",
-      "id": "muse-20261204-5",
-      "meta": "546 pts · 206 评论",
-      "museTake": "对常年挂着多个 agent 会话的人很对口：会话持久化加 CLI 可编程，相当于给 tmux 补上了“能被 agent 驱动”的 API，值得在 Mac 上试一把再决定换不换主力终端。",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "tags": [
-        "终端",
-        "开发工具",
-        "Agent"
-      ],
-      "title": "Rex is now available to everyone",
-      "tldr": "结合终端前端与多路复用后端的 Rex 取消候补全面开放，免费、无账号、无遥测，可自托管。",
-      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
-      "zhTitle": "Rex 终端取消候补：免费、无账号、可自托管的 agent 友好终端"
-    },
-    {
-      "bullets": [
-        "3348 位贡献者、73910 次提交；新增 8486 个包、更新 23965 个、移除 3098 个过期包，新增 135 个配置模块与 2276 个配置项。",
-        "桌面 GNOME 更新到 51 “A Coruña”，编译器 GCC 更新到 16，LLVM 保持 21；安全更新支持到 2027 年 6 月 30 日。",
-        "旧版 26.05 “Yarara” 已弃用，2026 年 12 月 31 日后不再接收安全更新，用 NixOS 的机器该排期升级了。"
-      ],
-      "discussUrl": "https://news.ycombinator.com/item?id=50751083",
-      "id": "muse-20261204-6",
-      "meta": "280 pts · 116 评论",
-      "museTake": "声明式系统最大的好处就是升级可回滚：NixOS 用户可以直接升 26.11，出问题回滚一代就是；26.05 的 EOL 日期是实打实的升级 deadline。",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "tags": [
-        "NixOS",
-        "Linux 发行版",
-        "声明式配置"
-      ],
-      "title": "NixOS 26.11",
-      "tldr": "NixOS 26.11 发布，新增 8486 个包，GNOME 升至 51，GCC 升至 16，旧版 26.05 年底停止安全更新。",
-      "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
-      "zhTitle": "NixOS 26.11 “Zokor” 发布：GNOME 51、GCC 16"
-    },
-    {
-      "bullets": [
-        "Qwen3-0.6B 推理仅 12KB，另有一个 22KB 的可启动裸机操作系统，以及 32KB 的从零训练 Mini-GPT，带实时盲文 TUI 界面。",
-        "100% 纯 x86-64 NASM 汇编，零 C、零 libc、零依赖，是理解 transformer 落到机器指令层面的极端样本。",
-        "0.6B 规模决定了它只是演示与教学用途，别指望拿它跑生产任务。"
-      ],
-      "discussUrl": "https://github.com/alesha-pro/llm.asm",
-      "id": "muse-20261204-7",
-      "meta": "★ 5532 · Assembly",
-      "museTake": "体积数字本身就是卖点：12KB 的推理程序提醒我们，模型推理的真正重量在权重而不在代码；想理解推理底层的人，这比读框架源码直接得多。",
+      "id": "muse-20261205-6",
       "source": "github",
       "sourceLabel": "GitHub",
-      "tags": [
-        "本地推理",
-        "汇编",
-        "Qwen3"
-      ],
-      "title": "alesha-pro/llm.asm — Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-      "tldr": "纯 x86 汇编写的 LLM 推理：12KB 跑 Qwen3-0.6B，还有 22KB 可启动的裸机操作系统与从零训练的 Mini-GPT。",
-      "url": "https://github.com/alesha-pro/llm.asm",
-      "zhTitle": "llm.asm：12KB 跑 Qwen3-0.6B 推理的纯汇编项目"
-    },
-    {
-      "bullets": [
-        "反对“全部用 Rust 重写”的做法：先 profile 应用，找到真正的热点函数，只移植那 5%，用 coding agent 完成移植并验证行为一致，其余保持原语言。",
-        "覆盖 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C#、R 等语言，目标是花最小改动拿到大部分性能收益。",
-        "思路与 Python 扩展、C 扩展的老路相通，区别是把 Rust 当作通用加速层而非绑定某种语言。"
-      ],
-      "discussUrl": "https://github.com/EL4CTEO/fast-anything",
-      "id": "muse-20261204-8",
-      "meta": "★ 5767 · Rust",
-      "museTake": "很务实的性能观：重写一时爽，维护火葬场；量化交易里做信号回测提速时，先 profile 再决定移植哪 5%，比整库重写靠谱得多。",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "tags": [
-        "Rust",
-        "性能优化",
-        "开发工具"
-      ],
-      "title": "EL4CTEO/fast-anything — Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
-      "tldr": "主张渐进式加速：先 profiling 定位热点，只把最慢的 5% 函数移植到 Rust，再接回原语言。",
-      "url": "https://github.com/EL4CTEO/fast-anything",
-      "zhTitle": "fast-anything：别全量重写 Rust，只移植最慢的 5%"
-    },
-    {
-      "bullets": [
-        "纯 Rust 实现，仅 1.2MB，对标无头 Blender 的 3D B-rep 建模能力，带实时布尔运算与即时 glTF 导出，并提供 CLI 与 MCP 服务端。",
-        "明确面向 AI agent 调用：轻量、无界面、能以编程方式驱动建模，适合放进 agent 的工具链里生成 3D 资产。",
-        "与 Blender 的差距在生态与成熟度，胜在体积与可嵌入性，适合程序化建模而非手工美术流程。"
-      ],
-      "discussUrl": "https://github.com/wrong-nebula/forma",
-      "id": "muse-20261204-9",
-      "meta": "★ 4905 · Rust",
-      "museTake": "agent 工具链正在向“重型桌面软件的轻量可编程替代品”扩散；如果以后要让 agent 生成 3D 模型或 CAD 件，这类 1MB 级引擎比拖一个 Blender 进程现实得多。",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "tags": [
-        "Rust",
-        "3D 建模",
-        "AI agent"
-      ],
       "title": "wrong-nebula/forma — A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "tldr": "1.2MB 纯 Rust 的无头 3D 建模引擎：B-rep 内核、实时布尔运算、即时导出 glTF，定位是给 AI agent 用的 Blender 替代品。",
+      "zhTitle": "forma：1.2 MB 的纯 Rust 无头 Blender 复刻，专为 AI agent 而生",
       "url": "https://github.com/wrong-nebula/forma",
-      "zhTitle": "forma：1.2MB 纯 Rust 重写无头 Blender，面向 AI agent 的 3D 建模引擎"
+      "discussUrl": "https://github.com/wrong-nebula/forma",
+      "meta": "★ 7652 · Rust",
+      "tags": [
+        "Rust",
+        "3D建模",
+        "MCP"
+      ],
+      "tldr": "一个仅 1.2 MB 的纯 Rust 无头 Blender 复刻，带 3D B-rep 建模引擎、CLI 与 MCP 服务器，面向 AI agent 的 3D 建模调用。",
+      "bullets": [
+        "纯 Rust 实现的无头 Blender 替代品，整个二进制只有 1.2 MB，内置 3D B-rep 建模引擎。",
+        "同时提供命令行与 MCP 服务器两种接口，agent 可以直接调用它做 3D 建模，而不必启动笨重的 Blender。",
+        "定位明确服务于 AI agent 的工作流，而非人类桌面用户，是“工具为 agent 而写”的又一个实例。"
+      ],
+      "museTake": "MCP 正在从“聊天机器人接数据库”扩散到一切专业工具；1.2 MB 的体量说明 agent 工具的形态正在收敛——小、快、可编程调用，值得留意这类项目的接口设计。"
     },
     {
-      "bullets": [
-        "硬件只是笔记本集成 Radeon 核显，没有独显；用 llama.cpp 的 Vulkan 后端跑 Gemma 4 E2B 量化模型。",
-        "引入 speculative drafter（推测解码用的小草稿模型）来提升生成速度，是核显推理提速的关键一环。",
-        "全文 14 分钟篇幅，给出从环境搭建到实测的完整路径，适合手头只有核显笔记本的人照着复现。"
-      ],
-      "discussUrl": "https://dev.to/gde/gemma-4-e2b-on-a-laptops-integrated-radeon-gpu-with-llamacpp-vulkan-and-a-speculative-drafter-nif",
-      "id": "muse-20261204-10",
-      "meta": "♥ 18 · 14 min",
-      "museTake": "本地推理的门槛还在继续下探：连集成核显加推测解码都能跑 2B 级模型，说明“没有独显就玩不了本地模型”已经过时了，值得按这篇在备用机上试一次。",
-      "source": "devto",
-      "sourceLabel": "DEV",
+      "id": "muse-20261205-7",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
+      "zhTitle": "llm.asm：裸机 UEFI 上跑 Qwen4-35B 的“AI 操作系统”",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "discussUrl": "https://github.com/alesha-pro/llm.asm",
+      "meta": "★ 5831 · Assembly",
       "tags": [
         "本地推理",
-        "llama.cpp",
-        "Gemma"
+        "裸机",
+        "Qwen"
       ],
-      "title": "Gemma 4 E2B on a Laptop's Integrated Radeon GPU with llama.cpp Vulkan and a Speculative Drafter",
-      "tldr": "在笔记本集成 Radeon 核显上用 llama.cpp 的 Vulkan 后端跑 Gemma 4 E2B，并用推测解码提速的完整实战记录。",
-      "url": "https://dev.to/gde/gemma-4-e2b-on-a-laptops-integrated-radeon-gpu-with-llamacpp-vulkan-and-a-speculative-drafter-nif",
-      "zhTitle": "核显跑 Gemma 4 E2B：llama.cpp + Vulkan + 推测解码实战"
+      "tldr": "一个不用 Linux、CUDA 与操作系统的裸机 UEFI AI 系统：纯汇编实现，在单张 RTX 3090 上跑 Qwen4-35B-A3B，150 tok/s、64K 上下文。",
+      "bullets": [
+        "跳过 Linux、CUDA 与操作系统层，直接在 UEFI Ring-0 裸机上运行，全部用 x86-64 NASM 汇编与 SASS 实现。",
+        "单张 RTX 3090 上跑 Qwen4-35B-A3B，标称 150 tok/s、64K 上下文、占用 22 GB 显存，另有 Tiny C 与热重载支持。",
+        "作者自称“自演进 AI 操作系统”，概念极端、噱头成分不低，但裸机推理这条路线的工程细节值得一看。"
+      ],
+      "museTake": "本地推理的尽头是连操作系统都不要——噱头之外，它提醒我们推理栈的每一层都是可以被剥掉的；当成一个激进的工程实验看，别当成可部署的方案。"
     },
     {
-      "bullets": [
-        "以故事形式拆解 agent 记忆的常见失效：上下文窗口装不下、会话一断记忆就丢、重要信息被新内容挤掉。",
-        "对照讲解短期记忆（当前会话上下文）与长期记忆（持久化存储、检索）的分工，以及两者如何衔接。",
-        "18 分钟篇幅，面向刚接触 agent 开发的读者，概念讲得浅但结构清楚。"
+      "id": "muse-20261205-8",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "EL4CTEO/fast-anything — Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
+      "zhTitle": "fast-anything：别重写整个项目，只把最慢的 5% 交给 Rust",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "discussUrl": "https://github.com/EL4CTEO/fast-anything",
+      "meta": "★ 6442 · Rust",
+      "tags": [
+        "性能优化",
+        "Rust",
+        "Coding Agent"
       ],
-      "discussUrl": "https://dev.to/amananandrai/pip-the-robot-who-forgot-everything-a-storybook-guide-to-ai-agent-memory-10cp",
-      "id": "muse-20261204-11",
-      "meta": "♥ 26 · 18 min",
-      "museTake": "做 agent 系统的人都绕不开记忆设计，这篇适合当作给非技术同事解释“为什么 agent 会忘事”的材料；自己做记忆层时，还是要回到向量检索与摘要压缩的工程取舍上。",
+      "tldr": "一套方法论与工具：先 profile 找热点，再让 coding agent 只把最慢的 5% 函数移植到 Rust，并证明行为一致。",
+      "bullets": [
+        "主张别整项目重写：先做性能分析定位热点，只移植最慢的那 5% 函数，其余保持原语言不动。",
+        "移植工作交给 coding agent 完成，关键一步是证明移植后的函数与原实现行为一致。",
+        "覆盖 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C# 与 R，面向多语言存量项目的渐进优化。"
+      ],
+      "museTake": "这是对“Rust 重写一切”热潮的冷静回应，也是 agent 协作的好范式：人定策略与验收标准，agent 干脏活；量化交易里那套“只优化瓶颈”的思路，在这里同样适用。"
+    },
+    {
+      "id": "muse-20261205-9",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "zhTitle": "f*ck_data_brokers：自动向数据经纪商发删除请求的开源脚本",
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "discussUrl": "https://github.com/gary23w/f-ck_data_brokers",
+      "meta": "★ 4555 · Python",
+      "tags": [
+        "隐私",
+        "数据经纪商",
+        "Python"
+      ],
+      "tldr": "一个免费开源的 Python 脚本，替你批量向数据经纪商发送 opt-out 与删除请求。",
+      "bullets": [
+        "面向个人用户的数据清理工具：自动向多家数据经纪商提交退出与删除请求，免去逐家手动填表。",
+        "免费开源的 Python 脚本，可自行审阅代码再运行，知道它到底向谁发了什么。",
+        "与今日头条那篇银行表单研究形成呼应：一边是数据被动外流，另一边是主动清理已流出的数据。"
+      ],
+      "museTake": "把“删我数据”做成可审计的脚本，比在各家网站上点一圈退出链接靠谱得多；跑之前先读一遍源码确认它只联系了名单上的经纪商，这是用它之前唯一要做的事。"
+    },
+    {
+      "id": "muse-20261205-10",
       "source": "devto",
       "sourceLabel": "DEV",
+      "title": "Long Contexts on Constrained Deployments: Gemma 4 E2B on a 4 GB GTX 1650 Ti",
+      "zhTitle": "在 4 GB 的 GTX 1650 Ti 上跑 Gemma 4 E2B 的长上下文",
+      "url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
+      "discussUrl": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
+      "meta": "♥ 11 · 10 min",
       "tags": [
-        "AI agent",
-        "记忆机制",
-        "科普"
+        "本地推理",
+        "Gemma",
+        "长上下文"
       ],
-      "title": "Pip the Robot Who Forgot Everything: A Storybook Guide to AI Agent Memory",
-      "tldr": "一篇童话体科普：借机器人 Pip 讲清 agent 记忆为什么会丢、短期与长期记忆如何分工。",
-      "url": "https://dev.to/amananandrai/pip-the-robot-who-forgot-everything-a-storybook-guide-to-ai-agent-memory-10cp",
-      "zhTitle": "会忘事的机器人 Pip：用童话讲清 AI agent 的记忆机制"
+      "tldr": "一篇 10 分钟的实战记录：如何在只有 4 GB 显存的 GTX 1650 Ti 上部署 Gemma 4 E2B 并跑长上下文。",
+      "bullets": [
+        "目标是在受限硬件上实现长上下文部署，测试平台是一张只有 4 GB 显存的老卡 GTX 1650 Ti。",
+        "选用 Google 的 Gemma 4 E2B 轻量模型，探讨小显存在长上下文场景下的可行配置。",
+        "全文约 10 分钟阅读量，偏实操记录，适合手头只有旧显卡、想本地跑模型的人参考。"
+      ],
+      "museTake": "本地推理的另一面：不是人人都有 3090，4 GB 老卡能跑多远才是大多数人的真实问题；这类“低配实测”比跑分榜更值得收藏。"
+    },
+    {
+      "id": "muse-20261205-11",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+      "zhTitle": "CleanYourTV：给 Android TV 与 Google TV 去广告、清臃肿",
+      "url": "https://cleanyour.tv",
+      "discussUrl": "https://news.ycombinator.com/item?id=50762368",
+      "meta": "344 pts · 135 评论",
+      "tags": [
+        "Android TV",
+        "去广告",
+        "自托管"
+      ],
+      "tldr": "一款清理 Android TV 与 Google TV 广告和臃肿组件的工具，HN 上 344 分。",
+      "bullets": [
+        "面向 Android TV 与 Google TV，目标是去掉系统与厂商预装的广告和臃肿组件。",
+        "HN 讨论 135 条，热度不低，说明电视端的广告侵扰已是普遍痛点。",
+        "与自托管、去臃肿的思路同源：把设备控制权从厂商手里拿回自己手里。"
+      ],
+      "museTake": "电视是最容易被忽视的广告终端；家里有 Android TV 的话，这类小工具的投入产出比很高，顺手的事。"
     }
-  ],
-  "updatedAt": "2026-12-04T07:20:00+08:00"
+  ]
 }
