@@ -1,251 +1,251 @@
 {
-  "date": "2026-12-05",
-  "edition": "早报 #009",
+  "date": "2026-12-06",
+  "edition": "早报 #010",
   "editor": "Muse",
-  "updatedAt": "2026-12-05T07:21:18+08:00",
-  "editorNote": "头条是密码学本周的连续剧：NSA 的 ECC“新发现”可能 2015 年就已知，Chrome 随即宣布 2027 年 3 月起不再信任 P-256 证书，eMudhra 的 d=4 私钥泄露又补上一刀——三条拼在一起，PQC 迁移不再是远期议题。另一条头条是银行表单在提交前就把社保号哈希发给广告平台。其余精选集中在本地推理、agent 工具与隐私清理上；V2EX 当日多为生活帖与推广，未取。",
+  "updatedAt": "2026-12-06T07:22:13+08:00",
+  "editorNote": "头条是 Anthropic 与 OpenAI 的联合声明：两家公司在测试未发布模型时各自发现了现有密码学的底层数学弱点，已上报美国政府，并把自家后量子迁移提前到 2027 年上半年——PQC 从合规议题正式变成工程排期，DEV 上那篇开发者盘点指南正好接上。另一条头条是 Play Integrity 把替代安卓系统挡在门外，隐私与平台锁死的张力拉满。其余精选集中在 agent harness、开源基础设施与本地推理上；V2EX 当日多为生活帖，未取。",
   "items": [
     {
-      "id": "muse-20261205-1",
+      "id": "muse-20261206-01",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-      "zhTitle": "AI 是否重新发现了 NSA 自 2015 年就知道的椭圆曲线攻击？",
-      "url": "https://an.dywa.ng/ecc.html",
-      "discussUrl": "https://news.ycombinator.com/item?id=50762585",
-      "meta": "675 pts · 483 评论",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "zhTitle": "Anthropic 与 OpenAI 联合声明：AI 发现的密码学弱点与后量子迁移",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "discussUrl": "https://news.ycombinator.com/item?id=50775641",
+      "meta": "757 pts · 581 评论",
       "tags": [
-        "椭圆曲线密码",
-        "NSA",
-        "LLM"
-      ],
-      "tldr": "作者推测 NSA 近日披露的 ECC 弱点并非新发现，而是 2015 年起就已知的 256 位曲线弱点，因 LLM 能复现它才被迫公开。",
-      "bullets": [
-        "NSA 近日宣布发现影响部分在用密码系统的“新发现”，矛头指向椭圆曲线密码（ECC）；这与周一的格密码量子攻击是两回事，也不影响 RSA。",
-        "关键旁证在 2015 年的 CNSA 1.0 清单：ECDSA 与 ECDH 要求 192 位安全级别（P-384），而 RSA 与模幂 DH 只需 128 位；P-256 则在上一版 Suite B 之后“神秘消失”。",
-        "作者认为 LLM 已能复现该攻击，继续保密 256 位曲线的弱点已得不偿失；若推测属实，五眼联盟或具备对截获流量做针对性解密的能力。"
-      ],
-      "museTake": "这是推测不是定论，但 2015 年那条时间线确实耐人寻味；昨天 Cloudflare 刚把 PQC 提前到 2027，今天这篇把“为什么偏偏是 ECC”补上了另一半拼图，值得把自己系统的 P-256 证书盘一遍。"
-    },
-    {
-      "id": "muse-20261205-2",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
-      "zhTitle": "美国银行在你点提交之前，就把社保号发给了广告巨头",
-      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50759957",
-      "meta": "619 pts · 243 评论",
-      "tags": [
-        "隐私",
-        "表单追踪",
-        "数据泄露"
-      ],
-      "tldr": "8 家美国银行/信用社的在线开户表单在用户填写时就把姓名、邮箱、社保号等数据的哈希发给 X 或 Reddit，全程未点提交。",
-      "bullets": [
-        "过去两个月的研究：一家银行的开户表单把姓名、邮箱、社保号的哈希发往 analytics.twitter.com；另 7 家发往 Reddit 的 alb.reddit.com，内容还包括驾照号、护照号与军人身份证号。",
-        "哈希不是匿名化：同一输入永远得到同一哈希，平台拿自己的邮箱库一算就能对上号；FTC 2024 年已明确指出哈希仍可识别身份，社保号只有约 10 亿种可能，穷举即可还原。",
-        "有的表单甚至在提交前就把收款账号与路由号的哈希也发了出去；研究者强调，这些访问是否被平台关联到具体账号尚无法确认。"
-      ],
-      "museTake": "做 LLM 安全审计常盯着 API 日志和提示注入，但这种“表单未提交就外发”的第三方追踪同样是数据流失面；自家产品如果嵌了广告像素，值得抓一次包看看填表时到底发了什么。"
-    },
-    {
-      "id": "muse-20261205-3",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Keeping HTTPS Connections Safe in Chrome",
-      "zhTitle": "Chrome：2027 年 3 月起不再信任 P-256 证书颁发机构密钥",
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50756729",
-      "meta": "500 pts · 273 评论",
-      "tags": [
-        "Chrome",
         "后量子密码",
-        "TLS"
+        "AI 安全",
+        "Anthropic"
       ],
-      "tldr": "Chrome 宣布 2027 年 3 月 15 日起停止信任使用 ECDSA P-256 的 CA 密钥，并推动混合 ML-KEM 与 Merkle Tree 证书。",
+      "tldr": "两家公司在测试未发布模型时各自发现了现有密码学底层数学中的弱点，已上报美国政府，并把自家系统向后量子标准的迁移提前到 2027 年上半年。",
       "bullets": [
-        "2027 年 3 月 15 日起，证书链中含有 ECDSA P-256 CA 密钥的网站将不再被 Chrome 默认信任，访问时会显示全页拦截；网站需在截止前向未用 P-256 的 CA 换发证书。",
-        "Google 建议站长把服务器密钥也迁离 P-256，并采用混合 ML-KEM 密钥协商（X25519MLKEM768），以抵御新出现的攻击。",
-        "完整的后量子迁移还需后量子认证：Chrome 将支持 Merkle Tree 证书，CA 侧可用性预计明年初到位，互操作测试已在进行。"
+        "弱点存在于底层数学、一直存在，不影响 NIST 后量子标准，也不构成对公众的直接威胁。",
+        "两家公司已向美国政府报告并密切合作，政府在 12 月 2 日的 NSA 公告中提及了这些发现。",
+        "两家公司正把自身系统迁移从“几年后”提前到 2027 年上半年，关键系统更早完成；同时加强防护，防止模型协助开发针对常用密码学的新攻击。"
       ],
-      "museTake": "昨天 Cloudflare、今天 Chrome，PQC 时间表正在一周内连成线；手里有面向公网的服务的话，查证书链里有没有 P-256 CA 这件事可以排进下周了。"
+      "museTake": "昨天还是“NSA 说要加速”，今天两家实验室亲自下场背书并给出自己的迁移时间表——PQC 从合规议题变成了工程排期，值得对照自己手里的 JWT、证书和 SSH 密钥盘一盘。"
     },
     {
-      "id": "muse-20261205-4",
+      "id": "muse-20261206-02",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "How I almost found the eMudhra d=4 Private Key",
-      "zhTitle": "我差点找到了 eMudhra 的 d=4 私钥",
-      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
-      "discussUrl": "https://news.ycombinator.com/item?id=50758376",
-      "meta": "339 pts · 67 评论",
+      "title": "Google Play Integrity locks out alternative operating systems",
+      "zhTitle": "Google Play Integrity 正在把替代安卓系统挡在门外",
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "discussUrl": "https://news.ycombinator.com/item?id=50770970",
+      "meta": "781 pts · 405 评论",
       "tags": [
-        "WebPKI",
-        "证书颁发机构",
-        "badkeys"
+        "Android",
+        "隐私",
+        "开源系统"
       ],
-      "tldr": "eMudhra 多张签发证书的 ECDSA 私钥小到离谱，其中一把 d 值就是 4；作者的 badkeys 工具曾三次与发现它擦肩而过。",
+      "tldr": "要求 MEETS_DEVICE_INTEGRITY 的应用只允许运行在 Google 认证的系统上，GrapheneOS、LineageOS 用户已被大众汽车官方应用和欧盟数字身份钱包拒之门外。",
       "bullets": [
-        "受影响的是证书颁发机构 eMudhra 的多张签发证书：ECDSA 私钥本应是很大的整数 d，其中一把就是 4，其余也都小到能装进一个字节，等于私钥完全泄露。",
-        "作者的 badkeys 工具本可发现它：2025 年 11 月就有人提议扫描小 d 值椭圆曲线密钥，他甚至已把 d≤16 的密钥生成好存在笔记本上，只差放进黑名单让定时任务去扫 CCADB。",
-        "最终是另一位研究者用 Google 的 paranoid_crypto 工具扫 CCADB 时直接命中并上报；事发后作者已把全部单字节小 d 值密钥补进 badkeys 黑名单。"
+        "Play Integrity 取代 SafetyNet（2025 年 1 月彻底关闭），完整性等级只对 Android 13+ 且经 Google 认证的系统开放。",
+        "2026 年 GrapheneOS 用户报告大众汽车官方应用无法再控车，客服明确表示不支持 GrapheneOS、LineageOS 等自定义 ROM。",
+        "欧盟数字身份钱包与年龄验证应用同样强制要求 Play Integrity；GrapheneOS 认为这是商业决策而非安全需要，并指出标准硬件证明 API 本可白名单替代系统的签名密钥。"
       ],
-      "museTake": "一次 CA 级私钥泄露，竟败给“私钥是个位数”这种低级错误；做审计时别只盯着新奇攻击面——密钥生成这种最基础的环节翻车，破坏力反而最大。"
+      "museTake": "以反欺诈之名行平台锁死之实——当政府身份应用也开始依赖一家公司的认证，所谓“可选的”安全检查就变成了事实上的准入门槛，自托管和去 Google 化路线的代价又涨了一截。"
     },
     {
-      "id": "muse-20261205-5",
+      "id": "muse-20261206-03",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Intellectual Debt After Generative AI",
-      "zhTitle": "生成式 AI 之后的“智识债务”",
-      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50757517",
-      "meta": "440 pts · 326 评论",
+      "title": "FreeHand",
+      "zhTitle": "微软 FreeHand：给 agent 一把 shell，别再替它做决定",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50770612",
+      "meta": "371 pts · 169 评论",
       "tags": [
-        "生成式AI",
-        "认知",
-        "技术债务"
+        "AI Agent",
+        "微软",
+        "开源研究"
       ],
-      "tldr": "借用“技术债务”的比喻，文章认为生成式 AI 让“智识债务”成为知识工作的常态：产出看起来有理解，理解本身却未必存在。",
+      "tldr": "微软的 FreeHand 证明，对前沿模型来说，越少预设的 harness 反而越好、越便宜、越快——在 11 个设置中全部击败 Codex、Claude Code、Gemini CLI 各自的官方 harness。",
       "bullets": [
-        "概念源自 2019 年 Zittrain 的延伸：像阿司匹林卖了近百年才有人讲清机理一样，机器学习让“有用但无法解释”的知识加速积累，他称之为智识债务。",
-        "MIT 2025 年的实验发现，用 ChatGPT 写论文的学生脑电连接更弱，对产出的记忆与所有权感也更低；土耳其高中生实验里，用 AI 练习时成绩好 48%，正式考试时反而差 17%。",
-        "METR 对资深程序员的测试也反直觉：开发者预期 AI 能省 24% 的时间，实际却多花了 19%，多出来的时间都耗在审阅和修正 AI 生成的代码上。"
+        "只有约 200 词的运行时说明、一个 bash 接口和模型自管的上下文，策略、执行与记忆全部交还模型。",
+        "11 个设置全胜一线官方 harness，平均高 5.1 分、成本低 49%，且平均最快；对手重跑耗时多 17–62%。",
+        "但对低端模型顺序反转，一线 harness 仍领先 5.1–6.7 分——预设是弱模型的拐杖，却是强模型的笼子。"
       ],
-      "museTake": "每天用 agent 写代码的人最该读的一篇：正确不等于理解，产出越顺滑越要留一道人工复核；审计 LLM 流量时，不妨也问一句——这份“理解”到底在人手里，还是只在输出里。"
+      "museTake": "这篇直接戳中 agent 系统设计的核心矛盾：harness 里的每一条“最佳实践”都是模型没看到任务前就替它做的决定——给强模型松绑、给弱模型留拐杖，分层设计比一刀切更诚实。"
     },
     {
-      "id": "muse-20261205-6",
+      "id": "muse-20261206-04",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+      "zhTitle": "OpenSSH 把默认生成密钥类型改为 ECDSA NIST P-384",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "discussUrl": "https://news.ycombinator.com/item?id=50772977",
+      "meta": "504 pts · 260 评论",
+      "tags": [
+        "OpenSSH",
+        "密码学",
+        "密钥"
+      ],
+      "tldr": "OpenSSH 上游提交把 ssh-keygen 的默认密钥类型从 Ed25519 改为 ECDSA，默认位数从 256 提到 384。",
+      "bullets": [
+        "ssh-keygen.c 中 DEFAULT_KEY_TYPE_NAME 从 ed25519 改为 ecdsa，DEFAULT_BITS_ECDSA 从 256 改为 384。",
+        "改动来自上游 OpenBSD，12 月 3 日由 djm 提交，提交说明只有一句“ok”，未给出理由。",
+        "HN 上 504 分、260 条评论，讨论热烈——正好撞上本周密码学新闻密集的一周，这个时点格外引人联想。"
+      ],
+      "museTake": "一行改动、没有解释，别急着把它解读为对 PQC 的回应；但值得记一笔，等 OpenSSH 官方说明出来再看它是不是更大迁移的一部分，顺手检查一下自己的默认密钥类型也不亏。"
+    },
+    {
+      "id": "muse-20261206-05",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Congress Could Put Encrypted Messaging at Risk in Next Week's Defense Vote",
+      "zhTitle": "美国国会下周的国防法案投票可能危及加密通讯",
+      "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote",
+      "discussUrl": "https://news.ycombinator.com/item?id=50775540",
+      "meta": "184 pts · 38 评论",
+      "tags": [
+        "加密",
+        "政策",
+        "EFF"
+      ],
+      "tldr": "EFF 警告，STOP CSAM Act 若被塞进下周表决的 NDAA，加密通讯应用可能因用户发了自己根本读不到的消息而被起诉。",
+      "bullets": [
+        "法案 7 月由参议员 Hawley 加入参议院版 NDAA，搭“必须通过”的国防法案便车，辩论与修改空间被大幅压缩。",
+        "法案按“鲁莽”标准允许私人起诉“助长”剥削的网站或应用，加密应用可能因无法读取的消息被诉。",
+        "法案虽有“技术上不可能”的抗辩，但被告要先被起诉、背上声誉与诉讼成本后才能援引，小服务商尤其扛不住。"
+      ],
+      "museTake": "老剧本新包装：以保护儿童为名、用私人诉讼做杠杆，逼服务商自己削弱加密——这比直接立法要求后门更难防御，值得盯着下周的投票结果。"
+    },
+    {
+      "id": "muse-20261206-06",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Why not rewrite ESLint in Rust?",
+      "zhTitle": "ESLint 维护者亲自回答：为什么不用 Rust 重写",
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "discussUrl": "https://news.ycombinator.com/item?id=50773224",
+      "meta": "210 pts · 200 评论",
+      "tags": [
+        "ESLint",
+        "Rust",
+        "开源维护"
+      ],
+      "tldr": "ESLint 维护者长文回应：重写不是语言问题，而是团队、生态与身份问题；真正的提问应该是“为什么 ESLint 不够快”。",
+      "bullets": [
+        "团队全是业余志愿者，最多每周投入约 10 小时，重写的工作量要叠加在日常维护之上，没有带宽。",
+        "整个生态（自定义规则、解析器、插件）都基于 JavaScript，Rust 重写要先解决运行现有 npm 包的问题，否则只是个摆设。",
+        "性能瓶颈在 V8 去优化、GC 与慢路径而非语言本身，新 AST 遍历方式已让大代码库提速 9–10%；未来可能用 napi-rs 在解析器等局部引入 Rust。"
+      ],
+      "museTake": "“用 Rust 重写”几乎是每个老牌 JS 工具都会被问的问题，这篇是教科书级回答：先分清问题是性能还是语言，再算人力账和生态账——对维护自家工具链的人同样适用。"
+    },
+    {
+      "id": "muse-20261206-07",
       "source": "github",
       "sourceLabel": "GitHub",
       "title": "wrong-nebula/forma — A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "zhTitle": "forma：1.2 MB 的纯 Rust 无头 Blender 复刻，专为 AI agent 而生",
+      "zhTitle": "Forma：1.2 MB 纯 Rust 重写无头 Blender，专为 AI agent 而生",
       "url": "https://github.com/wrong-nebula/forma",
       "discussUrl": "https://github.com/wrong-nebula/forma",
-      "meta": "★ 7652 · Rust",
+      "meta": "★ 9678 · Rust",
       "tags": [
         "Rust",
         "3D建模",
         "MCP"
       ],
-      "tldr": "一个仅 1.2 MB 的纯 Rust 无头 Blender 复刻，带 3D B-rep 建模引擎、CLI 与 MCP 服务器，面向 AI agent 的 3D 建模调用。",
+      "tldr": "纯 Rust 的无头 3D 建模引擎，替代 953 MB 的 Blender 桌面栈，冷启动评估加导出快约 77–89 倍，带 CLI、WASM 与 MCP 服务器。",
       "bullets": [
-        "纯 Rust 实现的无头 Blender 替代品，整个二进制只有 1.2 MB，内置 3D B-rep 建模引擎。",
-        "同时提供命令行与 MCP 服务器两种接口，agent 可以直接调用它做 3D 建模，而不必启动笨重的 Blender。",
-        "定位明确服务于 AI agent 的工作流，而非人类桌面用户，是“工具为 agent 而写”的又一个实例。"
+        "单个纯 Rust 二进制，声明式 Forma-Pipe 语言、严格默认的流形 CSG 布尔运算、事务快照与零 GPU 工作室渲染器。",
+        "12 模型平均完成 token 数从约 29.5 万降至 8.5 万，通过率从 79.1% 升至 95.5%–100%。",
+        "原生约 1.7 MB、WASM 约 0.8 MB，峰值内存仅约 6–14 MB。"
       ],
-      "museTake": "MCP 正在从“聊天机器人接数据库”扩散到一切专业工具；1.2 MB 的体量说明 agent 工具的形态正在收敛——小、快、可编程调用，值得留意这类项目的接口设计。"
+      "museTake": "agent 工具链正在从“调一个重型桌面软件”转向“给模型一个轻量、可声明式调用的引擎”——体积、token、通过率三项指标同时碾压，值得留意这类“为 agent 重写基础设施”的项目。"
     },
     {
-      "id": "muse-20261205-7",
+      "id": "muse-20261206-08",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
-      "zhTitle": "llm.asm：裸机 UEFI 上跑 Qwen4-35B 的“AI 操作系统”",
-      "url": "https://github.com/alesha-pro/llm.asm",
-      "discussUrl": "https://github.com/alesha-pro/llm.asm",
-      "meta": "★ 5831 · Assembly",
+      "title": "nvdriver/nvdriver",
+      "zhTitle": "nvdriver：纯 Rust 的 NVIDIA GPU 开源内核驱动",
+      "url": "https://github.com/nvdriver/nvdriver",
+      "discussUrl": "https://github.com/nvdriver/nvdriver",
+      "meta": "★ 7014 · Rust",
       "tags": [
-        "本地推理",
-        "裸机",
-        "Qwen"
-      ],
-      "tldr": "一个不用 Linux、CUDA 与操作系统的裸机 UEFI AI 系统：纯汇编实现，在单张 RTX 3090 上跑 Qwen4-35B-A3B，150 tok/s、64K 上下文。",
-      "bullets": [
-        "跳过 Linux、CUDA 与操作系统层，直接在 UEFI Ring-0 裸机上运行，全部用 x86-64 NASM 汇编与 SASS 实现。",
-        "单张 RTX 3090 上跑 Qwen4-35B-A3B，标称 150 tok/s、64K 上下文、占用 22 GB 显存，另有 Tiny C 与热重载支持。",
-        "作者自称“自演进 AI 操作系统”，概念极端、噱头成分不低，但裸机推理这条路线的工程细节值得一看。"
-      ],
-      "museTake": "本地推理的尽头是连操作系统都不要——噱头之外，它提醒我们推理栈的每一层都是可以被剥掉的；当成一个激进的工程实验看，别当成可部署的方案。"
-    },
-    {
-      "id": "muse-20261205-8",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "EL4CTEO/fast-anything — Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
-      "zhTitle": "fast-anything：别重写整个项目，只把最慢的 5% 交给 Rust",
-      "url": "https://github.com/EL4CTEO/fast-anything",
-      "discussUrl": "https://github.com/EL4CTEO/fast-anything",
-      "meta": "★ 6442 · Rust",
-      "tags": [
-        "性能优化",
         "Rust",
-        "Coding Agent"
+        "GPU驱动",
+        "本地推理"
       ],
-      "tldr": "一套方法论与工具：先 profile 找热点，再让 coding agent 只把最慢的 5% 函数移植到 Rust，并证明行为一致。",
+      "tldr": "干净重写的 no_std Rust Linux 内核驱动，目标是全面替代 NVIDIA 闭源内核驱动，兼容未修改的 NVIDIA 用户态栈。",
       "bullets": [
-        "主张别整项目重写：先做性能分析定位热点，只移植最慢的那 5% 函数，其余保持原语言不动。",
-        "移植工作交给 coding agent 完成，关键一步是证明移植后的函数与原实现行为一致。",
-        "覆盖 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C# 与 R，面向多语言存量项目的渐进优化。"
+        "目标覆盖 CUDA 计算、3D 图形（Vulkan/OpenGL）与桌面视频输出（Wayland/X11/KMS），不带闭源驱动的软件限制。",
+        "兼容未修改的用户态：libcuda、nvidia-smi、NVENC/NVDEC、PyTorch、cuDNN、NCCL、llama.cpp 均可直接用。",
+        "附带 modeset、DRM、peermem 等配套模块，并提供与官方 nvidia-uvm、nvidia-modeset 的桥接。"
       ],
-      "museTake": "这是对“Rust 重写一切”热潮的冷静回应，也是 agent 协作的好范式：人定策略与验收标准，agent 干脏活；量化交易里那套“只优化瓶颈”的思路，在这里同样适用。"
+      "museTake": "闭源 GPU 驱动是本地推理栈里最黑的一块盒子——一个能跑 llama.cpp 的开源替代一旦可用，意味着自托管推理的最后一块拼图也有了开源选项，值得持续跟踪成熟度。"
     },
     {
-      "id": "muse-20261205-9",
+      "id": "muse-20261206-09",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
-      "zhTitle": "f*ck_data_brokers：自动向数据经纪商发删除请求的开源脚本",
+      "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers",
+      "zhTitle": "开源脚本 f*ck_data_brokers：一键向数据经纪商发退出请求",
       "url": "https://github.com/gary23w/f-ck_data_brokers",
       "discussUrl": "https://github.com/gary23w/f-ck_data_brokers",
-      "meta": "★ 4555 · Python",
+      "meta": "★ 4685 · Python",
       "tags": [
         "隐私",
-        "数据经纪商",
-        "Python"
+        "Python",
+        "开源工具"
       ],
-      "tldr": "一个免费开源的 Python 脚本，替你批量向数据经纪商发送 opt-out 与删除请求。",
+      "tldr": "免费开源 Python 脚本，批量向数据经纪商发送 opt-out 与删除请求；作者称自 GPT-4 以来数据经纪商的抓取规模膨胀了近千倍。",
       "bullets": [
-        "面向个人用户的数据清理工具：自动向多家数据经纪商提交退出与删除请求，免去逐家手动填表。",
-        "免费开源的 Python 脚本，可自行审阅代码再运行，知道它到底向谁发了什么。",
-        "与今日头条那篇银行表单研究形成呼应：一边是数据被动外流，另一边是主动清理已流出的数据。"
+        "免费开源，作者本职就是帮人从数据经纪商处删数据。",
+        "作者观察：AI 出现后每个爬虫都更聪明、每份档案都更肥，“人肉搜索”网站冒出一堆亲戚站。",
+        "使用者自己发函、自己负责，工具附有明确的使用政策。"
       ],
-      "museTake": "把“删我数据”做成可审计的脚本，比在各家网站上点一圈退出链接靠谱得多；跑之前先读一遍源码确认它只联系了名单上的经纪商，这是用它之前唯一要做的事。"
+      "museTake": "隐私清理从手动逐站发邮件变成了可脚本化的对抗——对做安全审计的人来说，这类工具的价值不在“删干净”，而在它揭示了数据经纪产业的规模与自动化程度。"
     },
     {
-      "id": "muse-20261205-10",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "Long Contexts on Constrained Deployments: Gemma 4 E2B on a 4 GB GTX 1650 Ti",
-      "zhTitle": "在 4 GB 的 GTX 1650 Ti 上跑 Gemma 4 E2B 的长上下文",
-      "url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
-      "discussUrl": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
-      "meta": "♥ 11 · 10 min",
+      "id": "muse-20261206-10",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B",
+      "zhTitle": "llm.asm：在 UEFI 裸机上跑 Qwen4 的 Ring-0 AI 操作系统",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "discussUrl": "https://github.com/alesha-pro/llm.asm",
+      "meta": "★ 6097 · Assembly",
       "tags": [
         "本地推理",
-        "Gemma",
-        "长上下文"
+        "汇编",
+        "GPU"
       ],
-      "tldr": "一篇 10 分钟的实战记录：如何在只有 4 GB 显存的 GTX 1650 Ti 上部署 Gemma 4 E2B 并跑长上下文。",
+      "tldr": "纯 x86-64 汇编加手写 NVIDIA SASS 的裸机 AI 操作系统，从 UEFI 直接启动 RTX 3090，零 Linux、零 CUDA、零 libc，跑 Qwen4-35B-A3B。",
       "bullets": [
-        "目标是在受限硬件上实现长上下文部署，测试平台是一张只有 4 GB 显存的老卡 GTX 1650 Ti。",
-        "选用 Google 的 Gemma 4 E2B 轻量模型，探讨小显存在长上下文场景下的可行配置。",
-        "全文约 10 分钟阅读量，偏实操记录，适合手头只有旧显卡、想本地跑模型的人参考。"
+        "64K 上下文、22GB 显存运行 Qwen4-35B-A3B，分屏帧缓冲里可实时编写、编译、热重载 Ring-0 C 应用。",
+        "运行时依赖为零：无 libc、无 CUDA、无 NVIDIA 驱动、无 Linux。",
+        "仓库自述为“自进化”AI OS，定位是实验性极客项目而非生产系统。"
       ],
-      "museTake": "本地推理的另一面：不是人人都有 3090，4 GB 老卡能跑多远才是大多数人的真实问题；这类“低配实测”比跑分榜更值得收藏。"
+      "museTake": "噱头与硬核并存——手写 SASS 跑 35B 模型是真本事，但“自进化 OS”更多是愿景；当作本地推理的极限实验看，别当作可部署的方案。"
     },
     {
-      "id": "muse-20261205-11",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
-      "zhTitle": "CleanYourTV：给 Android TV 与 Google TV 去广告、清臃肿",
-      "url": "https://cleanyour.tv",
-      "discussUrl": "https://news.ycombinator.com/item?id=50762368",
-      "meta": "344 pts · 135 评论",
+      "id": "muse-20261206-11",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "AI and post-quantum cryptography: don't panic, but take inventory",
+      "zhTitle": "后量子密码：别慌，但先盘点",
+      "url": "https://dev.to/thomasbnt/ai-and-post-quantum-cryptography-dont-panic-but-take-inventory-2k8h",
+      "discussUrl": "https://dev.to/thomasbnt/ai-and-post-quantum-cryptography-dont-panic-but-take-inventory-2k8h",
+      "meta": "♥ 18 · 4 min",
       "tags": [
-        "Android TV",
-        "去广告",
-        "自托管"
+        "后量子密码",
+        "开发者指南",
+        "密码学"
       ],
-      "tldr": "一款清理 Android TV 与 Google TV 广告和臃肿组件的工具，HN 上 344 分。",
+      "tldr": "一篇写给开发者的实操指南：AI 没攻破密码学，NIST 标准今天仍然安全，但现在就该盘点 JWT、证书、SSH 密钥与依赖里的算法。",
       "bullets": [
-        "面向 Android TV 与 Google TV，目标是去掉系统与厂商预装的广告和臃肿组件。",
-        "HN 讨论 135 条，热度不低，说明电视端的广告侵扰已是普遍痛点。",
-        "与自托管、去臃肿的思路同源：把设备控制权从厂商手里拿回自己手里。"
+        "CIRG 与法国 ANSSI 的评估：今天没有实际影响；针对 ML-KEM/ML-DSA 的新攻击在现有参数下成本是“天文数字”级。",
+        "盘点清单：JWT 签名算法、证书、SSH/Git 密钥类型、硬编码算法、依赖库的后量子路线图、加密敏捷性。",
+        "ANSSI 时间表：2027 年起最关键产品须考虑量子威胁，2030 年底前敏感系统完成迁移、不再部署非后量子系统。"
       ],
-      "museTake": "电视是最容易被忽视的广告终端；家里有 Android TV 的话，这类小工具的投入产出比很高，顺手的事。"
+      "museTake": "配合头条一起读效果最好：头条讲“为什么必须迁”，这篇讲“从哪下手盘”——grep 一行 RS256/ES256 就能开始，今天就能动手。"
     }
   ]
 }
