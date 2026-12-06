@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "version": 1,
+    "updatedAt": "2026-12-06",
+    "note": "收录的中文播客源清单与受控分类词表，供 scripts/podcast-sync.mjs 与 Muse 自动同步使用"
+  },
+  "taxonomy": {
+    "domains": [
+      "中国史",
+      "世界史与东亚",
+      "电影与文艺",
+      "社会与思想",
+      "科学、博物与古建",
+      "地缘与当代观察"
+    ],
+    "eras": [
+      "先秦秦汉",
+      "魏晋南北朝",
+      "隋唐五代",
+      "宋辽金元",
+      "明清",
+      "近现代史",
+      "世界史与古典",
+      "当代与地缘"
+    ],
+    "synonyms": {
+      "魏晋": ["魏晋南北朝", "南北朝", "六朝"],
+      "南北朝": ["魏晋南北朝", "北朝", "南朝", "西魏", "北周", "南齐"],
+      "两汉": ["汉朝", "西汉", "东汉", "先秦秦汉"],
+      "汉朝": ["两汉", "西汉", "东汉", "先秦秦汉"],
+      "隋唐": ["隋唐五代", "唐朝", "盛唐", "安史之乱"],
+      "唐朝": ["隋唐五代", "隋唐", "盛唐", "唐玄宗", "安史之乱"],
+      "明朝": ["明清", "大明", "明代"],
+      "明清": ["明朝", "明代", "清朝", "清代"],
+      "东亚": ["世界史与东亚", "日本", "韩国", "中日关系"],
+      "电影": ["电影与文艺", "影评", "导演"],
+      "古建": ["科学、博物与古建", "古建筑", "访古", "文物"],
+      "希腊神话": ["世界史与古典", "古希腊", "神话"]
+    }
+  },
+  "shows": [
+    {
+      "id": "hzhy",
+      "name": "忽左忽右",
+      "host": "程衍樑",
+      "accent": "#6366f1",
+      "tagline": "文化沙龙 · 历史、文学与公共议题深谈",
+      "appleId": 1493503146,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/5e4ee557418a84a0466737b7"
+    },
+    {
+      "id": "gfey",
+      "name": "鼓腹而游",
+      "host": "筱狸 / Nelly / 程衍樑",
+      "accent": "#ec4899",
+      "tagline": "社会文化 · 介于掉书袋和扯闲篇之间的文化观察",
+      "appleId": 1525513899,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/63351ec94a11f24d276bdfa9"
+    },
+    {
+      "id": "lsxr",
+      "name": "历史学人",
+      "host": "单向街基金会",
+      "accent": "#f59e0b",
+      "tagline": "学术对谈 · 与历史学人探讨经验、制度与理性思考",
+      "appleId": 1684118923,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/606558e223363456382092ad"
+    },
+    {
+      "id": "bjl",
+      "name": "边角聊",
+      "host": "郑诗亮 / 沙青青等",
+      "accent": "#14b8a6",
+      "tagline": "跨界漫谈 · 从边角史料与书影切入本质",
+      "appleId": 1656702239,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/5eec60e5b8c558f6d338a087"
+    },
+    {
+      "id": "gdx",
+      "name": "怪东西Weird History",
+      "host": "陆大鹏 / 张向荣",
+      "accent": "#f97316",
+      "tagline": "东西对照 · 两位历史作家的跨文化故事与神话历史",
+      "appleId": 1860842507,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": ""
+    },
+    {
+      "id": "syh",
+      "name": "山有虎",
+      "host": "汉洋等",
+      "accent": "#10b981",
+      "tagline": "行旅访古 · 古建筑、地理与文化田野",
+      "appleId": 1728626858,
+      "rssUrl": "https://feeds.fireside.fm/shanyouhu/rss",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/65cfb18361093122ee132f81"
+    },
+    {
+      "id": "dyjb",
+      "name": "电影巨辩",
+      "host": "老马 / 阿吴",
+      "accent": "#f43f5e",
+      "tagline": "深度影评 · 聚焦导演风格、文本拆解与电影史料",
+      "appleId": 1692160997,
+      "rssUrl": "https://www.ximalaya.com/album/76473718.xml",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/6471e4cc8073fae2669e710d"
+    },
+    {
+      "id": "rzl",
+      "name": "日知录",
+      "host": "柯紫 / 日谈公园",
+      "accent": "#06b6d4",
+      "tagline": "知识科普 · 与一线学者聊人文、社科与自然知识",
+      "appleId": 1527514372,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/602204ebfa87b7a1d17d5fa7"
+    },
+    {
+      "id": "syj",
+      "name": "时雨集",
+      "host": "Kai",
+      "accent": "#8b5cf6",
+      "tagline": "社会观察 · 公共议题、制度细节与理性思辨",
+      "appleId": 1885855012,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/697d89b181f5d59286969451"
+    },
+    {
+      "id": "dygcj",
+      "name": "东亚观察局",
+      "host": "梵一如 / 沙青青 / 权小星",
+      "accent": "#38bdf8",
+      "tagline": "东亚观察 · 中日韩社会现场、近现代史与文化脉络",
+      "appleId": 1508293790,
+      "rssUrl": "",
+      "preferRss": false,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/5e9a4e25418a84a046bc6156"
+    },
+    {
+      "id": "fmfn",
+      "name": "非马非牛",
+      "host": "曲柄睿 / 李二 / 李A",
+      "accent": "#eab308",
+      "tagline": "文史叙事 · 从史料缝隙打捞鲜活的古代与近代故事",
+      "appleId": 1714216217,
+      "rssUrl": "https://www.fmfn.online/feed/audio.xml",
+      "preferRss": true,
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/62762a4bdf0a6114eb919a3b"
+    }
+  ]
+}

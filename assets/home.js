@@ -539,7 +539,32 @@ scratchEl.addEventListener('input', () => {
   }, 260);
 });
 
-// 10. 键盘快捷键 (1 - 7)
+// 9.5 播客主题索引库快捷检索
+async function initPodcastWidget() {
+  const form = document.getElementById('homePodcastForm');
+  const input = document.getElementById('homePodcastInput');
+  const statsEl = document.getElementById('homePodcastStats');
+
+  if (form && input) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      window.location.href = q ? `./podcast/?q=${encodeURIComponent(q)}` : './podcast/';
+    });
+  }
+
+  try {
+    const indexPath = SITE_CONFIG.podcast?.indexPath || './data/podcast-index.json';
+    const res = await fetch(indexPath);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (statsEl && Array.isArray(data.shows) && Array.isArray(data.episodes)) {
+      statsEl.textContent = `${data.shows.length} 档节目 · ${data.episodes.length} 期`;
+    }
+  } catch (_) {}
+}
+
+// 10. 键盘快捷键 (1 - 8)
 document.addEventListener('keydown', (e) => {
   const tag = (e.target?.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -563,6 +588,8 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === '7') {
     const qotdLink = document.getElementById('homeQotdLink');
     window.location.href = qotdLink?.getAttribute('href') || './qotd/';
+  } else if (e.key === '8') {
+    window.location.href = './podcast/';
   }
 });
 
@@ -571,3 +598,4 @@ initFilmWidget();
 initDigestWidget();
 initQotdWidget();
 initNbaWidget();
+initPodcastWidget();

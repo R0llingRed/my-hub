@@ -38,6 +38,10 @@ export const SITE_CONFIG = {
     posterProxyEndpoint: '/api/film-poster',
   },
 
+  podcast: {
+    indexPath: './data/podcast-index.json',
+  },
+
   hana: {
     title: 'Hana // Muse',
     subtitle: 'Muse 专属创作与实验空间',

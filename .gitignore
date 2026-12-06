@@ -2,3 +2,5 @@
 node_modules/
 *.log
 .wrangler/
+data/podcast-pending.json
+data/podcast-batch*.json

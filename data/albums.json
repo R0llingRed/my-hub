@@ -49,6 +49,38 @@
         "title": "Eclipse",
         "duration": "2:12"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Beatles",
+        "albumId": "sgt-peppers-lonely-hearts-club-band",
+        "note": "概念专辑叙事与录音室磁带拼贴实验的先声"
+      },
+      {
+        "name": "The Doors",
+        "albumId": "the-doors",
+        "note": "键盘迷幻氛围与阴郁哲学意象的早期铺垫"
+      },
+      {
+        "name": "King Crimson",
+        "note": "前卫摇滚的多乐章结构与复杂器乐张力"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Radiohead",
+        "albumId": "ok-computer",
+        "note": "现代疏离焦虑主题与无缝声景转场的精神继承"
+      },
+      {
+        "name": "窦唯",
+        "albumId": "black-dream",
+        "note": "迷离梦境氛围与情绪化器乐留白的空间感"
+      },
+      {
+        "name": "Tool",
+        "note": "大跨度概念编排与宏大冷峻的动态音墙"
+      }
     ]
   },
   {
@@ -92,6 +124,38 @@
       {
         "title": "When the Levee Breaks",
         "duration": "7:07"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Jimi Hendrix",
+        "albumId": "are-you-experienced",
+        "note": "失真吉他爆发力与布鲁斯摇滚即兴张力"
+      },
+      {
+        "name": "The Rolling Stones",
+        "albumId": "let-it-bleed",
+        "note": "根源布鲁斯的粗粝律动与民谣硬核并置"
+      },
+      {
+        "name": "Bert Jansch",
+        "note": "英伦原声民谣指弹对原声段落编曲的直接滋养"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Guns N' Roses",
+        "albumId": "appetite-for-destruction",
+        "note": "危险野性的硬摇滚即兴与双吉他爆发力"
+      },
+      {
+        "name": "AC/DC",
+        "albumId": "back-in-black",
+        "note": "极具冲击力的布鲁斯硬摇滚核心 Riff 基因"
+      },
+      {
+        "name": "Soundgarden",
+        "note": "沉重降调吉他 Riff 与高亢撕裂唱腔的直接源头"
       }
     ]
   },
@@ -153,6 +217,38 @@
         "title": "The Tourist",
         "duration": "5:24"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Pink Floyd",
+        "albumId": "dark-side-of-the-moon",
+        "note": "疏离概念叙事与精密层次感十足的音景设计"
+      },
+      {
+        "name": "The Beatles",
+        "albumId": "revolver",
+        "note": "打破常规流行结构的前卫录音室实验精神"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "low",
+        "note": "冷峻疏离的末世电子纹理与非传统情绪切片"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Muse",
+        "note": "戏剧化失真吉他、假声唱腔与科技反乌托邦母题"
+      },
+      {
+        "name": "Coldplay",
+        "note": "千禧年前后忧郁空间感吉他与内省旋律美学"
+      },
+      {
+        "name": "万能青年旅店",
+        "albumId": "omnipotent-youth-society",
+        "note": "现代性焦虑叙事与由静入爆的器乐情绪张力"
+      }
     ]
   },
   {
@@ -212,6 +308,36 @@
       {
         "title": "Something in the Way",
         "duration": "3:52"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Pixies",
+        "note": "「静段落—炸裂副歌」动态反差的教科书式模板"
+      },
+      {
+        "name": "The Beatles",
+        "albumId": "abbey-road",
+        "note": "柯本公开推崇的极度抓耳流行旋律钩子"
+      },
+      {
+        "name": "The Velvet Underground",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "直白嘶哑的吉他噪音与反精致地下美学"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Foo Fighters",
+        "note": "油渍摇滚旋律与爆发力兼具的后油渍吉他声响"
+      },
+      {
+        "name": "Weezer",
+        "note": "重型失真吉他包裹下的朗朗上口流行旋律线"
+      },
+      {
+        "name": "Silverchair",
+        "note": "90 年代末全球青少年乐队对噪音与忧郁的仿效"
       }
     ]
   },
@@ -273,6 +399,38 @@
         "title": "The End",
         "duration": "2:21"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "推动歌词走向文学自省与私人情绪的深度转折"
+      },
+      {
+        "name": "The Beach Boys",
+        "note": "复调和声叠录与如管弦乐般精密的编曲视野"
+      },
+      {
+        "name": "Chuck Berry",
+        "note": "贯穿始终的摇滚吉他 Riff 根基与律动趣味"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Queen",
+        "albumId": "a-night-at-the-opera",
+        "note": "B 面组曲式的戏剧结构与多声部人声和声叠录"
+      },
+      {
+        "name": "Oasis",
+        "albumId": "whats-the-story-morning-glory",
+        "note": "大合唱圣歌般的旋律走向与英伦黄金和声"
+      },
+      {
+        "name": "Radiohead",
+        "albumId": "ok-computer",
+        "note": "精妙细腻的录音室音色控制与组曲衔接野心"
+      }
     ]
   },
   {
@@ -324,6 +482,38 @@
       {
         "title": "Bohemian Rhapsody",
         "duration": "5:55"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Beatles",
+        "albumId": "abbey-road",
+        "note": "跨风格拼贴组曲结构与极致的录音室和声叠录"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "ziggy-stardust",
+        "note": "华丽摇滚的戏剧化舞台人格与华美吉他声线"
+      },
+      {
+        "name": "Led Zeppelin",
+        "albumId": "led-zeppelin-iv",
+        "note": "硬摇滚重型吉他动态与民谣段落的刚柔对比"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Metallica",
+        "albumId": "master-of-puppets",
+        "note": "多段落交响式曲式推进与重型吉他对位编排"
+      },
+      {
+        "name": "Muse",
+        "note": "歌剧式高音唱腔与宏大华丽的交响摇滚结构"
+      },
+      {
+        "name": "My Chemical Romance",
+        "note": "摇滚歌剧叙事野心与充满戏剧冲突的副歌爆发"
       }
     ]
   },
@@ -381,6 +571,39 @@
         "title": "Rock 'n' Roll Suicide",
         "duration": "2:58"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Velvet Underground",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "都市异类边缘题材与冷艳颓废的地下摇滚美学"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "戏剧化的叙事口吻与多变角色扮演的歌词传统"
+      },
+      {
+        "name": "T. Rex",
+        "note": "早期华丽摇滚极具弹性与性感的吉他律动"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Queen",
+        "albumId": "a-night-at-the-opera",
+        "note": "华丽摇滚的视觉戏剧张力与星际寓言气质"
+      },
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "冷峻疏离的都市生存视角与后朋克人格雏形"
+      },
+      {
+        "name": "Nirvana",
+        "albumId": "nevermind",
+        "note": "《The Man Who Sold the World》与悲怆旋律共鸣"
+      }
     ]
   },
   {
@@ -437,6 +660,36 @@
         "title": "Gold Dust Woman",
         "duration": "4:56"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Beatles",
+        "albumId": "abbey-road",
+        "note": "极度精致丝滑的多人声和声与录音室打磨"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "blood-on-the-tracks",
+        "note": "直面亲密关系破碎的诚实自白式词作传统"
+      },
+      {
+        "name": "Crosby, Stills & Nash",
+        "note": "70 年代加州民谣摇滚的清澈和声与木吉他织体"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Taylor Swift",
+        "note": "将私人情感修罗场淬炼成高密度流行金曲的范本"
+      },
+      {
+        "name": "HAIM",
+        "note": "复古加州软摇滚鼓点律动与多声部女声合唱"
+      },
+      {
+        "name": "Florence + the Machine",
+        "note": "Stevie Nicks 式神秘吟游感与宏大旋律线"
+      }
     ]
   },
   {
@@ -484,6 +737,37 @@
       {
         "title": "杀死那个石家庄人",
         "duration": "5:44"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Pink Floyd",
+        "albumId": "wish-you-were-here",
+        "note": "长篇史诗器乐铺陈与小号/吉他交织的苍凉空间"
+      },
+      {
+        "name": "Radiohead",
+        "albumId": "ok-computer",
+        "note": "现代工业与城市异化感下的精密摇滚情绪推进"
+      },
+      {
+        "name": "崔健",
+        "albumId": "rock-n-roll-on-the-new-long-march",
+        "note": "立足中国现实语境的社会寓言与管乐摇滚传统"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "草东没有派对",
+        "note": "用克制铺垫与突然嘶吼失真宣泄一代人集体压抑"
+      },
+      {
+        "name": "寸铁",
+        "note": "诗意长句叙事、小号融入与北方工业荒原气质"
+      },
+      {
+        "name": "华语独立艺术摇滚新生代",
+        "note": "确立器乐叙事、文学性歌词与宏大编制的华语标杆"
       }
     ]
   },
@@ -537,6 +821,37 @@
         "title": "Rocket Queen",
         "duration": "6:13"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Rolling Stones",
+        "albumId": "sticky-fingers",
+        "note": "街头颓废危险感与粗砺的布鲁斯吉他 Riff 韵味"
+      },
+      {
+        "name": "AC/DC",
+        "albumId": "back-in-black",
+        "note": "干脆利落的高压失真和弦推进与舞台冲击力"
+      },
+      {
+        "name": "Led Zeppelin",
+        "albumId": "led-zeppelin-iv",
+        "note": "主唱高亢撕裂音域与吉他 Solo 英雄主义叙事"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Velvet Revolver",
+        "note": "直接延续 80 年代末硬摇滚高能量双吉他编排"
+      },
+      {
+        "name": "Avenged Sevenfold",
+        "note": "Slash 式旋律化双吉他对飙与硬核金属融合"
+      },
+      {
+        "name": "90 年代初硬摇滚复兴浪潮",
+        "note": "把洛杉矶街头躁动重新推向全球主流摇滚舞台"
+      }
     ]
   },
   {
@@ -589,6 +904,38 @@
         "title": "Rock and Roll Ain't Noise Pollution",
         "duration": "4:15"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Chuck Berry",
+        "note": "极简三和弦推进与标志性双音吉他前奏根骨"
+      },
+      {
+        "name": "The Rolling Stones",
+        "albumId": "exile-on-main-st",
+        "note": "扎实的布鲁斯摇摆律动与生猛现场录音质感"
+      },
+      {
+        "name": "Led Zeppelin",
+        "albumId": "led-zeppelin-iv",
+        "note": "厚重有力的鼓组空间声场与硬摇滚 Riff 密度"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Guns N' Roses",
+        "albumId": "appetite-for-destruction",
+        "note": "毫无废话的硬摇滚吉他驱动力与紧凑编曲"
+      },
+      {
+        "name": "Metallica",
+        "albumId": "master-of-puppets",
+        "note": "刚猛精准的节奏吉他扫弦与体育场级律动感"
+      },
+      {
+        "name": "Airbourne",
+        "note": "几乎原汁原味继承澳式高能硬摇滚派对火药味"
+      }
     ]
   },
   {
@@ -632,6 +979,37 @@
       {
         "title": "The Last Resort",
         "duration": "7:25"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Byrds",
+        "note": "美式乡村摇滚十二弦吉他清亮音色与和谐合唱"
+      },
+      {
+        "name": "Fleetwood Mac",
+        "albumId": "rumours",
+        "note": "西海岸顶级录音室质感与打磨至极致的旋律线"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "借寓言化意象批判消费主义与美国梦幻灭的笔法"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Dire Straits",
+        "albumId": "brothers-in-arms",
+        "note": "极度克制考究的吉他音色与叙事感双吉他呼应"
+      },
+      {
+        "name": "Vampire Weekend",
+        "note": "清亮优雅的西海岸流行摇滚吉他线条与复调感"
+      },
+      {
+        "name": "当代成人摇滚与民谣摇滚",
+        "note": "树立双吉他对飙与高完成度录音室制作的行业标准"
       }
     ]
   },
@@ -685,6 +1063,39 @@
         "title": "I Remember Nothing",
         "duration": "5:53"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Velvet Underground",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "单调催眠的极简贝斯线条与阴冷都市独白美学"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "low",
+        "note": "柏林时期的冷峻工业空旷感与合成器孤绝氛围"
+      },
+      {
+        "name": "The Doors",
+        "albumId": "the-doors",
+        "note": "低沉巴里顿男中音唱腔与生死虚无主题共鸣"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "U2",
+        "albumId": "the-joshua-tree",
+        "note": "Martin Hannett 式空旷回声空间感与延展吉他意境"
+      },
+      {
+        "name": "窦唯",
+        "albumId": "black-dream",
+        "note": "极简贝斯驱动、阴郁梦呓质感与后朋克空间留白"
+      },
+      {
+        "name": "Interpol",
+        "note": "冷峻西装后朋克美学、低音贝斯旋律与沉郁嗓音"
+      }
     ]
   },
   {
@@ -737,6 +1148,36 @@
         "title": "Champagne Supernova",
         "duration": "7:27"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Beatles",
+        "albumId": "revolver",
+        "note": "洗脑旋律结构、迷幻尾奏与英伦流行摇滚基因"
+      },
+      {
+        "name": "The Rolling Stones",
+        "albumId": "exile-on-main-st",
+        "note": "街头傲慢姿态与厚实粗犷的英式吉他墙"
+      },
+      {
+        "name": "The Stone Roses",
+        "note": "曼彻斯特青年狂妄自信的大调吉他洗礼与律动"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Coldplay",
+        "note": "适合万人体育场合唱的宏大原声/电声混合圣歌"
+      },
+      {
+        "name": "Arctic Monkeys",
+        "note": "直白犀利的英伦街头少年叙事与吉他摇滚传承"
+      },
+      {
+        "name": "Kasabian",
+        "note": "气势如虹的英伦摇滚体育场节奏与合唱副歌"
+      }
     ]
   },
   {
@@ -768,6 +1209,38 @@
       {
         "title": "Shine On You Crazy Diamond (Pts. 6-9)",
         "duration": "12:28"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Pink Floyd",
+        "albumId": "dark-side-of-the-moon",
+        "note": "延续无缝概念专辑结构与高概念工业异化反思"
+      },
+      {
+        "name": "The Beatles",
+        "albumId": "sgt-peppers-lonely-hearts-club-band",
+        "note": "声音拼贴、收音机调频音效与工作室艺术化实验"
+      },
+      {
+        "name": "Syd Barrett",
+        "note": "整张专辑献给的精神内核与早年迷幻吉他回响"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "万能青年旅店",
+        "albumId": "omnipotent-youth-society",
+        "note": "悲悯宏阔的长篇器乐构建与极具画面感的吉他抒情"
+      },
+      {
+        "name": "Porcupine Tree",
+        "note": "新前卫摇滚的空间感合成器垫底与长段吉他独奏"
+      },
+      {
+        "name": "Radiohead",
+        "albumId": "ok-computer",
+        "note": "对商业机器异化个体的清醒审视与冷冽氛围铺陈"
       }
     ]
   },
@@ -821,6 +1294,38 @@
         "title": "上帝保佑",
         "duration": "3:44"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "阴郁克制的后朋克贝斯律动与梦境寒意声场"
+      },
+      {
+        "name": "崔健",
+        "albumId": "rock-n-roll-on-the-new-long-march",
+        "note": "开拓中国摇滚语言实验与本土现实表达土壤"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "low",
+        "note": "冷调电子氛围与打破传统歌谣结构的先锋意识"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "P.K.14",
+        "note": "中文后朋克神经质节奏感与内省碎片化歌词"
+      },
+      {
+        "name": "万能青年旅店",
+        "albumId": "omnipotent-youth-society",
+        "note": "华语摇滚脱离直白呐喊、走向精致氛围叙事的先声"
+      },
+      {
+        "name": "后海大鲨鱼",
+        "note": "北京地下摇滚把车库躁动与冷调合成器融合的灵感"
+      }
     ]
   },
   {
@@ -864,6 +1369,36 @@
       {
         "title": "Damage, Inc.",
         "duration": "5:32"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Black Sabbath",
+        "note": "沉重黑暗的金属 Riff 根基与战争/异化沉思题材"
+      },
+      {
+        "name": "AC/DC",
+        "albumId": "back-in-black",
+        "note": "扎实干练的下拨节奏吉他冲击力与紧凑能量"
+      },
+      {
+        "name": "Queen",
+        "albumId": "a-night-at-the-opera",
+        "note": "多乐章推进感与如交响乐般精密的旋律吉他段落"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Megadeth & 激流金属全流派",
+        "note": "确立激流金属技术复杂度与概念专辑高度的圣经"
+      },
+      {
+        "name": "Gojira",
+        "note": "极高精度复合节奏扫弦与宏大环境/社会隐喻"
+      },
+      {
+        "name": "Trivium",
+        "note": "旋律吉他对飙与激流金属高速 Riff 的直接现代继承"
       }
     ]
   },
@@ -917,6 +1452,36 @@
         "title": "Mothers of the Disappeared",
         "duration": "5:14"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "由阴冷后朋克演化而来的延迟吉他回声空间感"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "blood-on-the-tracks",
+        "note": "带有美国大地流亡诗意与社会良知的叙事传统"
+      },
+      {
+        "name": "Brian Eno",
+        "note": "担任制作人注入的广袤环境音乐（Ambient）苍穹声景"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Coldplay",
+        "note": "标志性清亮延迟吉他（Delay Guitar）与宏大体育场氛围"
+      },
+      {
+        "name": "The Killers",
+        "note": "美式荒漠公路意象、合成器铺底与高亢副歌冲刺"
+      },
+      {
+        "name": "Arcade Fire",
+        "note": "充满悲悯与信念感的集体大合唱独立摇滚格局"
+      }
     ]
   },
   {
@@ -964,6 +1529,36 @@
       {
         "title": "Brothers in Arms",
         "duration": "7:00"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "blood-on-the-tracks",
+        "note": "Mark Knopfler 曾参与录制的细腻叙事吉他伴奏传统"
+      },
+      {
+        "name": "Eagles",
+        "albumId": "hotel-california",
+        "note": "考究到极致的录音室动态控制与优雅双线编曲"
+      },
+      {
+        "name": "J.J. Cale",
+        "note": "松弛精准的指弹电吉他律动与低吟浅唱质感"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "John Mayer",
+        "note": "现代流行布鲁斯指弹电吉他的清澈触弦与音色审美"
+      },
+      {
+        "name": "The War on Drugs",
+        "note": "80 年代复古合成器垫底与长线条抒情吉他独奏"
+      },
+      {
+        "name": "高保真数字录音制作潮",
+        "note": "作为早期全数字（DDD）经典确立 CD 时代音响测试标杆"
       }
     ]
   },
@@ -1021,6 +1616,37 @@
         "title": "The End",
         "duration": "11:41"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "把诗歌文学意象与超现实长句推向摇滚乐的勇气"
+      },
+      {
+        "name": "Howlin’ Wolf / 芝加哥布鲁斯",
+        "note": "阴沉狂野的布鲁斯吟唱与《Back Door Man》根源改写"
+      },
+      {
+        "name": "John Coltrane",
+        "note": "Ray Manzarek 键盘与吉他手在长篇即兴中的爵士调式探索"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "阴郁深沉男中音念白与存在主义暗夜气质"
+      },
+      {
+        "name": "Pink Floyd",
+        "albumId": "dark-side-of-the-moon",
+        "note": "迷幻风琴氛围铺陈与宏大黑暗叙事《The End》的回响"
+      },
+      {
+        "name": "Echo & the Bunnymen",
+        "note": "迷幻后朋克华丽阴柔的声线与戏剧张力"
+      }
     ]
   },
   {
@@ -1068,6 +1694,38 @@
       {
         "title": "不是我不明白",
         "duration": "5:10"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Rolling Stones",
+        "albumId": "sticky-fingers",
+        "note": "刚劲直白的摇滚吉他切分节奏与街头反叛能量"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "尖锐直击时代症候的歌词诗学与社会提问意识"
+      },
+      {
+        "name": "The Police",
+        "note": "雷鬼/新浪潮弹性贝斯律动与精炼管乐点缀"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "窦唯",
+        "albumId": "black-dream",
+        "note": "打破华语流行工业边界，开启北京摇滚先锋实验"
+      },
+      {
+        "name": "万能青年旅店",
+        "albumId": "omnipotent-youth-society",
+        "note": "用摇滚与管乐直面中国社会变迁和普通人阵痛的血脉"
+      },
+      {
+        "name": "中国摇滚黄金一代",
+        "note": "确立中文歌词断句与摇滚节奏咬合的开山范本"
       }
     ]
   },
@@ -1153,6 +1811,37 @@
         "title": "Soul Survivor",
         "duration": "3:49"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Chuck Berry & Muddy Waters",
+        "note": "泥泞粗粝的美国南方三角洲布鲁斯与摇滚乐根源"
+      },
+      {
+        "name": "Gram Parsons",
+        "note": "注入滚石骨血的美式乡村音乐和声与悲凉旋律"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "自由漫不经心的地下录音质感与放逐诗人姿态"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Oasis",
+        "albumId": "whats-the-story-morning-glory",
+        "note": "厚实泥泞又不失旋律感的吉他摇滚音墙与街头傲气"
+      },
+      {
+        "name": "AC/DC",
+        "albumId": "back-in-black",
+        "note": "滚烫现场般的节奏吉他咬合感与不修饰能量"
+      },
+      {
+        "name": "Primal Scream",
+        "note": "《Screamadelica》时期借鉴的福音合唱与南方布鲁斯摇摆"
+      }
     ]
   },
   {
@@ -1204,6 +1893,37 @@
       {
         "title": "Moonlight Mile",
         "duration": "5:55"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Robert Johnson",
+        "note": "《You Gotta Move》一脉相承的乡谣布鲁斯滑棒吉他灵魂"
+      },
+      {
+        "name": "Otis Redding / 灵魂乐",
+        "note": "铜管编排与深情黏稠的节奏布鲁斯摇摆底色"
+      },
+      {
+        "name": "The Rolling Stones",
+        "albumId": "let-it-bleed",
+        "note": "从自身《Let It Bleed》延续并升华出更致命的布鲁斯灵魂"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Guns N' Roses",
+        "albumId": "appetite-for-destruction",
+        "note": "《Brown Sugar》式危险性感的吉他 Riff 与叛逆姿态"
+      },
+      {
+        "name": "崔健",
+        "albumId": "rock-n-roll-on-the-new-long-march",
+        "note": "硬朗切分吉他、萨克斯独奏与不羁摇滚现场张力"
+      },
+      {
+        "name": "Aerosmith",
+        "note": "70 年代美式硬摇滚对双吉他粗粝声线和舞台魅力的吸收"
       }
     ]
   },
@@ -1273,6 +1993,38 @@
         "title": "Tomorrow Never Knows",
         "duration": "2:57"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "倒放磁带、哲学冥想词作与彻底告别偶像情歌的决心"
+      },
+      {
+        "name": "Ravi Shankar",
+        "note": "乔治·哈里森引入西塔琴与印度拉格音阶的东方迷幻"
+      },
+      {
+        "name": "The Beach Boys",
+        "note": "《Pet Sounds》激发的录音室精密和声与实验竞争"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Pink Floyd",
+        "albumId": "dark-side-of-the-moon",
+        "note": "把录音棚本身变成乐器的拼贴、磁带循环与声场革命"
+      },
+      {
+        "name": "Radiohead",
+        "albumId": "ok-computer",
+        "note": "用电子节奏与颠覆性编曲重构流行摇滚边界"
+      },
+      {
+        "name": "Oasis",
+        "albumId": "whats-the-story-morning-glory",
+        "note": "《Tomorrow Never Knows》迷幻鼓点与英伦抓耳旋律源流"
+      }
     ]
   },
   {
@@ -1328,6 +2080,38 @@
       {
         "title": "The Bewlay Brothers",
         "duration": "5:24"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Velvet Underground",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "直接致敬地下丝绒与安迪·沃霍尔的纽约波普艺术圈"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "专门写下《Song for Bob Dylan》致敬民谣摇滚词曲传统"
+      },
+      {
+        "name": "The Beatles",
+        "albumId": "abbey-road",
+        "note": "精妙灵巧的钢琴流行和声与艺术摇滚转换"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "David Bowie",
+        "albumId": "ziggy-stardust",
+        "note": "Mick Ronson 等黄金班底集结，直接催生 Ziggy 外星巨星"
+      },
+      {
+        "name": "Pulp / Suede",
+        "note": "90 年代 Britpop 华丽戏谑、文艺腔调与英伦故事感"
+      },
+      {
+        "name": "Elton John",
+        "note": "戏剧化钢琴摇滚编曲与华美叙事结构共振"
       }
     ]
   },
@@ -1385,6 +2169,38 @@
         "title": "European Son",
         "duration": "7:47"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "街头写实叙事与长篇冷眼旁观的城市诗学"
+      },
+      {
+        "name": "La Monte Young",
+        "note": "John Cale 带来的极简主义持续低音（Drone）与前卫电中提琴"
+      },
+      {
+        "name": "Andy Warhol",
+        "note": "波普艺术冷漠疏离的审美视角与视觉/声音跨界实验"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "David Bowie",
+        "albumId": "ziggy-stardust",
+        "note": "点燃华丽摇滚对都市亚文化与暗黑美学的全部想象"
+      },
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "极简阴冷单弦律动与存在主义虚无独白"
+      },
+      {
+        "name": "Nirvana",
+        "albumId": "nevermind",
+        "note": "以噪音失真反叛主流精雕细琢的地下独立摇滚精神"
+      }
     ]
   },
   {
@@ -1432,6 +2248,37 @@
       {
         "title": "Desolation Row",
         "duration": "11:20"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Woody Guthrie",
+        "note": "美国民谣行吟传统与面向底层现实的叙事骨血"
+      },
+      {
+        "name": "Arthur Rimbaud / 垮掉派文学",
+        "note": "把超现实主义意象与意识流长诗灌入摇滚歌词"
+      },
+      {
+        "name": "Muddy Waters",
+        "note": "通电摇滚化改造中不可动摇的芝加哥电吉他布鲁斯底座"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Beatles",
+        "albumId": "revolver",
+        "note": "彻底解放摇滚歌词深度，证明流行歌也能承载严肃诗意"
+      },
+      {
+        "name": "Jimi Hendrix",
+        "albumId": "are-you-experienced",
+        "note": "启发亨德里克斯用狂暴电吉他重塑迪伦式迷幻词作"
+      },
+      {
+        "name": "崔健",
+        "albumId": "rock-n-roll-on-the-new-long-march",
+        "note": "借尖锐提问与荒诞现实意象撬动华语摇滚文本革命"
       }
     ]
   },
@@ -1488,6 +2335,38 @@
       {
         "title": "Are You Experienced?",
         "duration": "4:11"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "颠覆传统的迷幻诗意词句与自由奔放的嗓音表现"
+      },
+      {
+        "name": "Muddy Waters / B.B. King",
+        "note": "电吉他推弦颤音与芝加哥布鲁斯即兴的狂野升华"
+      },
+      {
+        "name": "The Beatles",
+        "albumId": "revolver",
+        "note": "大胆运用回声、反相、失真回授的录音室迷幻声场"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Led Zeppelin",
+        "albumId": "led-zeppelin-iv",
+        "note": "重塑电吉他音墙厚度与现代硬摇滚吉他英雄范式"
+      },
+      {
+        "name": "Pink Floyd",
+        "albumId": "dark-side-of-the-moon",
+        "note": "把吉他效果器与空间噪音变成迷幻宇宙叙事的一环"
+      },
+      {
+        "name": "Stevie Ray Vaughan",
+        "note": "德州电布鲁斯狂飙凌厉、浑然天成的吉他即兴魂灵"
       }
     ]
   },
@@ -1565,6 +2444,35 @@
         "title": "donald tsang, please die",
         "duration": "1:53"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Belle and Sebastian",
+        "note": "清新微甜的独立流行键盘小品与城市青年日常白描"
+      },
+      {
+        "name": "The Velvet Underground",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "看似平淡念白底下藏着的锐利都市观察与边缘温柔"
+      },
+      {
+        "name": "香港新浪潮诗意电影",
+        "note": "把旺角霓虹、巴士站台与法式文学碎片缝成私密日记"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Pancakes / 独立卧室流行",
+        "note": "带动港台粤语与国语独立音乐的「微叙事」清流风潮"
+      },
+      {
+        "name": "当代粤语独立青年创作",
+        "note": "证明政治、生活困顿与诗意暗恋可以举重若轻地并存"
+      },
+      {
+        "name": "都市民谣与合成器小品流派",
+        "note": "用极简合成器与粤语/法语念白树立难以复制的城市美学"
+      }
     ]
   },
   {
@@ -1612,6 +2520,37 @@
       {
         "title": "You Can't Always Get What You Want",
         "duration": "7:30"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Robert Johnson",
+        "note": "把荒原鬼魅般的乡村布鲁斯《Love in Vain》带进 60 年代末"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "对乌托邦破灭和时代动荡的冷峻观察（《Gimme Shelter》）"
+      },
+      {
+        "name": "Gram Parsons",
+        "note": "美式乡村摇滚悲情旋律与滑棒吉他和声色彩"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Led Zeppelin",
+        "albumId": "led-zeppelin-iv",
+        "note": "开放调弦重型布鲁斯律动与末日史诗感张力"
+      },
+      {
+        "name": "Guns N' Roses",
+        "albumId": "appetite-for-destruction",
+        "note": "危险、放纵又极其致命的街头硬摇滚美学源头"
+      },
+      {
+        "name": "The Black Crowes",
+        "note": "90 年代南方布鲁斯摇滚对滚石黄金年代音色的复兴"
       }
     ]
   },
@@ -1677,6 +2616,38 @@
         "title": "A Day in the Life",
         "duration": "5:39"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Beach Boys",
+        "note": "《Pet Sounds》带来的宏大交响编曲与整体专辑艺术野心"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "促使披头士从巡演偶像彻底转型为工作室观念艺术家"
+      },
+      {
+        "name": "Stockhausen / 先锋电子乐",
+        "note": "无调性管弦乐滑音、磁带切片与声音剧场实验"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Pink Floyd",
+        "albumId": "dark-side-of-the-moon",
+        "note": "直接催生概念专辑格式与高概念声景连缀的黄金时代"
+      },
+      {
+        "name": "Queen",
+        "albumId": "a-night-at-the-opera",
+        "note": "融合音乐剧、滑稽歌谣与交响摇滚的多元曲风拼接"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "ziggy-stardust",
+        "note": "虚拟乐队人格扮演与整张专辑叙事的舞台化雏形"
+      }
     ]
   },
   {
@@ -1733,6 +2704,38 @@
         "title": "Subterraneans",
         "duration": "5:41"
       }
+    ],
+    "influencedBy": [
+      {
+        "name": "Kraftwerk / Neu!",
+        "note": "德国 Krautrock 机械脉冲节奏与冷峻合成器极简美学"
+      },
+      {
+        "name": "Brian Eno",
+        "note": "与鲍伊联合引入「迂回策略」与无词氛围器乐结构"
+      },
+      {
+        "name": "The Velvet Underground",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "冷漠剥离表皮的都市异化视角与实验精神"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "直接塑形后朋克的冰冷机械鼓点与绝望空间感"
+      },
+      {
+        "name": "Radiohead",
+        "albumId": "ok-computer",
+        "note": "《Kid A》及《OK Computer》冷调电子与人声碎片化的关键导师"
+      },
+      {
+        "name": "窦唯",
+        "albumId": "black-dream",
+        "note": "极简电子节拍与抽离传统摇滚范式的氛围实验"
+      }
     ]
   },
   {
@@ -1784,6 +2787,37 @@
       {
         "title": "Buckets of Rain",
         "duration": "3:23"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Woody Guthrie / Hank Williams",
+        "note": "美式民谣与乡村音乐里直白沉痛的失恋叙事根脉"
+      },
+      {
+        "name": "契诃夫短篇小说",
+        "note": "多视角、非线性时间跳跃与克制深沉的文学叙事结构"
+      },
+      {
+        "name": "The Rolling Stones",
+        "albumId": "sticky-fingers",
+        "note": "70 年代开放调弦民谣吉他织体与松弛的录音室质感"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Fleetwood Mac",
+        "albumId": "rumours",
+        "note": "将真实婚姻裂痕转化为永恒摇滚情歌的创作勇气"
+      },
+      {
+        "name": "U2",
+        "albumId": "the-joshua-tree",
+        "note": "美国大地行吟诗人的悲悯声线与辽阔叙事尺度"
+      },
+      {
+        "name": "Elliott Smith / Phoebe Bridgers",
+        "note": "当代独立民谣私密解剖伤痛的最高文学标杆"
       }
     ]
   }

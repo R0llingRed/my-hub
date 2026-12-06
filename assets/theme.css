@@ -136,14 +136,14 @@ button {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 4px;
+  gap: 3px;
   justify-self: center;
 }
 
 .nav-pill {
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   border: 1px solid transparent;
   transition: all 0.18s ease;
@@ -887,8 +887,9 @@ body.mode-morning #cardItTools { order: 4; }
 body.mode-morning #cardVinyl { order: 5; }
 body.mode-morning #cardFilm { order: 6; }
 body.mode-morning #cardHana { order: 7; }
-body.mode-morning #cardScratchpad { order: 8; }
-body.mode-morning #cardQuickLinks { order: 9; }
+body.mode-morning #cardPodcast { order: 8; }
+body.mode-morning #cardScratchpad { order: 9; }
+body.mode-morning #cardQuickLinks { order: 10; }
 
 /* Night Radio Mode (21:00 - 05:59) */
 body.mode-night {
@@ -936,19 +937,61 @@ body.mode-night .time-quick-cta {
 
 body.mode-night #cardVinyl,
 body.mode-night #cardFilm,
-body.mode-night #cardHana {
+body.mode-night #cardHana,
+body.mode-night #cardPodcast {
   border-color: rgba(245, 158, 11, 0.22);
 }
 
 body.mode-night #cardVinyl { order: 1; }
 body.mode-night #cardFilm { order: 2; }
 body.mode-night #cardHana { order: 3; }
-body.mode-night #cardQotd { order: 4; }
-body.mode-night #cardDigest { order: 5; }
-body.mode-night #cardNba { order: 6; }
-body.mode-night #cardItTools { order: 7; }
-body.mode-night #cardScratchpad { order: 8; }
-body.mode-night #cardQuickLinks { order: 9; }
+body.mode-night #cardPodcast { order: 4; }
+body.mode-night #cardQotd { order: 5; }
+body.mode-night #cardDigest { order: 6; }
+body.mode-night #cardNba { order: 7; }
+body.mode-night #cardItTools { order: 8; }
+body.mode-night #cardScratchpad { order: 9; }
+body.mode-night #cardQuickLinks { order: 10; }
+
+/* Home Podcast Topic Index Card */
+.podcast-home-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.podcast-home-input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(9, 9, 11, 0.68);
+  padding: 8px 12px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.podcast-home-input:focus {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.podcast-home-input::placeholder {
+  color: var(--text-muted);
+}
+
+.podcast-home-tag {
+  transition: all 0.15s ease;
+}
+
+.podcast-home-tag:hover {
+  color: #e0e7ff;
+  border-color: rgba(99, 102, 241, 0.5);
+  background: rgba(99, 102, 241, 0.18);
+}
 
 /* Home Compact Spot-the-Bug Code Lines */
 .home-bug-box {

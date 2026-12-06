@@ -806,6 +806,112 @@
         padding: 10px 10px 12px;
       }
     }
+
+    /* Music Lineage Card */
+    .lineage-card {
+      margin-top: 20px;
+      padding: 20px 22px;
+    }
+
+    .lineage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .lineage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lineage-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lineage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lineage-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+
+    button.lineage-item.linked {
+      cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    button.lineage-item.linked:hover {
+      border-color: var(--vinyl-accent);
+      background: color-mix(in srgb, var(--vinyl-accent) 13%, rgba(255, 255, 255, 0.03));
+      transform: translateY(-1px);
+    }
+
+    .lineage-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lineage-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lineage-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #e0e7ff;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.36);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lineage-note {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 720px) {
+      .lineage-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .lineage-card {
+        padding: 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -826,6 +932,7 @@
         <a class="nav-pill" href="../qotd/">一技</a>
         <a class="nav-pill active" href="./">一碟</a>
         <a class="nav-pill" href="../film/">一影</a>
+        <a class="nav-pill" href="../podcast/">一听</a>
         <a class="nav-pill" href="../nba/">NBA</a>
         <a class="nav-pill" href="../hana/">Hana</a>
       </nav>
@@ -967,6 +1074,30 @@
         </div>
       </div>
     </main>
+
+    <!-- 音乐血统与影响脉络（受谁影响 / 影响了谁，馆藏关联唱片可一键跳碟） -->
+    <section class="card lineage-card" id="lineageCard" aria-label="音乐血统与影响脉络">
+      <div class="card-header" style="margin-bottom:14px;flex-wrap:wrap;">
+        <span class="card-kicker">Music Lineage · 音乐血统与影响脉络</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">点击带「馆藏 ↗」的条目可直接切碟溯源</span>
+      </div>
+      <div class="lineage-grid">
+        <div class="lineage-col">
+          <div class="lineage-col-head">
+            <span>← 受谁影响 · Influenced By</span>
+            <span id="lineageByCount">0</span>
+          </div>
+          <div class="lineage-list" id="lineageByList"></div>
+        </div>
+        <div class="lineage-col">
+          <div class="lineage-col-head">
+            <span>影响了谁 · Influenced →</span>
+            <span id="lineageToCount">0</span>
+          </div>
+          <div class="lineage-list" id="lineageToList"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- 专注唱机栏：Web Audio 黑胶底噪 / 雨声 + 极简番茄钟 -->
     <section class="card focus-bar" aria-label="专注唱机与番茄钟">

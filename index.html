@@ -23,6 +23,7 @@
         <a class="nav-pill" href="./qotd/">一技</a>
         <a class="nav-pill" href="./vinyl/">一碟</a>
         <a class="nav-pill" href="./film/">一影</a>
+        <a class="nav-pill" href="./podcast/">一听</a>
         <a class="nav-pill" href="./nba/">NBA</a>
         <a class="nav-pill" href="./hana/">Hana</a>
       </nav>
@@ -192,6 +193,43 @@
         </div>
       </a>
 
+      <!-- 8. 今日一听（播客主题索引库，直达查询，不内置播放器） -->
+      <section class="card col-span-12" id="cardPodcast" aria-label="今日一听播客索引库">
+        <div class="card-header" style="margin-bottom:12px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="card-kicker">Daily Listen · 一听播客索引</span>
+            <span class="tag" id="homePodcastStats">11 档节目 · 23 期</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <a class="btn btn-sm" href="./podcast/" style="padding:3px 9px;font-size:11.5px;">进入一听 →</a>
+            <span class="kbd">8</span>
+          </div>
+        </div>
+
+        <form class="podcast-home-row" id="homePodcastForm">
+          <input
+            type="search"
+            class="podcast-home-input"
+            id="homePodcastInput"
+            placeholder="搜朝代、人物、概念直达单集（如：北周、南北朝、两汉、明朝、东亚、电影）..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-sm btn-primary">检索单集 →</button>
+        </form>
+
+        <div class="tags" style="padding-top:12px;align-items:center;">
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-right:2px;">高频概念:</span>
+          <a class="tag podcast-home-tag" href="./podcast/?q=%E5%8C%97%E5%91%A8">#北周</a>
+          <a class="tag podcast-home-tag" href="./podcast/?q=%E5%8D%97%E5%8C%97%E6%9C%9D">#南北朝</a>
+          <a class="tag podcast-home-tag" href="./podcast/?q=%E4%B8%A4%E6%B1%89">#两汉</a>
+          <a class="tag podcast-home-tag" href="./podcast/?q=%E6%98%8E%E6%9C%9D">#明朝</a>
+          <a class="tag podcast-home-tag" href="./podcast/?q=%E4%B8%9C%E4%BA%9A">#东亚</a>
+          <a class="tag podcast-home-tag" href="./podcast/?q=%E7%94%B5%E5%BD%B1">#电影</a>
+          <a class="tag podcast-home-tag" href="./podcast/?view=timeline">🕰 历史朝代轴</a>
+          <a class="tag podcast-home-tag" href="./podcast/?view=guests">👤 嘉宾索引</a>
+        </div>
+      </section>
+
       <!-- 本地极简便签 -->
       <section class="card col-span-6" id="cardScratchpad" aria-label="本地暂存便签">
         <div class="card-header">
@@ -216,7 +254,7 @@
     </main>
 
     <footer class="footer">
-      <span>按 <span class="kbd">1</span>–<span class="kbd">7</span> 快速跳转 · 100% 纯前端本地运行</span>
+      <span>按 <span class="kbd">1</span>–<span class="kbd">8</span> 快速跳转 · 100% 纯前端本地运行</span>
       <span id="footerDate">UTC+8</span>
     </footer>
   </div>

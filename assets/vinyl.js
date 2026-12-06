@@ -84,6 +84,7 @@ btnListened.addEventListener('click', () => {
   const cur = loadAllNotes()[album.id] || {};
   saveAlbumLog(album.id, { listened: !cur.listened });
   renderPersonalLog(album);
+  renderLineage(album);
   renderShelf();
 });
 
@@ -96,6 +97,7 @@ starBtns.forEach((btn) => {
     const nextRating = cur.rating === star ? 0 : star;
     saveAlbumLog(album.id, { rating: nextRating, listened: nextRating > 0 ? true : cur.listened });
     renderPersonalLog(album);
+  renderLineage(album);
     renderShelf();
   });
 });
@@ -190,6 +192,7 @@ async function renderAlbum(idx, badgeText) {
   document.title = `${album.title} — 今日一碟`;
 
   renderPersonalLog(album);
+  renderLineage(album);
 
   const fallbackCover = buildFallbackCover(album);
   currentCoverUrl = fallbackCover;
@@ -244,6 +247,93 @@ function renderTracks(album, previews) {
     });
   });
 }
+
+// ==================== 音乐血统与影响脉络 ====================
+const lineageCard = document.getElementById('lineageCard');
+const lineageByList = document.getElementById('lineageByList');
+const lineageToList = document.getElementById('lineageToList');
+const lineageByCount = document.getElementById('lineageByCount');
+const lineageToCount = document.getElementById('lineageToCount');
+
+function resolveLineageTargetIndex(entry, currentAlbumId) {
+  if (!entry || !Array.isArray(albums)) return -1;
+  if (entry.albumId) {
+    const exact = albums.findIndex((a) => a.id === entry.albumId && a.id !== currentAlbumId);
+    if (exact >= 0) return exact;
+  }
+  const needle = String(entry.name || '').trim().toLowerCase();
+  if (!needle) return -1;
+  return albums.findIndex(
+    (a) => a.id !== currentAlbumId && String(a.artist || '').trim().toLowerCase() === needle
+  );
+}
+
+function renderLineageColumn(containerEl, list, currentAlbumId) {
+  if (!containerEl) return;
+  if (!Array.isArray(list) || list.length === 0) {
+    containerEl.innerHTML = `<div class="lineage-item"><span class="lineage-note">暂无记录</span></div>`;
+    return;
+  }
+
+  containerEl.innerHTML = list
+    .map((entry) => {
+      const targetIdx = resolveLineageTargetIndex(entry, currentAlbumId);
+      const targetAlbum = targetIdx >= 0 ? albums[targetIdx] : null;
+      const noteHtml = entry.note ? `<div class="lineage-note">${escapeHtml(entry.note)}</div>` : '';
+
+      if (targetAlbum) {
+        return `
+          <button type="button" class="lineage-item linked" data-lineage-idx="${targetIdx}">
+            <div class="lineage-item-top">
+              <span class="lineage-name">${escapeHtml(entry.name)}</span>
+              <span class="lineage-chip">馆藏 · ${escapeHtml(targetAlbum.title)} ↗</span>
+            </div>
+            ${noteHtml}
+          </button>
+        `;
+      }
+
+      return `
+        <div class="lineage-item">
+          <div class="lineage-item-top">
+            <span class="lineage-name">${escapeHtml(entry.name)}</span>
+          </div>
+          ${noteHtml}
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderLineage(album) {
+  if (!lineageCard) return;
+  const byList = Array.isArray(album?.influencedBy) ? album.influencedBy : [];
+  const toList = Array.isArray(album?.influenced) ? album.influenced : [];
+
+  if (byList.length === 0 && toList.length === 0) {
+    lineageCard.style.display = 'none';
+    return;
+  }
+
+  lineageCard.style.display = '';
+  if (lineageByCount) lineageByCount.textContent = `${byList.length} 项`;
+  if (lineageToCount) lineageToCount.textContent = `${toList.length} 项`;
+
+  renderLineageColumn(lineageByList, byList, album.id);
+  renderLineageColumn(lineageToList, toList, album.id);
+}
+
+lineageCard?.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-lineage-idx]');
+  if (!trigger) return;
+  const idx = Number(trigger.dataset.lineageIdx);
+  if (Number.isInteger(idx) && idx >= 0 && idx < albums.length) {
+    quizAudio.pause();
+    renderAlbum(idx, '🕸 血统溯源 · 关联唱片');
+    renderShelf();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 
 function playTrack(trackIdx) {
   const album = albums[currentAlbumIdx];

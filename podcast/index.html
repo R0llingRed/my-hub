@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日一听 · DEV // HUB</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <style>
+    .podcast-hero-card {
+      margin-bottom: 16px;
+      padding: 20px 22px;
+      border-color: rgba(99, 102, 241, 0.28);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.14), transparent 52%),
+        radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.08), transparent 48%),
+        var(--bg-elevated);
+    }
+
+    .podcast-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .podcast-demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.34);
+    }
+
+    .podcast-stats-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+
+    .podcast-search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 9, 11, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 6px 10px 6px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .podcast-search-bar:focus-within {
+      border-color: rgba(99, 102, 241, 0.65);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+
+    .podcast-search-icon {
+      font-size: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .podcast-search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 5px 0;
+    }
+
+    .podcast-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .podcast-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .podcast-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .podcast-example-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .podcast-example-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .podcast-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      transition: all 0.15s ease;
+    }
+
+    .podcast-chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .podcast-chip.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(99, 102, 241, 0.55);
+      color: #e0e7ff;
+    }
+
+    .podcast-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .podcast-filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .podcast-filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .podcast-filter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 42px;
+    }
+
+    .podcast-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ep-card {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .ep-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-elevated-hover);
+      transform: translateY(-1px);
+    }
+
+    .ep-card.is-listened {
+      opacity: 0.72;
+    }
+
+    .ep-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ep-meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .show-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .ep-meta-text {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .match-reasons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+    }
+
+    .ep-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .ep-summary {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .ep-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ep-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .ep-tag-btn {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.14s ease;
+    }
+
+    .ep-tag-btn:hover {
+      color: #e0e7ff;
+      border-color: rgba(99, 102, 241, 0.5);
+      background: rgba(99, 102, 241, 0.18);
+    }
+
+    .ep-tag-btn.entity {
+      color: #a7f3d0;
+      border-color: rgba(16, 185, 129, 0.22);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .ep-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ep-action-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .ep-action-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .ep-action-btn.want-active {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .ep-action-btn.done-active {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .podcast-hl {
+      background: rgba(245, 158, 11, 0.28);
+      color: #fef3c7;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Timeline & Guest Views */
+    .timeline-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .era-band {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .era-band-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .era-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: 12px;
+    }
+
+    .guest-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guest-ep-item {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .guest-ep-item:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* Drawer Extras */
+    .drawer-summary-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.1);
+      border-left: 3px solid #818cf8;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #f4f4f5;
+      margin-bottom: 18px;
+    }
+
+    .drawer-section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 16px 0 8px;
+    }
+
+    .drawer-bullets {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #d4d4d8;
+    }
+
+    .drawer-note-input {
+      width: 100%;
+      min-height: 78px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.34);
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    .drawer-note-input:focus {
+      border-color: rgba(99, 102, 241, 0.55);
+    }
+
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .related-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .related-item:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .drawer-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .podcast-hero-card {
+        padding: 16px;
+      }
+
+      .ep-card {
+        padding: 14px 15px;
+      }
+
+      .ep-bottom-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ep-actions {
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="../assets/icon.svg" alt="DEV // HUB" />
+        <a class="brand-title" href="../">DEV // HUB</a>
+        <span class="brand-sub">一听 · 播客主题索引库</span>
+      </div>
+
+      <nav class="nav-pills" aria-label="主导航">
+        <a class="nav-pill" href="../">工作台</a>
+        <a class="nav-pill" href="../tools/">工具箱</a>
+        <a class="nav-pill" href="../digest/">早报</a>
+        <a class="nav-pill" href="../qotd/">一技</a>
+        <a class="nav-pill" href="../vinyl/">一碟</a>
+        <a class="nav-pill" href="../film/">一影</a>
+        <a class="nav-pill active" href="./">一听</a>
+        <a class="nav-pill" href="../nba/">NBA</a>
+        <a class="nav-pill" href="../hana/">Hana</a>
+      </nav>
+
+      <div class="clock-box" title="上海时间 (Asia/Shanghai)">
+        <span id="clockDate">----.--.--</span>
+        <span class="clock-time" id="clockTime">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- 搜索命令栏 -->
+    <section class="card podcast-hero-card" aria-label="播客语义检索">
+      <div class="podcast-hero-top">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="podcast-demo-badge">✦ 一听 · 11 档播客语义索引库</span>
+          <span style="font-size:12.5px;color:var(--text-secondary);" id="podcastHeroNote">
+            不内置播放器，专注单集主题检索与跨节目知识串联，查完直奔小宇宙收听
+          </span>
+        </div>
+        <span class="podcast-stats-pill" id="podcastStatsPill">加载索引中...</span>
+      </div>
+
+      <div class="podcast-search-bar">
+        <span class="podcast-search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          class="podcast-search-input"
+          id="podcastSearchInput"
+          placeholder="搜朝代、历史概念、人物、嘉宾、节目或关键词（例如：北周、南北朝、两汉、明朝、希腊神话、东亚）..."
+          autocomplete="off"
+        />
+        <button type="button" class="podcast-clear-btn" id="btnClearSearch">清空</button>
+        <span class="kbd" title="按 / 聚焦搜索框">/</span>
+      </div>
+
+      <div class="podcast-example-row">
+        <span class="podcast-example-label">试试搜:</span>
+        <button type="button" class="podcast-chip" data-example="北周">北周</button>
+        <button type="button" class="podcast-chip" data-example="南北朝">南北朝</button>
+        <button type="button" class="podcast-chip" data-example="两汉">两汉</button>
+        <button type="button" class="podcast-chip" data-example="明朝">明朝</button>
+        <button type="button" class="podcast-chip" data-example="东亚">东亚</button>
+        <button type="button" class="podcast-chip" data-example="希腊神话">希腊神话</button>
+        <button type="button" class="podcast-chip" data-example="电影">电影</button>
+        <button type="button" class="podcast-chip" data-example="古建">古建</button>
+        <button type="button" class="podcast-chip" data-example="曲柄睿">曲柄睿</button>
+      </div>
+    </section>
+
+    <!-- 视图与状态工具栏 -->
+    <div class="podcast-toolbar">
+      <div class="qotd-tabs" role="tablist" aria-label="索引视图切换">
+        <button type="button" class="qotd-tab active" data-view="search">🔍 主题检索</button>
+        <button type="button" class="qotd-tab" data-view="timeline">🕰 历史朝代轴</button>
+        <button type="button" class="qotd-tab" data-view="guests">👤 嘉宾索引</button>
+      </div>
+
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;" id="statusFilterGroup">
+        <button type="button" class="btn btn-sm podcast-chip active" data-status="all">全部</button>
+        <button type="button" class="btn btn-sm podcast-chip" data-status="want">★ 想听 (0)</button>
+        <button type="button" class="btn btn-sm podcast-chip" data-status="listened">✓ 已听 (0)</button>
+      </div>
+    </div>
+
+    <!-- 领域与节目筛选条 -->
+    <div class="podcast-filter-groups">
+      <div class="podcast-filter-row" id="domainChips"></div>
+      <div class="podcast-filter-row" id="showChips"></div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <main id="podcastContent">
+      <div class="card" style="text-align:center;padding:42px 20px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);">
+        正在加载播客索引库...
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>索引库：data/podcast-index.json · 节目源：data/podcast-sources.json · Muse 同步：scripts/podcast-sync.mjs · 收藏状态存本机</span>
+      <a href="../">← 返回工作台</a>
+    </footer>
+  </div>
+
+  <!-- 站内单集语义详情抽屉 -->
+  <div class="drawer-backdrop" id="podcastDrawer" role="dialog" aria-modal="true" aria-label="播客单集详情">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+          <span class="show-pill" id="drawerShowBadge">播客</span>
+          <span id="drawerMetaText" style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnClosePodcastDrawer">✕ 关闭</button>
+      </div>
+      <div class="drawer-body" id="podcastDrawerBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/podcast.js"></script>
+</body>
+</html>
