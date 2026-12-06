@@ -349,8 +349,13 @@ async function cmdFetch(opts) {
     }
   }
 
-  const nextPending = Array.from(pendingMap.values()).sort((a, b) =>
-    (b.date || '').localeCompare(a.date || '')
+  // 队列排序：hzhy（忽左忽右）严格优先，其余节目在后；组内按日期倒序。
+  // Nick 2026-12-06 拍板：回填以忽左忽右为先。
+  const showRank = (ep) => (ep.showId === 'hzhy' ? 0 : 1);
+  const nextPending = Array.from(pendingMap.values()).sort(
+    (a, b) =>
+      showRank(a) - showRank(b) ||
+      (b.date || '').localeCompare(a.date || '')
   );
 
   if (nextPending.length > 0) {
