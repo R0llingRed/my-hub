@@ -87,7 +87,32 @@ Cloudflare Pages 会在数十秒内自动完成构建部署。
 
 ---
 
-## 四、给 Muse 的任务 Prompt 模板
+## 五、Podcast Index 回填导入（pre-200 老存量）
+
+Apple Lookup 单档上限最近 200 期，xyzfm RSS 又是 IP 白名单制，200 期之前的
+老存量只能走 Podcast Index。2026-12-06 Nick 拍板试用，Hana 用自己的 Muse
+邮箱（hry777@muse.ai）注册了免费只读 API key，凭据只存在工作目录上一级的
+`../.podcastindex.env`（0600），绝不打印、不入 git、不入聊天。
+
+```bash
+node scripts/podcastindex-import.mjs --dry-run   # 先演练，看净新增数
+node scripts/podcastindex-import.mjs --apply     # 确认后写入 pending 队列
+node scripts/podcastindex-import.mjs --dry-run --show hzhy  # 只看一档
+```
+
+- 脚本对 8 档 xyzfm 节目各发 1 次 `episodes/byfeedid` 请求（不爬全库，遵守 PI ToS），
+  feed id 见脚本内 `FEEDS`：hzhy 887080、dygcj 1064748、bjl 5865314、lsxr 6417525、
+  rzl 5647718、gfey 1064284、gdx 7620321、syj 7775333。
+- 去重三层：PI 批次内按归一化标题去重（PI 原始条目含重复/重发，例如忽左忽右
+  846 条原始仅 663 个唯一标题）、已入库、已有 pending；与 `fetch` 相同的
+  guid + 归一化标题双重比对。
+- 写入后队列排序与 `fetch` 一致：忽左忽右严格优先，组内日期倒序；新期仍走
+  Apple 追新（PI 收录滞后约 2–3 周）。
+- 2026-12-07 已执行 `--apply`：PI 原始 1,842 条，净新增 1,425 期，pending 队列
+  226 → 1,651 期（忽左忽右 621 期，最老到 2018-01-28）。此后重复执行是幂等的，
+  只会补漏，不会重复入队；按周三、周六每轮约 60 期的节奏消化。
+
+## 六、给 Muse 的任务 Prompt 模板
 
 可将下面这段指令直接放入 Muse 的定时任务说明中：
 
