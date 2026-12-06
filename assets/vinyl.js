@@ -84,7 +84,6 @@ btnListened.addEventListener('click', () => {
   const cur = loadAllNotes()[album.id] || {};
   saveAlbumLog(album.id, { listened: !cur.listened });
   renderPersonalLog(album);
-  renderLineage(album);
   renderShelf();
 });
 
@@ -97,7 +96,6 @@ starBtns.forEach((btn) => {
     const nextRating = cur.rating === star ? 0 : star;
     saveAlbumLog(album.id, { rating: nextRating, listened: nextRating > 0 ? true : cur.listened });
     renderPersonalLog(album);
-  renderLineage(album);
     renderShelf();
   });
 });

@@ -22,7 +22,8 @@ import {
 
 // 1. 渲染基础配置与顶部时钟
 document.getElementById('siteTitle').textContent = SITE_CONFIG.title;
-document.getElementById('siteSub').textContent = SITE_CONFIG.subtitle;
+const siteSubEl = document.getElementById('siteSub');
+if (siteSubEl) siteSubEl.textContent = SITE_CONFIG.subtitle;
 document.title = `${SITE_CONFIG.title} — ${SITE_CONFIG.subtitle}`;
 
 startClock(

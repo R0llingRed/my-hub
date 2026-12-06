@@ -34,7 +34,19 @@ let activeShow = 'all';
 let activeStatus = 'all'; // 'all' | 'want' | 'listened'
 let queryText = '';
 let activeDrawerEpId = null;
+let drawerNoteTimer = null;
 let visibleCount = PAGE_SIZE;
+
+function flushDrawerNote() {
+  if (drawerNoteTimer) {
+    clearTimeout(drawerNoteTimer);
+    drawerNoteTimer = null;
+  }
+  if (!activeDrawerEpId) return;
+  const noteEl = document.getElementById('drawerNoteInput');
+  if (!noteEl) return;
+  patchEpState(activeDrawerEpId, { note: noteEl.value });
+}
 
 // ==================== 本地收藏/已听/笔记状态 ====================
 function loadState() {
@@ -107,8 +119,6 @@ function expandToken(token) {
     const listLowers = Array.isArray(list) ? list.map((x) => String(x).toLowerCase()) : [];
     if (kLower === lower) {
       for (const item of listLowers) expanded.add(item);
-    } else if (listLowers.includes(lower)) {
-      expanded.add(kLower);
     }
   }
 
@@ -484,7 +494,7 @@ function renderSearchView(results) {
       <div class="card" style="text-align:center;padding:42px 20px;">
         <div style="font-size:15px;font-weight:600;margin-bottom:8px;">没有找到匹配的播客单集</div>
         <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">
-          可以尝试清空筛选条件，或点击上方「试试搜」里的关键词（如 北周、南北朝、宇文泰、推理芯片）。
+          可以尝试清空筛选条件，或点击上方「试试搜」里的关键词（如 北周、南北朝、两汉、明朝、电影）。
         </div>
         <button type="button" class="btn btn-sm btn-primary" id="btnResetAllFilters">重置全部检索条件</button>
       </div>
@@ -571,10 +581,12 @@ function renderGuestsView(results) {
   }
 
   const entries = Array.from(guestMap.entries()).sort((a, b) => b[1].length - a[1].length);
+  const visibleEntries = entries.slice(0, visibleCount);
+  const remaining = entries.length - visibleEntries.length;
 
   return `
     <div class="guest-grid">
-      ${entries
+      ${visibleEntries
         .map(([guest, eps]) => {
           const books = Array.from(new Set(eps.flatMap((e) => e.books || [])));
           return `
@@ -609,6 +621,11 @@ function renderGuestsView(results) {
         })
         .join('')}
     </div>
+    ${
+      remaining > 0
+        ? `<div style="text-align:center;margin-top:16px;"><button type="button" class="btn btn-sm" id="btnLoadMore">显示更多嘉宾（还剩 ${remaining} 位）</button></div>`
+        : ''
+    }
   `;
 }
 
@@ -649,6 +666,7 @@ function render() {
 
 // ==================== 详情抽屉 ====================
 function openDrawer(epId) {
+  flushDrawerNote();
   const ep = (indexData.episodes || []).find((item) => item.id === epId);
   if (!ep) return;
   activeDrawerEpId = ep.id;
@@ -770,16 +788,18 @@ function openDrawer(epId) {
   drawerBackdrop.classList.add('open');
 
   const noteEl = document.getElementById('drawerNoteInput');
-  let noteTimer;
   noteEl.addEventListener('input', () => {
-    clearTimeout(noteTimer);
+    clearTimeout(drawerNoteTimer);
     const val = noteEl.value;
-    noteTimer = setTimeout(() => {
+    drawerNoteTimer = setTimeout(() => {
+      drawerNoteTimer = null;
       patchEpState(ep.id, { note: val });
     }, 240);
   });
+  noteEl.addEventListener('blur', flushDrawerNote);
 
   document.getElementById('drawerWantBtn').addEventListener('click', () => {
+    flushDrawerNote();
     const cur = getEpState(ep.id);
     patchEpState(ep.id, { want: !cur.want });
     openDrawer(ep.id);
@@ -787,6 +807,7 @@ function openDrawer(epId) {
   });
 
   document.getElementById('drawerDoneBtn').addEventListener('click', () => {
+    flushDrawerNote();
     const cur = getEpState(ep.id);
     patchEpState(ep.id, { listened: !cur.listened });
     openDrawer(ep.id);
@@ -804,6 +825,7 @@ function openDrawer(epId) {
 }
 
 function closeDrawer() {
+  flushDrawerNote();
   activeDrawerEpId = null;
   drawerBackdrop.classList.remove('open');
 }
@@ -934,6 +956,14 @@ contentEl.addEventListener('click', async (e) => {
   const openTrigger = e.target.closest('[data-open-ep]') || e.target.closest('[data-ep-id]');
   if (openTrigger) {
     const id = openTrigger.dataset.openEp || openTrigger.dataset.epId;
+    if (id) openDrawer(id);
+  }
+});
+
+contentEl.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ep-card[data-ep-id]')) {
+    e.preventDefault();
+    const id = e.target.dataset.epId;
     if (id) openDrawer(id);
   }
 });

@@ -13,7 +13,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -62,7 +62,7 @@ export function normalizeTitleKey(showId, title) {
     .trim()
     .replace(/^(?:Vol\.?|EP\.?|E|#)\s*\d+[\s｜|·.、:：-]*/i, '')
     .replace(/^第?\s*\d+\s*期[\s｜|·.、:：-]*/i, '')
-    .replace(/^\d{1,4}[\s｜|·.、:：-]+/, '')
+    .replace(/^\d{1,4}(?=[\s｜|·.、:：\-《【])[\s｜|·.、:：-]*/, '')
     .replace(/[\s「」『』《》【】（）()\-—–_:：,，.。!！?？·｜|"'“”‘’]/g, '')
     .toLowerCase();
   return `${showId}::${stripped}`;
@@ -100,7 +100,7 @@ function formatDurationStr(rawDuration) {
     return `${parts[0] * 60 + parts[1]}m`;
   }
   if (parts.length === 2 && parts.every((n) => !Number.isNaN(n))) {
-    return `${parts[0]}m`;
+    return `${Math.max(1, Math.round(parts[0] + parts[1] / 60))}m`;
   }
   return raw;
 }
@@ -124,9 +124,11 @@ function makeEpisodeId(showId, epLabel, guidOrTitle) {
   return `${showId}-${hash}`;
 }
 
-function buildSearchQuery(showName, epLabel, title) {
+export function buildSearchQuery(showName, epLabel, title) {
   const cleanTitle = String(title || '')
-    .replace(/^(?:Vol\.?|EP\.?|#)?\s*\d+[\s｜|·.、:：-]*/i, '')
+    .replace(/^(?:Vol\.?|EP\.?|#)\s*\d+[\s｜|·.、:：-]*/i, '')
+    .replace(/^第?\s*\d+\s*期[\s｜|·.、:：-]*/i, '')
+    .replace(/^\d{1,4}(?=[\s｜|·.、:：\-《【])[\s｜|·.、:：-]*/, '')
     .trim();
   const shortTitle = cleanTitle.split(/[：:｜|？?—\-]/)[0].trim().slice(0, 18);
   return /^\d+$/.test(epLabel)
@@ -481,8 +483,8 @@ function cmdMerge(opts) {
     }
 
     const existingPos =
-      (guid && indexByGuid.get(guid)) ??
-      (item.id && indexById.get(item.id)) ??
+      (guid ? indexByGuid.get(guid) : undefined) ??
+      (item.id ? indexById.get(item.id) : undefined) ??
       indexByTitle.get(tKey);
 
     let epId = item.id || (existingPos !== undefined ? mergedEpisodes[existingPos].id : makeEpisodeId(showMeta.id, epLabel, guid || finalTitle));
@@ -682,7 +684,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);
