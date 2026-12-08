@@ -2820,5 +2820,363 @@
         "note": "当代独立民谣私密解剖伤痛的最高文学标杆"
       }
     ]
+  },
+  {
+    "id": "rubber-soul",
+    "title": "Rubber Soul",
+    "artist": "The Beatles",
+    "year": 1965,
+    "genre": "Folk Rock",
+    "accentColor": "#166534",
+    "itunesQuery": "The Beatles Rubber Soul",
+    "review": "披头士从偶像团体转向严肃创作者的分水岭。民谣、灵魂乐与迷幻色彩初现，《In My Life》《Norwegian Wood》句句经典。适合安静地从头听到尾，感受 1965 年的那次转身。",
+    "tracks": [
+      {
+        "title": "Drive My Car",
+        "duration": "2:30"
+      },
+      {
+        "title": "Norwegian Wood (This Bird Has Flown)",
+        "duration": "2:05"
+      },
+      {
+        "title": "You Won't See Me",
+        "duration": "3:23"
+      },
+      {
+        "title": "Nowhere Man",
+        "duration": "2:45"
+      },
+      {
+        "title": "Think for Yourself",
+        "duration": "2:19"
+      },
+      {
+        "title": "The Word",
+        "duration": "2:47"
+      },
+      {
+        "title": "Michelle",
+        "duration": "2:41"
+      },
+      {
+        "title": "What Goes On",
+        "duration": "2:51"
+      },
+      {
+        "title": "Girl",
+        "duration": "2:33"
+      },
+      {
+        "title": "I'm Looking Through You",
+        "duration": "2:30"
+      },
+      {
+        "title": "In My Life",
+        "duration": "2:27"
+      },
+      {
+        "title": "Wait",
+        "duration": "2:15"
+      },
+      {
+        "title": "If I Needed Someone",
+        "duration": "2:22"
+      },
+      {
+        "title": "Run for Your Life",
+        "duration": "2:23"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "民谣摇滚的词作深度与叙事野心"
+      },
+      {
+        "name": "The Byrds",
+        "note": "民谣摇滚的吉他音色与和声写法"
+      },
+      {
+        "name": "Motown / Stax 灵魂乐",
+        "note": "《Drive My Car》的律动与《Think for Yourself》的贝斯线条"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Beach Boys",
+        "note": "Brian Wilson 听罢决心做出回应，写出了《Pet Sounds》"
+      },
+      {
+        "name": "The Beatles",
+        "albumId": "revolver",
+        "note": "同一条探索路线的直接延续，一年后抵达《Revolver》"
+      },
+      {
+        "name": "60 年代民谣摇滚",
+        "note": "把流行专辑当作完整作品来做的范式"
+      }
+    ]
+  },
+  {
+    "id": "beggars-banquet",
+    "title": "Beggars Banquet",
+    "artist": "The Rolling Stones",
+    "year": 1968,
+    "genre": "Blues Rock",
+    "accentColor": "#a16207",
+    "itunesQuery": "The Rolling Stones Beggars Banquet",
+    "review": "滚石回归蓝调根源之作，肮脏、粗粝、毫不妥协。《Sympathy for the Devil》的康加鼓一响，就知道这不是流行歌。深夜听，音量开大，跟着一起摇摆。",
+    "tracks": [
+      {
+        "title": "Sympathy for the Devil",
+        "duration": "6:19"
+      },
+      {
+        "title": "No Expectations",
+        "duration": "3:57"
+      },
+      {
+        "title": "Dear Doctor",
+        "duration": "3:22"
+      },
+      {
+        "title": "Parachute Woman",
+        "duration": "2:20"
+      },
+      {
+        "title": "Jigsaw Puzzle",
+        "duration": "6:06"
+      },
+      {
+        "title": "Street Fighting Man",
+        "duration": "3:16"
+      },
+      {
+        "title": "Prodigal Son",
+        "duration": "2:52"
+      },
+      {
+        "title": "Stray Cat Blues",
+        "duration": "4:37"
+      },
+      {
+        "title": "Factory Girl",
+        "duration": "2:09"
+      },
+      {
+        "title": "Salt of the Earth",
+        "duration": "4:47"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Robert Johnson / 三角洲蓝调",
+        "note": "回归根源的蓝调骨架与滑棒吉他"
+      },
+      {
+        "name": "Chuck Berry",
+        "note": "《Street Fighting Man》里摇滚乐最原始的 riff 冲动"
+      },
+      {
+        "name": "乡村音乐",
+        "note": "《Dear Doctor》《Factory Girl》的乡村转向"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Rolling Stones",
+        "albumId": "let-it-bleed",
+        "note": "次年《Let It Bleed》延续了这条肮脏而真实的路线"
+      },
+      {
+        "name": "Led Zeppelin",
+        "note": "蓝调根源与硬摇滚的接合方式"
+      },
+      {
+        "name": "另类乡村 / 美式根源摇滚",
+        "note": "把乡村元素带回摇滚主流的示范"
+      }
+    ]
+  },
+  {
+    "id": "heroes",
+    "title": "Heroes",
+    "artist": "David Bowie",
+    "year": 1977,
+    "genre": "Art Rock",
+    "accentColor": "#1d4ed8",
+    "itunesQuery": "David Bowie Heroes",
+    "review": "柏林三部曲的中段，Eno 的合成器与 Fripp 的吉他撕开冷战的天空。同名曲从低语到嘶吼的六分钟，是摇滚史上最动人的渐强。适合一个人走夜路时听。",
+    "tracks": [
+      {
+        "title": "Beauty and the Beast",
+        "duration": "3:36"
+      },
+      {
+        "title": "Joe the Lion",
+        "duration": "3:07"
+      },
+      {
+        "title": "\"Heroes\"",
+        "duration": "6:10"
+      },
+      {
+        "title": "Sons of the Silent Age",
+        "duration": "3:19"
+      },
+      {
+        "title": "Blackout",
+        "duration": "3:49"
+      },
+      {
+        "title": "V-2 Schneider",
+        "duration": "3:11"
+      },
+      {
+        "title": "Sense of Doubt",
+        "duration": "3:57"
+      },
+      {
+        "title": "Moss Garden",
+        "duration": "5:05"
+      },
+      {
+        "title": "Neuköln",
+        "duration": "4:34"
+      },
+      {
+        "title": "The Secret Life of Arabia",
+        "duration": "3:47"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Kraftwerk / Neu!",
+        "note": "德国泡菜摇滚的机械律动与合成器音色"
+      },
+      {
+        "name": "Brian Eno",
+        "note": "环境音乐的氛围处理与录音室即兴方法"
+      },
+      {
+        "name": "Iggy Pop",
+        "note": "柏林时期共同生活的能量与《The Idiot》的冷峻底色"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Joy Division",
+        "albumId": "unknown-pleasures",
+        "note": "冷峻、疏离的后朋克美学直接承接了柏林三部曲"
+      },
+      {
+        "name": "U2",
+        "albumId": "the-joshua-tree",
+        "note": "Eno 制作下大空间吉他音墙的先声"
+      },
+      {
+        "name": "80 年代合成器流行",
+        "note": "艺术摇滚与电子音色的融合范本"
+      }
+    ]
+  },
+  {
+    "id": "blonde-on-blonde",
+    "title": "Blonde on Blonde",
+    "artist": "Bob Dylan",
+    "year": 1966,
+    "genre": "Folk Rock",
+    "accentColor": "#be123c",
+    "itunesQuery": "Bob Dylan Blonde on Blonde",
+    "review": "Dylan 电气化三部曲的收官双专辑，超现实歌词配上纳什维尔乐手，松弛又锋利。《Visions of Johanna》值得反复读词。适合长途开车或深夜独处。",
+    "tracks": [
+      {
+        "title": "Rainy Day Women #12 & 35",
+        "duration": "4:36"
+      },
+      {
+        "title": "Pledging My Time",
+        "duration": "3:50"
+      },
+      {
+        "title": "Visions of Johanna",
+        "duration": "7:33"
+      },
+      {
+        "title": "One of Us Must Know (Sooner or Later)",
+        "duration": "4:55"
+      },
+      {
+        "title": "I Want You",
+        "duration": "3:07"
+      },
+      {
+        "title": "Stuck Inside of Mobile with the Memphis Blues Again",
+        "duration": "7:06"
+      },
+      {
+        "title": "Leopard-Skin Pill-Box Hat",
+        "duration": "3:58"
+      },
+      {
+        "title": "Just Like a Woman",
+        "duration": "4:52"
+      },
+      {
+        "title": "Most Likely You Go Your Way and I'll Go Mine",
+        "duration": "3:29"
+      },
+      {
+        "title": "Temporary Like Achilles",
+        "duration": "5:02"
+      },
+      {
+        "title": "Absolutely Sweet Marie",
+        "duration": "4:57"
+      },
+      {
+        "title": "4th Time Around",
+        "duration": "4:35"
+      },
+      {
+        "title": "Obviously 5 Believers",
+        "duration": "3:35"
+      },
+      {
+        "title": "Sad Eyed Lady of the Lowlands",
+        "duration": "11:20"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Woody Guthrie",
+        "note": "民谣叙事的根脉与抗议歌手的姿态"
+      },
+      {
+        "name": "超现实主义诗歌",
+        "note": "《Visions of Johanna》式意象跳跃的文学源头"
+      },
+      {
+        "name": "The Band（当时还是 The Hawks）",
+        "note": "巡演乐队带来的松弛摇滚律动"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Band",
+        "note": "次年《Music from Big Pink》的美式根源转向"
+      },
+      {
+        "name": "Neil Young",
+        "note": "长篇叙事民谣摇滚的写作范式"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "blood-on-the-tracks",
+        "note": "十年后《Blood on the Tracks》的词作密度与私人叙事"
+      }
+    ]
   }
 ]

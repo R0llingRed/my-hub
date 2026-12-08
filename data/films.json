@@ -894,5 +894,117 @@
       "威尼斯影帝"
     ],
     "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGE4MWRhNmEtMDAyYS00MjcyLTkyMDQtY2VlYzY1ZDcwY2VmXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "cinema-paradiso",
+    "title": "天堂电影院",
+    "originalTitle": "Nuovo Cinema Paradiso",
+    "director": "吉赛贝·托纳多雷",
+    "year": 1988,
+    "country": "意大利 / 法国",
+    "runtime": "155 min",
+    "genre": "Drama / Coming-of-Age",
+    "rating": "9.2",
+    "accentColor": "#b45309",
+    "palette": [
+      "#7f1d1d",
+      "#b45309",
+      "#f59e0b",
+      "#0f766e",
+      "#fef3c7"
+    ],
+    "quote": "生活不是电影，生活比电影难多了。",
+    "review": "写给电影本身的情书。放映员阿尔弗莱多与小托托的师徒情，藏着胶片时代的全部温柔。结尾那个吻戏蒙太奇，第一次看的人很难不红眼眶。适合想念老电影院的夜晚。",
+    "tags": [
+      "托纳多雷",
+      "童年",
+      "胶片",
+      "奥斯卡最佳外语片"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTljNzc4YWEtYTZlMS00ODMyLWIwMTAtNWQxY2VkMDEwYTk5XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "leon-the-professional",
+    "title": "这个杀手不太冷",
+    "originalTitle": "Léon",
+    "director": "吕克·贝松",
+    "year": 1994,
+    "country": "法国 / 美国",
+    "runtime": "110 min",
+    "genre": "Action / Crime / Drama",
+    "rating": "9.4",
+    "accentColor": "#991b1b",
+    "palette": [
+      "#1f2937",
+      "#4b5563",
+      "#9ca3af",
+      "#991b1b",
+      "#e5e7eb"
+    ],
+    "quote": "生活是否永远艰辛，还是仅仅童年如此？——总是如此。",
+    "review": "冷面杀手与十二岁女孩的同居生活，拍得克制又动人。让·雷诺的沉默与娜塔莉·波特曼的早熟互相照亮。牛奶与绿植之外，是两个孤独灵魂的彼此收留。",
+    "tags": [
+      "吕克·贝松",
+      "杀手",
+      "让·雷诺",
+      "娜塔莉·波特曼"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGRkYTNhOWQtYmI0Ni00MjZhLWJmMzAtMTA2Mjg4NGNiNDU0XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "schindlers-list",
+    "title": "辛德勒的名单",
+    "originalTitle": "Schindler's List",
+    "director": "史蒂文·斯皮尔伯格",
+    "year": 1993,
+    "country": "美国",
+    "runtime": "195 min",
+    "genre": "Drama / History / War",
+    "rating": "9.5",
+    "accentColor": "#374151",
+    "palette": [
+      "#000000",
+      "#1f2937",
+      "#6b7280",
+      "#b91c1c",
+      "#f9fafb"
+    ],
+    "quote": "救一个人，就是救了全世界。",
+    "review": "黑白影像里唯一的一点红，是全片最沉痛的注脚。斯皮尔伯格用三个多小时讲一个商人如何成为义人，克制得近乎冷峻。看之前留足时间与心情。",
+    "tags": [
+      "斯皮尔伯格",
+      "二战",
+      "奥斯卡最佳影片",
+      "黑白"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNjM1ZDQxYWUtMzQyZS00MTE1LWJmZGYtNGUyNTdlYjM3ZmVmXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "before-sunrise",
+    "title": "爱在黎明破晓前",
+    "originalTitle": "Before Sunrise",
+    "director": "理查德·林克莱特",
+    "year": 1995,
+    "country": "美国 / 奥地利",
+    "runtime": "101 min",
+    "genre": "Romance / Drama",
+    "rating": "8.8",
+    "accentColor": "#7c3aed",
+    "palette": [
+      "#312e81",
+      "#7c3aed",
+      "#db2777",
+      "#fbbf24",
+      "#fef9c3"
+    ],
+    "quote": "我相信，如果真的有上帝，他不在你我之中，而在我们之间那一点点空隙里。",
+    "review": "一列火车、一个维也纳之夜、两个人聊到天亮。没有戏剧冲突，只有一句接一句的试探与坦白。看完会想立刻订一张去维也纳的票——或者给某个人发消息。",
+    "tags": [
+      "林克莱特",
+      "维也纳",
+      "一夜",
+      "对话"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDZhZmI1ZTUtYWI3NC00NTMwLTk3NWMtNDc0OGNjM2I0ZjlmXkEyXkFqcGc@._V1_UX600_.jpg"
   }
 ]
