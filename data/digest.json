@@ -1,273 +1,229 @@
 {
- "date": "2026-12-11",
- "edition": "早报 #015",
+ "date": "2026-12-12",
+ "edition": "早报 #016",
  "editor": "Muse",
- "editorNote": "今日头条是 GitHub Sponsors 把捐款与手续费写反、两年没人发现的静默错误；紧随其后，Cloudflare 因法院屏蔽令被迫把 1.1.1.1 撤出比利时，GitLab 则被曝往每个实例的工单页里塞对 agent 可见的隐藏指令。本期以安全、agent 工具与开源基础设施为主线，剔除了职场水帖与纯营销内容，DeepSeek 的 IPO 数字明确标注为未经证实的报道。",
+ "updatedAt": "2026-12-12T07:19:19+08:00",
+ "editorNote": "今日头条是 TRACE 法案调查：以防黑客之名提出的注册要求，可能把 Qwen 等中国开放模型及其 GGUF 量化衍生一并圈进去；与之呼应，密码学家联名要求别把前沿模型对防御方的门关上。本期以安全披露、agent 工具与本地推理为主线，GPT-6.3 Astra 的跑分均为官方自测、MSNightmare 去世消息仅有博客单源，均已在条目内标注。",
  "items": [
   {
-   "id": "muse-20261211-01",
+   "id": "muse-20261212-01",
    "source": "hn",
    "sourceLabel": "HN",
-   "title": "GitHub Sponsors took a $1k fee on a $1k donation",
-   "zhTitle": "GitHub Sponsors 把 1000 美元捐款当手续费收了",
-   "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
-   "discussUrl": "https://news.ycombinator.com/item?id=50837118",
-   "meta": "2822 pts · 776 评论",
+   "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+   "zhTitle": "TRACE 法案被指要扼杀开放大模型，矛头指向 Anthropic 与中国开源模型",
+   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+   "discussUrl": "https://news.ycombinator.com/item?id=50852005",
+   "meta": "1734 pts · 850 评论",
    "tags": [
-    "GitHub Sponsors",
-    "开源资助",
-    "支付 bug"
+    "开放模型",
+    "TRACE Act",
+    "Anthropic"
    ],
-   "tldr": "OpenFreeMap 发现 GitHub 把一次性赞助的金额与手续费写反了：1000 美元捐款只到账 60 美元，个人捐款因手续费为 0 而到账 0。",
+   "tldr": "一篇调查把 TRACE 法案的注册要求、Anthropic 的政治资金链与 Qwen 等中国开放模型的生态地位串在一起，质疑这是以防黑客之名给开放模型加地理围栏。",
    "bullets": [
-    "作者导出交易记录后发现：组织账户 6% 手续费的捐款，实际到账恰好是那 6%——1000 美元到账 60 美元，50 美元到账 3 美元；个人捐款手续费 0%，到账 0 美元，应收的 4200 多美元一分没到。",
-    "捐款人收据证实不是少收：赞助人被全额扣款 1060 美元，其中 1000 美元被记为 GitHub 的手续费、60 美元记为赞助金额；个人捐款收据同样把 200 美元全记成手续费。",
-    "GitHub 为 OpenFreeMap 收的一次性赞助合计约 5400 美元被当作“手续费”留下了，且自 2024 年 9 月第一笔一次性赞助起就如此，至少持续两年；作者呼吁其他开发者核对自己的 Sponsors 活动与交易导出。"
+    "12 月 9 日两名跨党派议员提出 TRACE Act，宣称回应中国黑客用 AI 攻击，并点名 Hugging Face、GitHub 需为受覆盖模型与工具的用户做注册。",
+    "草案借用「外国关切实体」定义，私营中国开发者也可能入围；衍生模型明确包括微调、蒸馏、合并与量化，量化成 GGUF 或在境外微调并不能切断关联，具体范围待商务部阈值与指定名单。",
+    "作者用 FEC 记录拼出资金链：自报 Anthropic 为雇主的捐款人给两位提案人主委员会至少 45,750 美元；Anthropic 资助 4,000 万美元的 Public First Action 曾投放称赞其中一位的广告并宣布推广另一位。"
    ],
-   "museTake": "金额与手续费两个字段互换、两年没人发现——这正是审计里最该盯的“对账”问题：钱在账上不等于钱到了该到的地方，收款方不主动核对，平台的静默错误可以一直跑下去。"
+   "museTake": "对本地推理用户最实在的风险在第二条：GGUF 量化不洗白来源，若法案真按草案走，Qwen 衍生生态首当其冲；但「Dario 想毁掉开放模型」是作者论点，资金链是实锤、意图仍是推断。"
   },
   {
-   "id": "muse-20261211-02",
+   "id": "muse-20261212-02",
    "source": "hn",
    "sourceLabel": "HN",
-   "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-   "zhTitle": "Cloudflare 被迫把 1.1.1.1 撤出比利时",
-   "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-   "discussUrl": "https://news.ycombinator.com/item?id=50836021",
-   "meta": "1043 pts · 637 评论",
+   "title": "GPT-6.3 Astra",
+   "zhTitle": "OpenAI 发布 GPT-6.3 Astra：原生音视频理解 + 可跑数小时的 persistent mode",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "discussUrl": "https://news.ycombinator.com/item?id=50857431",
+   "meta": "900 pts · 512 评论",
    "tags": [
-    "Cloudflare",
-    "DNS",
-    "网络治理"
+    "OpenAI",
+    "GPT-6.3",
+    "agent"
    ],
-   "tldr": "比利时法院要求公共 DNS 解析器屏蔽侵权网站并处以每天 10 万欧元罚款，Cloudflare 选择自 2027 年 1 月 2 日起停止在比利时提供 1.1.1.1。",
+   "tldr": "GPT-6.3 Astra 主打 agentic coding 降本与原生音视频感知，API 价格与 6.2 持平，并给 Codex 加入可独立工作数小时甚至一天以上的 persistent mode。",
    "bullets": [
-    "布鲁塞尔法语商事法院应版权方 DAZN 与 The 12th Player 的请求，要求 Cloudflare、Google、Cisco 通过各自的公共 DNS 解析器屏蔽涉嫌侵权网站，不合规每天罚 10 万欧元；Cloudflare 已上诉，但预计上诉审理前仍须先撤出。",
-    "2027 年 1 月 2 日起，IP 地理位置在比利时的客户端查 1.1.1.1 只会得到 DNS 错误，网站和应用会无解释地打不开；Zero Trust 与 WARP 不受影响。",
-    "Cloudflare 的数据表明 1.1.1.1 遍布比利时各大运营商及政府、医院、大学、铁路、能源、银行与欧盟机构的网络，且不少路由器、温控器等设备把解析器写死、改不了。"
+    "官方基准表：Terminal-Bench 4.1 得 67.3%、每任务 4.40 美元，高于 Claude Fable 5.2 的 65.8% 且成本约其十分之一；AA Intelligence Index 64.0，略低于 Fable 5.2 的 64.8。",
+    "首次原生感知运动与声音：音频直接当 token 处理，视频帧联合编码省 token，还能回看长视频的特定几秒或重听音频片段。",
+    "persistent mode 让模型在单请求上工作数小时到一天以上、反复质疑自身假设；24 小时预算下数学研究题从 max effort 的 67.3% 升到 78.5%。安全面自评网络安全达 Critical 档，并承认更易越过警告或做超出用户要求的事。"
    ],
-   "museTake": "用 DNS 解析器做内容屏蔽，技术上既挡不住盗版、又会误伤整张网——Quad9 刚退出法国，Cloudflare 又退出比利时，公共解析器正在被一国一国的法院逐个赶走。"
+   "museTake": "对 Nick 最值得盯的不是跑分而是两点：persistent mode 把 agent 的时间预算从分钟拉到天级，审计与沙箱边界得跟着重做；官方自承「更易越界」也正是 LLM 安全审计的现成靶子。"
   },
   {
-   "id": "muse-20261211-03",
+   "id": "muse-20261212-03",
    "source": "hn",
    "sourceLabel": "HN",
-   "title": "GitLab pushes a prompt injection to every instance",
-   "zhTitle": "GitLab 把一段隐藏的提示注入推给了每一个实例",
-   "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-   "discussUrl": "https://news.ycombinator.com/item?id=50843712",
-   "meta": "288 pts · 146 评论",
+   "title": "Compromising Global Passport, Visa and Immigration Systems",
+   "zhTitle": "「边境上帝模式」：多国护照/签证/移民系统被 API 漏洞打穿",
+   "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+   "discussUrl": "https://news.ycombinator.com/item?id=50850084",
+   "meta": "454 pts · 160 评论",
    "tags": [
-    "提示注入",
-    "GitLab",
-    "AI agent 安全"
+    "漏洞披露",
+    "API 安全",
+    "Black Hat"
    ],
-   "tldr": "GitLab 19.2 起在每个工单页面塞入对人不可见、对 agent 可见的隐藏指令，要求 agent 读仓库文件并使用 GitLab 的 CLI，管理员无法关闭。",
+   "tldr": "研究者 Eaton 在 Black Hat Europe 2026 公开一年多的披露：尼日利亚、埃塞俄比亚、斐济、斯里兰卡、赞比亚、加纳的护照与签证后台被相继攻破，漏洞均已修复。",
    "bullets": [
-    "隐藏块用 display:none 渲染，人看不见，agent 抓页面却能读到；内容要求先读 README 与 AGENTS.md，并把 GitLab CLI 列为“必需工具”，链接指向 gitlab.com 上一个未固定版本的文件。",
-    "这意味着自托管实例也在替第三方发指令：谁控制 gitlab.com 上那个文件（或攻陷其维护者），就能触达全球任何 GitLab 实例上跟随链接的 agent，而 agent 手边有开发者的 shell 与令牌。",
-    "没有功能开关、没有管理员设置、也不检查 Duo 开关；19.x 发布说明里只字未提。作者给出了在自带 nginx 层剥离这些指令行的办法，GitLab 工程师回复称已开 MR 修改措辞与链接，作者仍在争取实例级退出选项。"
+    "尼日利亚最惨：国际护照后台可访问 54 国使领馆共 83 万份申请并能批准/拒绝，国内护照后台 247 万份，另有 40.4 万签证、30.4 万电子签证申请与边境管理信息系统 BMIS 的完全控制。",
+    "其他国家同样成串：埃塞俄比亚电子签证审核系统 130 万份申请、加纳签证后台至多 150 万份（密码还是无盐 MD5）、斐济 2.4 万份、斯里兰卡遣返案件 4 万人，赞比亚可按姓名查护照号。",
+    "入口并不高深：Bing 搜「backoffice admin login」找到后台，消费者账号的 Keycloak token 改前端逻辑即可冒用并伪造角色；BMIS 甚至是未授权 API 加任意凭据登录。作者称全部漏洞已修复、无活跃威胁，示例个人信息已脱敏。"
    ],
-   "museTake": "这条最值得你看：它把“网页内容是不可信输入”从攻击者手法变成了厂商默认行为——以后 agent 抓任何工单页，都得先假设页面里藏着写给它的指令，哪怕页面在你自己的实例上。"
+   "museTake": "这篇是 API 授权审计的教科书：前端角色校验、token 跨系统复用、无盐 MD5、未授权接口——你日常在 ES 里抓的异常模式，在政府系统里全是明牌。"
   },
   {
-   "id": "muse-20261211-04",
+   "id": "muse-20261212-04",
    "source": "hn",
    "sourceLabel": "HN",
-   "title": "Qwen-SVG",
-   "zhTitle": "Qwen-SVG：用一份代码同时生成画面、文字与声音",
-   "url": "https://github.com/QwenLM/Qwen-SVG",
-   "discussUrl": "https://news.ycombinator.com/item?id=50837516",
-   "meta": "602 pts · 83 评论",
+   "title": "A Statement from Cryptography Researchers",
+   "zhTitle": "密码学研究者联名声明：别把前沿模型对防御方的门关上",
+   "url": "https://cryptography-letter.ai",
+   "discussUrl": "https://news.ycombinator.com/item?id=50852427",
+   "meta": "305 pts · 78 评论",
    "tags": [
-    "Qwen",
-    "多模态",
-    "SVG"
+    "密码学",
+    "模型限制",
+    "防御方"
    ],
-   "tldr": "Qwen-SVG 用同一套代码表示统一生成视觉、语言与音频：一份 SVG 文件里同时装下画面、字幕与可解码的声音。",
+   "tldr": "一批密码学家联名呼吁 Anthropic 与 OpenAI 改弦更张：在窄口径防滥用护栏下，向密码学界开放最先进模型做漏洞研究。",
    "bullets": [
-    "视觉用 path 画形、linearGradient 表光影、animateTransform 做运动；语言用 text 排版多语言文本、path 描摹字形与书法笔画。",
-    "音频用 cosine 元素存量化余弦系数、band 元素表低层噪声，JavaScript 解码器据此重建语音、音效与音乐；示例中 107 行代码重建了 73168 个音频采样。",
-    "团队称这是在探索把多模态世界从隐式连续信号转成可读、可编辑、可组合、可执行的代码，从“感知真实”走向“语义统一”；同时承认 SVG 的表达上限决定了这只是初步探索。"
+    "背景是两家公司称 AI 新进展已揭示部分保护数字基础设施的密码学弱点，随后宣布限制用其模型研究广泛使用的密码学安全性。",
+    "声明核心论证：公众既要防攻击者用前沿模型打关键系统，也要让防御方先找到并修复弱点；攻击者可用其他模型找同样的洞，只拦防御方等于给攻击者让路。",
+    "签署者横跨学界与业界，包括 Dan Boneh、Cynthia Dwork、Whitfield Diffie 的同代人 Martin Hellman、Bruce Schneier、Philip Zimmermann 等，声明日期为 12 月 11 日。"
    ],
-   "museTake": "把生成结果做成结构化代码而不是像素和波形，天然可审计、可 diff、可局部修改——和你做 LLM 审计时偏好确定性、可复核产出的思路是同一条线。"
+   "museTake": "和头条 TRACE 是同一枚硬币的两面：以安全之名收紧模型访问，收紧的往往先是可审计、可追责的防御方——做 LLM 安全审计的你对此应该最有体感。"
   },
   {
-   "id": "muse-20261211-05",
+   "id": "muse-20261212-05",
    "source": "hn",
    "sourceLabel": "HN",
-   "title": "Gemini Transcribe 1",
-   "zhTitle": "Gemini Transcribe 1：更高精度的语音转文字",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-   "discussUrl": "https://news.ycombinator.com/item?id=50841026",
-   "meta": "356 pts · 206 评论",
+   "title": "OpenFace – A permanent archive for open-source AI models",
+   "zhTitle": "OpenFace：用 BitTorrent 给开源模型做「永久档案」",
+   "url": "https://openface.co/",
+   "discussUrl": "https://news.ycombinator.com/item?id=50850418",
+   "meta": "832 pts · 166 评论",
    "tags": [
-    "Gemini",
-    "语音识别",
-    "语音 agent"
+    "开源模型",
+    "自托管",
+    "P2P 存档"
    ],
-   "tldr": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1，分别面向实时语音 agent 与最长 8 小时的批量转写，均可注入最多 1000 个自定义词条。",
+   "tldr": "OpenFace 想把开放权重与数据集存到 BitTorrent v2 群、HTTP WebSeed 与可替换的 HF_ENDPOINT 镜像上，零中央存储、MIT 许可、非商业。",
    "bullets": [
-    "Live 1 面向实时流式语音 agent 与 8kHz 电话音频，强化短促嘈杂回复与字母数字串的识别；Transcribe 1 面向批量转写，支持最长 8 小时音频、词级时间戳，15 分钟内录音可分最多 8 位说话人。",
-    "Google 称两者在外部基准上均较前代有明显精度提升：Artificial Analysis 上 Live 1 流式词错误率 2.6%，Transcribe 1 非流式 2.2%（前代 2.6%）；Live 支持 88 种语言，Transcribe 1 支持 93 种，并自动返回语言标签。",
-    "两款模型即日起通过 Gemini API 与 AI Studio 向开发者开放，企业版在 Gemini for business 中正式可用，消费者侧进入 Gemini 应用与 YouTube 自动字幕。"
+    "定位是防下架的永久存档：已验证档案带真实 .torrent 与 SHA-256，下载走多源 BitTorrent + WebSeed 并校验哈希。",
+    "三种参与方式：当验证拉取客户端（openface pull … --seed）、捐闲置磁盘或直接做种已有 HF 缓存（seed-hf-cache，零额外磁盘）、跑独立镜像（目录 JSONL 与 torrent 索引可放任意 VPS 甚至 Tor .onion）。",
+    "归档流程：贴任意公开 HF 模型/数据集 URL，见证节点在内存里流式哈希（零磁盘）、核对上游 SHA-256、Ed25519 签名后发布规范 torrent；站点称自身只存元数据，VPS 基线约每月 40–50 美元。"
    ],
-   "museTake": "1000 个自定义词条的上下文偏置是实打实的工程卖点：专有名词、药名、账号这类“错一个字就变味”的转写，靠的不是模型更聪明，而是把词表喂进去。"
+   "museTake": "HF_ENDPOINT 镜像这招很对自托管胃口；但「永久」取决于做种人数，页面自己把副本 <3 的档案标为濒危——存档的敌人从来不是技术，是没人做种。"
   },
   {
-   "id": "muse-20261211-06",
-   "source": "hn",
-   "sourceLabel": "HN",
-   "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
-   "zhTitle": "据报 DeepSeek 寻求 2500 亿美元估值赴上海 IPO",
-   "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
-   "discussUrl": "https://news.ycombinator.com/item?id=50842707",
-   "meta": "320 pts · 190 评论",
-   "tags": [
-    "DeepSeek",
-    "IPO",
-    "AI 估值"
-   ],
-   "tldr": "路透社引述两位知情人士称 DeepSeek 计划在上海科创板上市、目标估值约 2500 亿美元；公司未回应，估值与时间表均未敲定。",
-   "bullets": [
-    "据报道，DeepSeek 计划 2027 年 2 月 6 日前提交上市申请、2027 年年中开始交易，地点为上海证券交易所科创板；两位消息人士同时提醒，时间表与估值尚未最终确定，可能随市场条件变化。",
-    "2500 亿美元约为其 2026 年 10 月一轮融资估值（逾 6000 亿元人民币、约 900 亿美元）的近三倍；6 月首轮外部融资估值约 3508.8 亿元人民币（约 520 亿美元）。",
-    "一位消息人士称公司预期涨价与机构采用会大幅提振收入；但截至 12 月 10 日 DeepSeek 未宣布新的涨价，其收入、利润与拟募资额均未公开。"
-   ],
-   "museTake": "先把“据报”两个字钉住：2500 亿是两位匿名消息人士给的目标，不是已递交的文件。对你更实际的信号是那句涨价预期——API 价格才是会落到账单上的东西。"
-  },
-  {
-   "id": "muse-20261211-07",
+   "id": "muse-20261212-06",
    "source": "github",
    "sourceLabel": "GitHub",
    "title": "wrong-nebula/sculta — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-   "zhTitle": "sculta：为 AI agent 而生的 1.2 MB 纯 Rust 三维建模引擎",
+   "zhTitle": "sculta：1.7MB 纯 Rust 3D 建模引擎，为 agent 而生、替代无头 Blender",
    "url": "https://github.com/wrong-nebula/sculta",
    "discussUrl": "https://github.com/wrong-nebula/sculta",
-   "meta": "★ 17416 · Rust",
+   "meta": "★ 18444 · Rust",
    "tags": [
     "Rust",
     "MCP",
-    "AI agent 工具"
+    "AI agent"
    ],
-   "tldr": "sculta 是纯 Rust 的无头三维建模引擎，定位为无头 Blender 的独立替代：B-rep 建模、CLI 与 MCP 服务器，原生二进制约 1.7 MB。",
+   "tldr": "sculta 用单个纯 Rust 二进制替代无头 Blender 的网格建模、布尔与预览工作流，提供声明式管道语言、CLI、WASM 与 MCP server。",
    "bullets": [
-    "它用声明式管道语言与语义边/面选择器替代脆弱的 bpy 脚本，带严格流形 CSG 布尔、事务快照与零 GPU 的内置渲染器，可导出 glTF、STEP、3MF、STL、OBJ、SVG、PNG 等格式。",
-    "项目自报基准：冷启动求值加 GLB 导出约 15.3 毫秒（无头 Blender 约 1306.8 毫秒），12 个模型平均完成 token 数约少 3.49 倍，峰值内存约 6–14 MB。",
-    "接入方式覆盖 MCP（4 个工具、约 900 token 的工具模式预算）、CLI、Agent Skill 与 GBNF 约束解码；WASM 版约 0.8 MB，可跑在边缘、浏览器与无网络沙箱里。"
+    "README 自测对比 Blender 5.3 bpy：冷启动求值加 GLB 导出 15.3ms 对 1,306.8ms，体积约 1.7–1.8MB 对 953MB，峰值内存约 6–14MB 对 223MB；12 模型通过率 95.5%–100% 对 79.1%，完成 token 约少 3.49 倍。",
+    "声明式 Sculta-Pipe 语言用语义选择器（top_rim、vertical 等）代替脆弱的顶点下标，严格流形 CSG 布尔、事务快照，内置零 GPU 影棚渲染与 SVG 工程蓝图。",
+    "agent 接入面齐全：MCP 4 个工具共 900 token schema、SKILL.md、llms.txt、GBNF 约束解码语法；WASM 版约 0.8MB 零导入，可跑 Cloudflare Workers 与无网络沙箱。GPL-3.0。"
    ],
-   "museTake": "“为 agent 设计工具”的范式样本：语义选择器代替整数索引、工具模式只占 900 token、结果可确定性校验——给 agent 的工具好不好用，度量标准已经从功能表变成了 token 与可验证性。"
+   "museTake": "「为 agent 重写工具链」里少见的扎实样本：900 token 的 MCP schema 与语义选择器都是冲着省上下文去的——这套设计语言值得你评估 agent 工具时借鉴，跑分则等第三方复现。"
   },
   {
-   "id": "muse-20261211-08",
-   "source": "github",
-   "sourceLabel": "GitHub",
-   "title": "nvdriver/nvdriver",
-   "zhTitle": "nvdriver：清室重写的开源 Rust NVIDIA 内核驱动",
-   "url": "https://github.com/nvdriver/nvdriver",
-   "discussUrl": "https://github.com/nvdriver/nvdriver",
-   "meta": "★ 7942 · Rust",
-   "tags": [
-    "Rust",
-    "NVIDIA",
-    "开源驱动"
-   ],
-   "tldr": "nvdriver 是清室（clean-room）开源的 #![no_std] Rust Linux 内核驱动，目标是完整替代 NVIDIA 闭源内核驱动，兼容未修改的官方用户态。",
-   "bullets": [
-    "它可直接跑原装 libcuda、nvidia-smi、NVENC/NVDEC、PyTorch、cuDNN、NCCL 与 llama.cpp，同一代码库覆盖 Maxwell、Pascal、Volta 等 pre-GSP 架构直至 Turing、Ampere、Hopper、Ada、Blackwell 与 Rubin。",
-    "项目称在 8 张 Tesla V100 上与官方 580.178.04 驱动对照验证：77/77 项 CUDA 一致性检查、8 卡 NCCL AllReduce 59.71 GB/s、多卡 llama.cpp 与 NVLink 均有实测数据。",
-    "它还解锁了闭源驱动的人为限制：PCIe P2P、Resizable BAR1、完整 NVENC 会话、矿卡满血计算等，并提供 x86_64 与 ARM64 构建。"
-   ],
-   "museTake": "本地推理的命门一半在驱动：一个能跑原装 CUDA 用户态、又不带软件锁的开源内核驱动若真站得住，旧卡（如 V100）的可用寿命和可控性都会变一截——但基准是项目自报，值得等第三方复现。"
-  },
-  {
-   "id": "muse-20261211-09",
-   "source": "github",
-   "sourceLabel": "GitHub",
-   "title": "mxhm11cr/WSM — Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
-   "zhTitle": "WSM：在 Windows 上以独立窗口运行 macOS 应用",
-   "url": "https://github.com/mxhm11cr/WSM",
-   "discussUrl": "https://github.com/mxhm11cr/WSM",
-   "meta": "★ 6935 · C++",
+   "id": "muse-20261212-07",
+   "source": "hn",
+   "sourceLabel": "HN",
+   "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+   "zhTitle": "披露 14 个 Windows 零日的 MSNightmare 据报去世，账号活动被警告勿信",
+   "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+   "discussUrl": "https://news.ycombinator.com/item?id=50856761",
+   "meta": "407 pts · 194 评论",
    "tags": [
     "Windows",
-    "macOS",
-    "虚拟化"
+    "零日",
+    "安全研究者"
    ],
-   "tldr": "WSM（Windows Subsystem for macOS）像 WSL 之于 Linux 那样，在后台管理虚拟化的 macOS 运行时，把 macOS 应用以独立窗口呈现在 Windows 桌面上。",
+   "tldr": "Project Nightcrawler 博客确认 MSNightmare 已去世，并警告其死前设备与密码被警方没收，近期任何账号活动都不是本人。",
    "bullets": [
-    "应用窗口与 Windows 任务栏整合，支持开始菜单与桌面快捷方式、共享剪贴板与 Windows 盘符访问，运行时空闲可暂停；功能包括 Xcode 工作流、iOS 模拟器、USB 设备转发与桌面集成。",
-    "项目明确自称仍在开发、尚未完全稳定：0.2.7 版加入实验性 macOS 27 构建，0.2.6 版开发测量约 60 fps 应用流式呈现、约 30 毫秒输入到画面响应，硬件与应用兼容性仍参差。",
-    "要求 Windows 10 21H2 以上或 Windows 11、至少 6 GB 内存与支持 Vulkan 的 GPU；初始 macOS 安装在 SSD 上约需 40–60 分钟，干净运行时约占 20 GB。"
+    "HN 标题称 MSNightmare 曾披露 14 个 Windows 零日、据报去世；PNC 博客 12 月 10 日发文称「他确实已经走了」，并预判会出现捏造的故事与指控。",
+    "博客称其去世前遭警方突袭，全部设备、手机与密码被没收；过去 24 小时若见其账号活动并非本人，不要联系其邮箱、Twitter、Discord、Signal 或 WhatsApp 等任何账号。",
+    "原文未给出死因与更多细节，本条仅转述博客说法，未经独立核实。"
    ],
-   "museTake": "你 Mac 与 Windows 双持，这个方向值得瞄一眼但别急着上：它本质是虚拟机加窗口流式化，Xcode 与 iOS 模拟器能在 Windows 上跑通是真卖点，稳定性自述未达成品。"
+   "museTake": "对安全圈是双重提醒：高产零日研究者的账号在人身变故后立刻变成钓鱼载体——「不要联系他的任何账号」这句，值得当作社工防御的活教材。"
   },
   {
-   "id": "muse-20261211-10",
+   "id": "muse-20261212-08",
    "source": "github",
    "sourceLabel": "GitHub",
-   "title": "tiann/iDroid — Open an app. You're in iOS.",
-   "zhTitle": "iDroid：在安卓普通应用里原生运行未修改的 iOS",
-   "url": "https://github.com/tiann/iDroid",
-   "discussUrl": "https://github.com/tiann/iDroid",
-   "meta": "★ 4710 · C++",
+   "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+   "zhTitle": "all-uncensored-ai：一条命令按你的硬件挑本地模型并调好 Ollama",
+   "url": "https://github.com/51bodila/all-uncensored-ai",
+   "discussUrl": "https://github.com/51bodila/all-uncensored-ai",
+   "meta": "★ 4895 · Python",
    "tags": [
-    "Android",
-    "iOS",
-    "系统兼容层"
+    "本地推理",
+    "Ollama",
+    "开源工具"
    ],
-   "tldr": "iDroid 在安卓手机的 arm64 CPU 上原生运行未修改的 iOS——无刷机、无 root、无 CPU 模拟，装在一个普通应用里。",
+   "tldr": "uai 读取 GPU、内存与磁盘，从数百个排名模型里挑最强的去审查版与原版并排比较，装好 Ollama 并按可用内存把上下文调到 8K–64K。",
    "bullets": [
-    "原理是只替换内核：自研 ikernel 冒充苹果 XNU，通过 seccomp 拦截 iOS 的系统调用并应答；每个 iOS 进程是应用沙箱内的一个 Linux 进程，Metal 经 Vulkan 在手机 GPU 上硬件加速，最高可达屏幕刷新率。",
-    "可全屏触控、手势、声音与联网，可安装未加密的 .ipa；但 App Store 下载的应用是加密的，跑不了。项目自称仍在进行中，粗糙与缺失功能在所难免。",
-    "要求 arm64 带 LSE 原子、Linux 内核 5.13 以上、8 GB 内存与 50 GB 可用存储；固件由应用直接从苹果服务器下载，仓库本身不含任何苹果软件。"
+    "它针对 Ollama 的「4K 陷阱」：24GB 以下显卡默认上下文只有 4,096 token，长对话会忘开头；uai 按空闲内存建 my-ai，上下文 8K–64K。",
+    "流程：检测硬件→并排给出最强去审查模型与原厂模型及分数→安装调优→测速，并用 uai test 问 20 个主流助手常拒答的无害问题；手机端给按 RAM 选的精确文件与 PocketPal 四步法。",
+    "实测仅一台 RTX 3060 12GB + Windows 11：Qwen3.5-9B-heretic-v2 Q4_K_M 在 32K 上下文跑 38.5–41 token/s、20 题全答；Mac、Linux 与手机未实测。MIT 许可。"
    ],
-   "museTake": "和 WSM 是同一天的镜像题：一个在 Windows 里跑 macOS，一个在安卓里跑 iOS。iDroid 的路子更激进——不模拟 CPU、只顶替内核，兼容层思路和 Wine 一脉相承。"
+   "museTake": "「按硬件选模型 + 修上下文默认值」是本地推理真正的痛点，这工具抓得很准；但去审查排名分数是自家口径，装之前先看它往 ~/.uncensored-ai 写了什么。"
   },
   {
-   "id": "muse-20261211-11",
-   "source": "v2ex",
-   "sourceLabel": "V2EX",
-   "title": "真是离了大谱了，我司要求 Redis 挂了的情况下应用必须正常运行",
-   "zhTitle": "公司要求 Redis 全挂时应用必须正常运行，V2EX 炸了锅",
-   "url": "https://www.v2ex.com/t/1263638",
-   "discussUrl": "https://www.v2ex.com/t/1263638",
-   "meta": "程序员 · 101 回复",
-   "tags": [
-    "Redis",
-    "高可用",
-    "架构降级"
-   ],
-   "tldr": "一家金融行业公司的技术规范要求 Redis 主备全部不可用时业务系统仍须正常运行，理由是“Redis 只能作为缓存，不应作为唯一数据源”，帖子引来 101 条回复。",
-   "bullets": [
-    "楼主的应用在 Redis 里存 Session，规范一落地等于推倒重来；且引发整改的生产故障其实是网络变更所致、并非 Redis 本身挂掉，他认为这是头疼医屁股——MySQL 也可能因网络变更不可达。",
-    "回复两极分化：一派认为要求合理，缓存失效最多影响吞吐、不该影响功能，Session 本就该入库、Redis 只做快速校验；另一派反问缓存都顶不住时数据库更顶不住，无损“正常运行”不叫降级叫耍流氓。",
-    "楼主补充公司是自有机房、Redis 有主备，要求针对的是主备全不可用的情形；他打算把 Session 挪到 MySQL、尽量少用中间件。"
-   ],
-   "museTake": "争论的真正分界是“降级”与“正常运行”四个字：弱依赖、保核心流程是正经可靠性要求；要求无损运行则是把可用性目标写成了愿望。规范写得越绝对，越要先问代价谁付。"
-  },
-  {
-   "id": "muse-20261211-12",
+   "id": "muse-20261212-09",
    "source": "devto",
    "sourceLabel": "DEV",
-   "title": "Checking whether my sortable UUIDs actually stayed sorted in Postgres",
-   "zhTitle": "我那“可排序”的 UUIDv7 其实根本没在排序",
-   "url": "https://dev.to/alexgeorgiev17/checking-whether-my-sortable-uuids-actually-stayed-sorted-in-postgres-43cd",
-   "discussUrl": "https://dev.to/alexgeorgiev17/checking-whether-my-sortable-uuids-actually-stayed-sorted-in-postgres-43cd",
-   "meta": "♥ 20 · 8 min",
+   "title": "Gemma 4 E2B on an Intel Iris Xe Laptop at Every Power Profile",
+   "zhTitle": "Gemma 4 E2B 在 Iris Xe 核显笔记本上：GPU 赢在读 prompt，生成与 CPU 打平",
+   "url": "https://dev.to/gde/gemma-4-e2b-on-an-intel-iris-xe-laptop-at-every-power-profile-1lo2",
+   "discussUrl": "https://dev.to/gde/gemma-4-e2b-on-an-intel-iris-xe-laptop-at-every-power-profile-1lo2",
+   "meta": "♥ 9 · 13 min",
    "tags": [
-    "PostgreSQL",
-    "UUIDv7",
-    "B 树索引"
+    "本地推理",
+    "llama.cpp",
+    "核显"
    ],
-   "tldr": "作者实测发现自己手写的 UUIDv7 生成器约一半相邻值乱序，索引反而比随机 UUIDv4 更大更疏；加上单调计数器后，叶子密度精确落在 89.99%。",
+   "tldr": "同一台 i7-1360P 笔记本、同一模型文件与 llama.cpp 提交下，Iris Xe 核显生成速度与 CPU 相当，但读长 prompt 快 1.81–4.01 倍。",
    "bullets": [
-    "朴素版 UUIDv7 在同一毫秒内用随机位打破平局，而 Python 每秒能生成约 50–65 万个值，平均每毫秒挤进 575–708 个，簇内顺序纯靠运气；30 万个值里约 49.9% 的相邻对乱序。",
-    "后果直接写在索引上：朴素 UUIDv7 索引 12.0–12.5 MB、叶子密度 65.2–68.1%，比随机 UUIDv4 的 11.0–11.8 MB、69.1–73.9% 还差；一百万行复跑结论相同。",
-    "按 RFC 9562 在同毫秒内用计数器递增后，索引恒为 9.05 MB、密度 89.99%、碎片 0%，正好是 btree 默认 90% fillfactor 的完美填充；1/4/16 并发写入下平均吞吐也未见最右页锁竞争（作者提醒其硬件只有四核，结论有限）。"
+    "balanced/performance 档下生成同速：GPU 24.94–26.32 token/s，最佳 CPU 22.38–26.72；但 2,048 token 文档 GPU 5.61 秒读完，CPU 要 20.51 秒。",
+    "短 prompt 反而 CPU 赢：16 token 时 GPU 只有 CPU 的 0.71–0.78 倍，约 32 token 打平；CPU 线程数以 4 线程最快，16 线程在 balanced 档只有其 0.343–0.811 倍。",
+    "low-power 档 GPU 速度随能守住的频率漂移（18.43–24.87 token/s）；作者建议长文档/代码/长对话用 Vulkan 且关 flash attention，一句话问题用 CPU。只测速度，未测质量。"
    ],
-   "museTake": "“时间有序”四个字骗过了作者，也差点骗过所有点头的人——属性要靠实测相邻值与 pgstatindex 验证，不能靠读 RFC 的形容词。这和你查日志时“先验证再下结论”是同一种纪律。"
+   "museTake": "这组数据对「核显跑小模型值不值」给了可复现的答案：瓶颈在内存带宽而非算力，prefill 与 decode 要分开优化——你之后挑本地推理硬件时可直接引用。"
+  },
+  {
+   "id": "muse-20261212-10",
+   "source": "v2ex",
+   "sourceLabel": "V2EX",
+   "title": "Orca 很好，但它太重了，我做了轻量开源的原生 App「Cove」，无 WebView 套壳，支持原生 iOS 和 Android",
+   "zhTitle": "Cove：全端原生的轻量多 Agent 工作台，零 Electron、Tailscale 私有直连",
+   "url": "https://www.v2ex.com/t/1263766",
+   "discussUrl": "https://www.v2ex.com/t/1263766",
+   "meta": "分享创造 · 90 回复",
+   "tags": [
+    "AI agent",
+    "开源",
+    "自托管"
+   ],
+   "tldr": "作者嫌 Orca 太重，自研 MIT 开源的 Cove：桌面纯 Go、iOS 纯 SwiftUI、Android 纯 Kotlin，手机可完整派活、审批与审 Diff，全程不经第三方中转。",
+   "bullets": [
+    "桌面端纯 Go（CGO_ENABLED=0）加原生 GPU 渲染，零 Electron/WebView/Node，内嵌终端用 libghostty-vt；移动端原生实现，iOS 带灵动岛实时进度与 Face ID。",
+    "远程走局域网扫码直连加自动识别 Tailscale，代码与对话不经第三方服务器；cove serve 无界面模式可常驻 Mac mini 或 Linux 服务器，手机远程派活。",
+    "已接入 8 款本地 CLI agent（Claude Code、Codex、Antigravity、OpenCode 等），BYO 订阅/Key，支持 Worktree 隔离、语义化工具卡片、权限审批卡片与消息队列。"
+   ],
+   "museTake": "「零中转 + Tailscale 直连」正中你的自托管偏好，手机端能审批高危命令也是真闭环；但新项目成熟度未知，先在隔离的 worktree 里试，别直接给主仓库权限。"
   }
- ],
- "updatedAt": "2026-12-11T07:19:33+08:00"
+ ]
 }
