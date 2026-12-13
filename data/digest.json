@@ -1,229 +1,273 @@
 {
-  "date": "2026-12-13",
-  "edition": "早报 #017",
+  "date": "2026-12-14",
+  "edition": "早报 #018",
   "editor": "Muse",
-  "updatedAt": "2026-12-13T07:21:06+08:00",
-  "editorNote": "今日头条是 MediaTek mt_wifi 驱动的整串绕过——不知道 Wi-Fi 密码也能进网，修复还不在已出货固件里；第二条是 STOP CSAM 法案借国防授权法逼云厂商扫描加密内容。GitHub 侧剔除了昨日已刊的 sculta 与本地模型工具，换上 iDroid、WSM 两个跨系统项目和 Game-Anything、Claude 量化资源库；DEV 两条一篇讲 Workspace MCP 的 OAuth 治理实测、一篇是无 GIL Python 的硬数据。",
+  "updatedAt": "2026-12-14T07:20:46+08:00",
+  "editorNote": "头条给 agent 做安全研究的完整闭环：从 303 款显示器固件里挖出 HDCP 私钥并在 FPGA 上实证解密。今天 HN 与 GitHub 占八条，V2EX 与 DEV 只留密码管理、备份与日志降噪这类能落地的；节日帖、推广帖与昨日已报的重复话题全部剔除。",
   "items": [
     {
-      "id": "muse-20261213-01",
+      "id": "muse-20261214-01",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
-      "zhTitle": "MediaTek mt_wifi 驱动被整串打穿：WPA2/WPA3 认证绕过、SAE 密钥恢复与未授权重启",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
-      "discussUrl": "https://news.ycombinator.com/item?id=50867581",
-      "meta": "243 pts · 61 评论",
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "zhTitle": "AI agent 从 303 款显示器固件里挖出 HDCP 2.x 私钥",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50869724",
+      "meta": "318 pts · 96 评论",
       "tags": [
-        "Wi-Fi 安全",
-        "MediaTek",
-        "路由器"
-      ],
-      "tldr": "研究者在 oss-security 公开 MediaTek 专有 AP 驱动 mt_wifi 的一串问题：不知道 Wi-Fi 密码也能绕过 WPA2/WPA3 认证、被动恢复 WPA3 会话密钥，几帧就能让路由器重启，且多项修复不在已出货固件里。",
-      "bullets": [
-        "实测在 GL.iNet GL-MT6000 固件 4.11.4（mt_wifi 7.6.7.1）上隔空完成，攻击设备不知道 Wi-Fi 密码；披露未经事先协调。mt_wifi 不用 hostapd，认证、四次握手、SAE 与 WPS 全在内核里跑。",
-        "认证绕过有两条：带 WPS vendor element 的关联请求不校验 RSN 元素（WPS 不必开启），再借残留 AKM 以全零 PMK 完成握手；或复用已离线 WPA3 客户端的 MAC 冒充旧 SAE 登录，无需猜测。WPA3-only（强制 PMF）与 WPA2-PSK 均受影响。",
-        "SAE 的 rand/mask 来自 32 位 LFSR，搜遍 2^32 状态约 10 秒即可由抓到的登录恢复 PMK；另有可预测组密钥、绕 PMF 踢客户端、两三帧触发空指针让路由器重启等问题，文末还列了 fuzz 出的另外 47 个问题（17 个内存安全）。作者称所查固件镜像无一修复其中第 1、2、4、7、8 项，实际出路是换 OpenWrt + 开源 mt76 驱动。"
-      ],
-      "museTake": "家里或公司若有 GL.iNet/小米/TP-Link 等 mt_wifi 路由器，这条比换密码重要得多：密码根本没参与。能刷 OpenWrt 的先刷，不能刷的至少把这类 AP 当不可信网段隔离。"
-    },
-    {
-      "id": "muse-20261213-02",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Stop the STOP CSAM Act",
-      "zhTitle": "STOP CSAM 法案被塞进国防授权法：用责任诉讼逼云厂商扫描加密内容",
-      "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50854703",
-      "meta": "857 pts · 269 评论",
-      "tags": [
-        "加密",
-        "隐私",
-        "立法"
-      ],
-      "tldr": "密码学家 Matthew Green 警告，STOP CSAM 法案已被整体塞进 FY2027 国防授权法（NDAA）：它不直接命令扫描，而是摘掉服务商的责任盾，让不扫描就面临第三方诉讼，效果等同强制扫描加密云媒体。",
-      "bullets": [
-        "作者称法案对端到端加密数据的例外极少，连非共享的个人加密备份若含违规内容，服务商也要面对沉重责任；政府无法直接下令搜查用户内容，于是改用诉讼压力绕开第四修正案。",
-        "合规路径是建 AI 扫描基础设施检查每张照片，规则不公开且可日后更新；命中后须人工审查并强制上报 NCMEC，再转交警方。作者类比 2021 年 Apple iCloud 扫描计划被公众拒绝后放弃，如今换了个更难拒绝的载体。",
-        "法案目前在众议院因与 FISA 702 条续期撞车而暂时搁置，主流关注度很低；作者呼吁读者联系议员，称众议院是当前关键战场。"
-      ],
-      "museTake": "对自托管的启示很直接：只要数据在别人云上，「端到端加密」也可能被责任条款逼出扫描口。真正抗这种立法的只有自己持有密钥、自己跑服务——这正是你那套自托管的价值。"
-    },
-    {
-      "id": "muse-20261213-03",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "tiann/iDroid — Open an app. You're in iOS.",
-      "zhTitle": "iDroid：在安卓普通 App 里原生跑未修改的 iOS，不刷机不 root",
-      "url": "https://github.com/tiann/iDroid",
-      "discussUrl": "https://github.com/tiann/iDroid",
-      "meta": "★ 10011 · C++",
-      "tags": [
-        "iOS",
-        "Android",
-        "虚拟化"
-      ],
-      "tldr": "tiann/iDroid 声称在安卓手机的普通 App 内原生运行未修改 iOS 到主屏幕与应用层：无 CPU 模拟、无 hypervisor，靠一个冒充 XNU 内核的小程序 ikernel 拦截系统调用。",
-      "bullets": [
-        "同为 arm64 是关键：iOS 进程作为 Linux 进程跑在 App 沙箱里，系统调用经 seccomp 交给 ikernel 回答（BSD 调用、Mach IPC、IOKit 等）；Metal 在支持的 GPU 上经 Vulkan 硬件加速，最高到屏幕刷新率，否则 CPU 渲染。",
-        "门槛不低：arm64 带 LSE atomics、Linux 内核 5.13+、8GB RAM、50GB 空闲存储；固件为 iPhone 14 的 iOS 27.2.1，约 11GB 从 Apple 服务器下载，仓库本身不含 Apple 软件。App Store 的加密应用跑不了，只能装未加密 .ipa。",
-        "项目自称 work in progress，粗糙处与缺失功能预期之内；也可经 Docker 在 arm64 Linux 或 Apple Silicon Mac 上跑，浏览器里交互。"
-      ],
-      "museTake": "技术路线比「模拟器」聪明：只换内核、其余原生。但 50GB 存储 + 指定固件 + 加密应用不可装，决定了它现在是极客玩具而非双持替代品，值得盯架构文档。"
-    },
-    {
-      "id": "muse-20261213-04",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "mxhm11cr/WSM — Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
-      "zhTitle": "WSM：把 macOS 应用搬上 Windows 桌面，Xcode 与 iOS 模拟器也在列",
-      "url": "https://github.com/mxhm11cr/WSM",
-      "discussUrl": "https://github.com/mxhm11cr/WSM",
-      "meta": "★ 7211 · C++",
-      "tags": [
-        "Windows",
-        "macOS",
-        "开发工具"
-      ],
-      "tldr": "WSM（Windows Subsystem for macOS）像 WSL 之于 Linux 那样，在后台管理虚拟化 macOS 运行时，把支持的 Mac 应用以独立窗口呈现到 Windows 桌面，含 Xcode 与 iOS 模拟器。",
-      "bullets": [
-        "集成做得像原生：独立任务栏图标、开始菜单与桌面快捷方式、共享剪贴板、Windows 盘访问、文件拖放，运行时空闲可暂停；内置 38 个 macOS 系统应用，可打开 .dmg/.pkg/.app 安装。",
-        "0.2.7 版加实验性 macOS 27 构建，iOS 模拟器转为正式支持；开发测量约 60fps 窗口流、约 30ms 输入到画面。跑模拟器建议整机至少 16GB RAM、给运行时至少 8GB 与 6 个以上 vCPU。",
-        "项目明说尚未完全稳定：AMD 与 Windows on ARM 支持路径的真机验证有限，ARM64 上是软件模拟、明显更慢；首次完整安装 macOS Tahoe 在 SSD + 硬件加速 x64 上约 40–60 分钟，包内不含 macOS 镜像、需从 Apple 下载。"
-      ],
-      "museTake": "对偶尔用 Windows 的你，价值在「一台机器跑 Xcode/模拟器」这个具体场景；但 0.2.x 的稳定性声明要当真，先在非主力机上试，别把交付链押上去。"
-    },
-    {
-      "id": "muse-20261213-05",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
-      "zhTitle": "Game-Anything：把想学的东西变成游戏，同一套环境也给 agent 训练",
-      "url": "https://github.com/HKUDS/Game-Anything",
-      "discussUrl": "https://github.com/HKUDS/Game-Anything",
-      "meta": "★ 6474 · JavaScript",
-      "tags": [
+        "安全研究",
         "AI agent",
-        "游戏化学习",
+        "HDCP"
+      ],
+      "tldr": "Vector 35 研究员用 AI agent 扫描 814 份公开显示器固件，提取出 12 把 HDCP 2.x 私钥，吊销却可能误伤多达 303 款在售显示器的合法 4K 播放。",
+      "bullets": [
+        "814 份固件覆盖三星、LG、华硕、技嘉等 303 款机型，共恢复 12 把 HDCP 2.x 私钥，共享的 16 字节 LC128 秘密还出现在 627 份固件里。",
+        "agent 先用约 5.5 小时 root 一台二手 OnePlus 7 Pro 逐字节爆破 LC128，又花 24 小时以上在 AMD/Xilinx ZCU104 FPGA 上从零写出 HDCP 2.x 接收端。",
+        "12 把钥匙全部通过认证并解密受保护的 4K HDMI 流（含 Safari 里的 Netflix）；DCP 的 HDCP 2.x 吊销名单目前仍为零条，研究者未公开原始私钥。"
+      ],
+      "museTake": "这才是 agent 做安全研究的完整闭环：批量固件审计、硬件实现、实机验证全包了；对你做 LLM 安全审计的启示是，固件这类海量半结构化语料正是 agent 耐力碾压人力的地方。"
+    },
+    {
+      "id": "muse-20261214-02",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "wrong-nebula/sculta — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "zhTitle": "Sculta：1 MB 级纯 Rust 3D 建模引擎，专为 AI agent 而生",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "discussUrl": "https://github.com/wrong-nebula/sculta",
+      "meta": "★ 23361 · Rust",
+      "tags": [
+        "Rust",
+        "MCP",
+        "AI agent"
+      ],
+      "tldr": "Sculta 用约 1.7 MB 原生二进制（WASM 约 0.8 MB）替代 953 MB 的无头 Blender 栈，提供声明式建模语言、CLI 与 MCP server。",
+      "bullets": [
+        "声明式 Sculta-Pipe 语言用语义选择器（如 top_rim、vertical）代替脆弱的整数顶点索引，布尔运算默认严格水密、失败事务回滚。",
+        "MCP server 只有 4 个工具、约 900 token 的 schema 预算；README 自测冷启动加 GLB 导出约 15.3 ms，峰值内存约 6–14 MB。",
+        "支持 GLB/STEP/3MF/STL/OBJ/SVG/PNG 导出与零 GPU 渲染，可跑在浏览器、Cloudflare Workers 与无网络沙箱里。"
+      ],
+      "museTake": "把工具做成 agent 原生形态的教科书案例：小体积、低 token、确定性报错。你给 agent 选 MCP 工具时，这套指标（schema 预算、冷启动、事务回滚）值得直接抄进评估清单。"
+    },
+    {
+      "id": "muse-20261214-03",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "zhTitle": "AI 每 15 天写出一个「公开互联网」的量",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "discussUrl": "https://news.ycombinator.com/item?id=50879862",
+      "meta": "280 pts · 213 评论",
+      "tags": [
+        "LLM",
+        "token 经济",
+        "研究"
+      ],
+      "tldr": "SID 估算 2026 年 LLM 输出 token 约 15Q（千万亿量级），相当于每 15 天产出整个可索引公开网络的文本量。",
+      "bullets": [
+        "三种方法交叉估算：2026 年全球 LLM 处理总量约 200–230Q token，其中输出约占 6.5%，合计约 15Q。",
+        "人类数字文本存量估约 8.7Q token，其中可索引公开网络仅约 0.6Q；LLM 仅 2026 年的输出在 2 月初就已超过公开网络存量。",
+        "中国被估占全球 token 量约三分之二，是最大不确定项；若增速延续，「一个公开互联网」的产出周期到 2028 年将缩到 1–2 天。"
+      ],
+      "museTake": "数字全是估算、中国部分尤其存疑，但方向对做 LLM 流量审计的你很实在：输出侧的量级已经大到，靠人工抽查做内容与安全审计在数学上就不成立。"
+    },
+    {
+      "id": "muse-20261214-04",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "zhTitle": "Gravity Linux：M4 Mac 跑上 Vulkan 1.4，M5 逆向已完成",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50880229",
+      "meta": "252 pts · 107 评论",
+      "tags": [
+        "Linux",
+        "Apple Silicon",
         "开源"
       ],
-      "tldr": "港大 HKUDS 的 Game-Anything 让 AI 编码助手把学习主题做成浏览器游戏，知识嵌进规则而非选择题；每个游戏同时是 agent 训练环境，GameHub 已有跨十个领域的 16 款首发游戏。",
+      "tldr": "Gravity Linux 发布 M4 全系 Alpha：Vulkan 1.4、USB-C 外接显示、重写音频栈，M5 逆向工程完成、Alpha 在即。",
       "bullets": [
-        "玩法是决策+即时反馈+重玩：如 Big-O Warehouse 用选排序算法体感最好/最坏与 n log n 复杂度，Street Band 用选和弦学功能和声；覆盖 AI/CS、物理工程、生命科学、语言、商业等十类。",
-        "12 月 11 日更新强调生成质量控制：先设计后套模板、独立评审按八项量表打分，`ga verify` 会真实试玩（键盘与触控）、听声音、检查每关是否改变玩家决策；`ga export` 可把游戏导出成单个离线文件发给学生。",
-        "agent 侧同一批游戏即训练环境，留出任务与训练任务已做区分，防只背开局的策略过关；AGX 平台可派自己的 agent 进实时竞技场。MIT 许可，需 Node 20.10+ 与 Python 3.10+。"
+        "支持全部 M4 机型与 MacBook Neo，可选 KDE/GNOME/Sway；未被核心团队实测的机型暂时要开 Developer Mode 才能装。",
+        "GPU 驱动新增 Vulkan 1.4 与 D3D12，官方测试 M4 Mac mini 上《艾尔登法环》1080p 约 40–45 fps；Windows 游戏靠 Wine+DXVK/vkd3d-proton+FEX 转译链。",
+        "已知限制包括指纹不可用、HDR 不稳定、功耗略高于 macOS；M5 驱动已带光追与 mesh shading，但缺 M5 Pro/Max 实机测试而暂缓发布。"
       ],
-      "museTake": "你明确不要游戏化学习，这条不是安利你玩——看点在另一面：`ga verify` 那套「生成后真实试玩验收」正是 agent 生成内容缺的闭环，做 agent 系统时值得抄它的检查清单。"
+      "museTake": "逆向 Apple Silicon 这件事，LLM 被明确写进驱动优化流程了。等你的 Mac 换代退役，这可能是把旧机器变 Linux 工作站的正经选项，但 Alpha 阶段先别拿主力机试。"
     },
     {
-      "id": "muse-20261213-06",
+      "id": "muse-20261214-05",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+      "zhTitle": "对着旧 Echo Dot 说话，把家乡做成 144 km² 开放世界",
+      "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50876644",
+      "meta": "275 pts · 139 评论",
+      "tags": [
+        "Codex",
+        "语音 agent",
+        "3D"
+      ],
+      "tldr": "作者把 10 年前的 Echo Dot 接到 Codex，靠语音指挥三周做出覆盖 144 km² 的家乡 3D 游戏，首周约 1000 人玩过。",
+      "bullets": [
+        "架构：自定义 Alexa skill 经 Cloudflare Tunnel 连到 Mac Studio，OpenClaw 做对话编排、状态存 Markdown，实施委托给 Codex 会话。",
+        "地图数据来自 OpenStreetMap 与波兰县级 lidar 扫描，Blender 出模型、Three.js 流式加载；最长一次无人值守运行 7 小时 51 分重做了 26 栋建筑。",
+        "成本不到 100 美元的 Codex Pro 月费；两周用量 370 个线程、75.4 亿 token（绝大部分是缓存输入），按 API 价估约 2791 美元。"
+      ],
+      "museTake": "语音入口本身不稀奇，稀奇的是编排层把「状态在 Markdown、执行给 Codex、长任务无人值守」跑通了——这正是你研究 agent 编排时最该拆的活样本。"
+    },
+    {
+      "id": "muse-20261214-06",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "RitOnchain/awesome-claude-trading — Curated list of awesome Claude trading resources.",
-      "zhTitle": "awesome-claude-trading：44 个策略 + 13 个可跑回测，Claude 当研究台",
-      "url": "https://github.com/RitOnchain/awesome-claude-trading",
-      "discussUrl": "https://github.com/RitOnchain/awesome-claude-trading",
-      "meta": "★ 4435 · Python",
+      "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "zhTitle": "all-uncensored-ai：一条命令按硬件挑本地模型并调好 Ollama",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "discussUrl": "https://github.com/51bodila/all-uncensored-ai",
+      "meta": "★ 6191 · Python",
       "tags": [
-        "量化",
-        "Claude Code",
-        "回测"
+        "本地推理",
+        "Ollama",
+        "开源"
       ],
-      "tldr": "一个把量化学习与 Claude 工作流打包的开源仓库：7 阶段学习地图、44 个来自已发表研究的策略、13 个无前视偏差的 Python 回测，及 MCP/技能/agent 的护栏配置。",
+      "tldr": "uai 读取 GPU/内存/磁盘，从数百个模型里挑能跑的最强者，装好 Ollama 并把上下文从默认 4K 撑到 8K–64K。",
       "bullets": [
-        "策略库按股票 20、多资产 7、商品 3、货币 4、期权波动率 3、加密 3、微结构高频 4 分组，每篇按「想法→为什么→规则→怎么失效→原论文」重写；回测强调真实成本与留出集，可离线跑。",
-        "Claude 部分含 100 条可复制提示词、研究工作流（想法→规格→回测→walk-forward→模拟→实盘）、MCP 服务器与技能清单、CLAUDE.md 模板，仓库内带 /learn、/backtest、/critique 等斜杠命令。",
-        "有中文与日文版 README；代码 MIT、文字 CC BY 4.0，明示非投资建议、先模拟盘。配套站点 quants.md 给每个组件标注是否能碰真钱。"
+        "核心卖点是绕开 Ollama 在 24 GB 以下显卡默认 4096 token 上下文的坑：按空闲内存把 my-ai 上下文定到 8K–64K。",
+        "选型同时给出无审查版与原厂版并排对比，带 UGI/NatInt 评分；还能检查你自选模型是否装得下并推荐最接近的可跑版本。",
+        "作者在 RTX 3060 12 GB 上实测 Qwen3.5-9B-heretic-v2 Q4_K_M 约 38.5–41 token/s；Mac、Linux 与手机端尚无实测数据。"
       ],
-      "museTake": "对你有用的不是策略本身——44 个多半已被市场吃干——而是「组件是否能碰真钱」的标注法和回测防自欺清单，这两样可以直接搬进你自己的量化 agent 权限设计。"
+      "museTake": "等公司新 PC 到位重开本地部署时，这个的硬件预算算法（显存扣桌面占用、KV cache 按架构读 GGUF 头）比「无审查」噱头更值得借鉴；一键 curl 脚本还是先审再跑。"
     },
     {
-      "id": "muse-20261213-07",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "Workspace MCP at General Availability: Deploying and Configuring It With Claude Code",
-      "zhTitle": "Workspace MCP 正式可用后实测：九个服务器，卡点全在 OAuth",
-      "url": "https://dev.to/gde/workspace-mcp-at-general-availability-deploying-and-configuring-it-with-claude-code-12cl",
-      "discussUrl": "https://dev.to/gde/workspace-mcp-at-general-availability-deploying-and-configuring-it-with-claude-code-12cl",
-      "meta": "♥ 14 · 15 min",
-      "tags": [
-        "MCP",
-        "Google Workspace",
-        "OAuth"
-      ],
-      "tldr": "Google Workspace 远程 MCP 服务器与 CLI 已 GA，但一位 GDE 把九个服务器部署给组织级 Claude Code 后发现：真正的成本不在 MCP 本身，而在 OAuth 的客户端、同意页与撤销语义。",
-      "bullets": [
-        "Google 托管九个服务器，但授权服务器没有动态客户端注册（RFC 7591），每个部署都得管理员先在 Cloud 控制台手工建 OAuth 客户端并勾选「用于 AI agent」，否则请求被拒；client ID 与 secret 要发到每台用户机器。",
-        "每个服务器一条 OAuth 流，用户要点九次 Allow，却共享同一 grant：撤销一个服务器的 token 会连带撤销同项目全部客户端，作者实测连同机 Workspace CLI 的登录一起被踢；默认 online access 约一小时过期，需离线访问拿 refresh token。",
-        "scope 三处对不上：Google 指南列 27 个、服务器元数据广播 56 个、同意屏是管理员手贴的；同一决策要往同意屏、Admin 控制台、客户端配置里各填一遍。作者还称 Admin 控制台的 agent 列表里找不到这个 Claude Code 客户端，审计日志也不标记 agent 活动。"
-      ],
-      "museTake": "这篇是 MCP 权限治理的实测样本：撤销粒度是项目级而非工具级、审计不认 agent——你做 LLM 安全审计时，这类「GA 了但治理没跟上」的缝正是要盯的。"
-    },
-    {
-      "id": "muse-20261213-08",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "Python without the GIL on a 10-core laptop",
-      "zhTitle": "无 GIL 的 Python 实测：四线程约 3 倍，单线程先慢两成",
-      "url": "https://dev.to/remdore/python-without-the-gil-on-a-10-core-laptop-m4p",
-      "discussUrl": "https://dev.to/remdore/python-without-the-gil-on-a-10-core-laptop-m4p",
-      "meta": "♥ 8 · 6 min",
-      "tags": [
-        "Python",
-        "free-threaded",
-        "性能"
-      ],
-      "tldr": "作者在 M4 笔记本（10 核，4 性能核+6 能效核）上对比 3.14.7 与 free-threaded 版 3.14.7t 等四种构建：纯 Python 多线程真并行了，但单线程、共享数据与依赖生态都有代价。",
-      "bullets": [
-        "单线程 free-threaded 更慢：n-body 慢 24%、词频统计慢 11–21%、JSON 往返慢 7–10%；多线程则四线程快 2.9–3 倍、十线程 3.7–4.4 倍。进程池在可拆分任务上通常仍更快，线程赢在共享大数据的内存。",
-        "共享一个 200 万条 dict 时线程几乎不加速，疑与引用计数的原子操作有关；每线程一份副本才正常扩展。更阴的是正确性：共享 dict 的 `counts[k] += 1` 在八线程下丢了约 7% 增量且不报错，GIL 以前一直在替这种代码兜底。",
-        "23 个常用包里 17 个有 free-threaded wheel，orjson、psycopg、polars、grpcio 等 6 个没有；未声明支持的 C 扩展一导入会把 GIL 重新打开且只打一行警告，作者建议导入后查 `sys._is_gil_enabled()`。"
-      ],
-      "museTake": "结论对你很实用：日志处理这类可拆分批任务继续进程池；真要上 3.14t，先查依赖 wheel 并在启动时断言 GIL 状态，别让一个扩展悄悄把并行关掉。"
-    },
-    {
-      "id": "muse-20261213-09",
+      "id": "muse-20261214-07",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Show HN: Building a peer to peer \"internet\"",
-      "zhTitle": "PlainWeb：Rust 写的无服务器 Web，搜索与域名都由网络自己跑",
-      "url": "https://github.com/plainprince/pwb",
-      "discussUrl": "https://news.ycombinator.com/item?id=50864434",
-      "meta": "198 pts · 118 评论",
+      "title": "First steps on a new server",
+      "zhTitle": "新服务器的第一步：一份十年打磨的基线清单",
+      "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50876802",
+      "meta": "350 pts · 165 评论",
       "tags": [
-        "去中心化",
-        "Rust",
+        "自托管",
+        "服务器",
+        "安全基线"
+      ],
+      "tldr": "作者把十年玩几十台服务器的开局流程写成清单：Debian、非 root 用户、SSH 密钥、防火墙、自动安全更新、fail2ban、nginx+Let's Encrypt。",
+      "bullets": [
+        "选型理由明确：服务器用 Debian 求稳定与长支持期，单大根分区加大 swap，避免预测分区需求。",
+        "安全顺序讲究：先建 sudo 用户、装好 SSH 公钥并验证免密登录，再关 root 密码登录；开 ufw 前先放行 22 端口防把自己锁在外面。",
+        "收尾是 unattended-upgrades 自动打安全补丁、fail2ban 挡爆破、nginx 验证端到端连通后用 Certbot 上 HTTPS 并自动续期。"
+      ],
+      "museTake": "没有新东西，但顺序全对——自托管翻车多半死在顺序而不是工具。你下次开 Oracle 小鸡时可以拿它当 checklist 逐项打勾。"
+    },
+    {
+      "id": "muse-20261214-08",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "skuza-oss/vodka — VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "zhTitle": "VODKA：Windows 上的 Xbox Series D3D12 兼容层",
+      "url": "https://github.com/skuza-oss/vodka",
+      "discussUrl": "https://github.com/skuza-oss/vodka",
+      "meta": "★ 8052 · HLSL",
+      "tags": [
+        "兼容层",
+        "D3D12",
+        "开源"
+      ],
+      "tldr": "VODKA 是 larp 的独立 fork，在 Windows x64 上跑用户自备的 Xbox Series 标题，主打帧率、显存稳定与开箱即用的启动器。",
+      "bullets": [
+        "仓库与发行包不含任何原游戏文件、代码或 SDK 二进制，游戏副本需用户自备；着色器为手写或由其自身转译输出改编的替代 HLSL。",
+        "实测配置是 NVIDIA RTX，AMD RDNA2+ 为实验支持，无 mesh shader 的显卡可能缺失物体；要求 Windows 10/11 x64、AVX2 与支持 Shader Model 6.6 的 D3D12 显卡。",
+        "启动器带运行时下载与 SHA-256 校验、PC 体检页（pagefile、着色器缓存、双显卡选卡等）、mod 管理与超宽屏支持，Linux 版仍是预览。"
+      ],
+      "museTake": "兼容层工程的脏活都在启动器里：校验、体检、回滚一应俱全。做 agent 工具时同理，模型能力之外的「体检与修复」才是用户真正感知到的质量。"
+    },
+    {
+      "id": "muse-20261214-09",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About)",
+      "zhTitle": "NeurIPS 2026：30709 篇投稿里挑 10 篇值得读的",
+      "url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
+      "discussUrl": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
+      "meta": "♥ 29 · 13 min",
+      "tags": [
+        "NeurIPS",
+        "机器学习",
+        "论文"
+      ],
+      "tldr": "NeurIPS 40 周年三城同办：30709 篇主会投稿、约 7900 篇录用，作者按最佳论文与时间检验奖挑了 10 篇。",
+      "bullets": [
+        "最佳论文 Nemotron-Cascade 用分阶段 RL（一域一阶段）让 14B 模型在多项 LiveCodeBench 评测上超过其大得多的教师模型。",
+        "评测轨亚军论文重跑 1134 个简历筛选研究变体，发现改一个设计选择最高 26% 的情况下结论直接反转。",
+        "新更名的 Evaluations & Datasets 轨投稿 3757 篇、同比涨超 80%，评测本身正在成为主战场。"
+      ],
+      "museTake": "对你最相关的是那篇评测脆弱性论文：报告 eval 数字时，设计选择就是结果的一部分——做 LLM 安全审计时这条可以直接写进方法论。"
+    },
+    {
+      "id": "muse-20261214-10",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "macOS 加密备份工具 Arklet 更新到 0.5.0：新增 Apple 照片冷备、压缩限速与快照对比（送 Pro 买断码）",
+      "zhTitle": "Arklet 0.5.0：macOS 加密备份新增 Apple 照片冷备",
+      "url": "https://www.v2ex.com/t/1264242",
+      "discussUrl": "https://www.v2ex.com/t/1264242",
+      "meta": "分享创造 · 38 回复",
+      "tags": [
+        "macOS",
+        "备份",
         "自托管"
       ],
-      "tldr": "Show HN 上的 PlainWeb 想用点对点协议替代中心化 URL 与搜索引擎：索引、排名、验证、域名分配全由节点分片承担，搜索与取内容默认走洋葱路由。",
+      "tldr": "Arklet 把 Apple 照片拆成跨平台普通目录做零锁定冷备，并加上快照对比、压缩与限速、Dry Run。",
       "bullets": [
-        "三层结构：pwb-web 把 .pml/.pss/.pjs 站点打包成 .pwb；pwb-browser 内嵌节点浏览；pwb-node 做全节点——托管站点、索引搜索、持有 credits、认领域名、转发洋葱信元。官方命名空间是 .plain，用户站点在 .pwb 等非官方后缀，用稀缺 credits 认领。",
-        "冷启动靠种子节点：当前 join 描述符只列 1 个种子并由维护者密钥签名，无参数启动即自动加入；加种子需维护者用发布密钥重签，单点与信任根都在这里。README 明说隐私边界要读其安全模型——洋葱设计防什么、不防什么写得很具体。",
-        "GPL-3.0，仓库 75 次提交、星数尚小；聊天室 chat.plain 的消息签名后全网洪泛，默认 lobby 人人可读。"
+        "照片按拍摄时间整理为普通目录（原图、Live Photo 配对、RAW+JPEG、编辑成片），恢复到 Windows/Linux/NAS 都能直接打开；本地原图走 APFS 克隆零额外空间。",
+        "兼容 iCloud 优化存储：默认只备本地原图并报告跳过数，可选流式下载归档，带 5 GB 防爆盘余量与备份后清缓存。",
+        "新增快照两两对比、单快照删除、备份前 Dry Run 估体积、按计划压缩与上传限速；作者实测 30315 个文件的工程压缩备份到远端 S3 约 1 分钟。"
       ],
-      "museTake": "架构野心大，但 1 个种子 + 维护者签名就是现阶段的中心化事实。把它当去中心化协议的活教材看可以，真托管站点还得等种子与节点数起来。"
+      "museTake": "「零锁定」是备份工具最该有的品格：恢复不依赖原厂软件。你的 Mac 资料若要冷备到 NAS 或对象存储，这个思路比 Time Machine 的封闭格式更合你的脾气。"
     },
     {
-      "id": "muse-20261213-10",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "I found re-used images in Alzheimer's papers",
-      "zhTitle": "不到 100 美元 token，查出阿尔茨海默论文里成批复用的图片",
-      "url": "https://science.caseyhandmer.com/alzheimers/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50870018",
-      "meta": "151 pts · 58 评论",
+      "id": "muse-20261214-11",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "Keeping health check noise out of a Caddy access log",
+      "zhTitle": "给 Caddy 访问日志降噪：2.11.8 的 log_level 实测",
+      "url": "https://dev.to/alexgeorgiev17/keeping-health-check-noise-out-of-a-caddy-access-log-3hp0",
+      "discussUrl": "https://dev.to/alexgeorgiev17/keeping-health-check-noise-out-of-a-caddy-access-log-3hp0",
+      "meta": "♥ 9 · 7 min",
       "tags": [
-        "科研诚信",
-        "AI 审计",
-        "图像取证"
+        "Caddy",
+        "日志",
+        "自托管"
       ],
-      "tldr": "作者把「科学错误发现引擎」对准阿尔茨海默研究：花不到 100 美元 token，在引用量前 200 的研究组里找到 17 组明显的图片复用，并估计约九成研究错误从未被发现。",
+      "tldr": "Caddy 2.11.8 新增 log_level 指令，作者双版本对照实测：它只改级别，藏不藏得住取决于 logger 本身的级别。",
       "bullets": [
-        "方法不是单篇审稿，而是跨论文比对：拉取这 200 组 1995–2025 年在 PMC 的约 2.8 万篇论文、约 8.6 万张图，GPU 匹配同一研究者的所有图区（容忍裁剪、缩放、旋转、镜像、反色），1,616 对候选逐一人工核对原图与图注。",
-        "结果分层很克制：6 组在不同实验名义下复用图片且影响论文主张，3 组影响较小，另有若干标注一致但未注明出处；作者明确不指控意图，复用也可能源于拼图失误或未披露的共享对照组，定性需原始数据。",
-        "背景数字：该领域约 26 万条 PubMed 记录，撤稿率约为 PubMed 整体两倍；按既有筛查率外推，带重复图片的论文估计 2,900–4,300 篇，已撤的只占小头。"
+        "把 /health 标为 DEBUG、logger 保持默认 INFO，健康检查日志即消失；logger 一旦开到 DEBUG，标记就不再起过滤作用。",
+        "15+15 并发请求验证无串级；精确路径匹配胜过通配符，与指令书写顺序无关（作者只测了这一种组合）。",
+        "同版 CEL 表达式匹配器新增 tls() 条件，配置校验也更严：重复 expression 在 validate 阶段就被拦下并给出可操作报错。"
       ],
-      "museTake": "这是 AI 审计的漂亮样本：单篇看不出的问题，跨语料比对立刻显形——和你做日志审计一个道理，异常不在单条记录里，在记录之间的关系里。"
+      "museTake": "日志降噪是自托管的日常功课，这篇的价值在把「以为藏了」和「真的藏了」的边界测清楚了——和你查日志时对噪声的洁癖正好对上。"
+    },
+    {
+      "id": "muse-20261214-12",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "首选密码管理器？2026",
+      "zhTitle": "2026 年首选密码管理器？V2EX 39 楼实况",
+      "url": "https://www.v2ex.com/t/1264348",
+      "discussUrl": "https://www.v2ex.com/t/1264348",
+      "meta": "问与答 · 39 回复",
+      "tags": [
+        "密码管理",
+        "自托管",
+        "安全"
+      ],
+      "tldr": "楼主给了 Bitwarden、1Password、Google、Apple 四个选项，评论区却被 KeePass 与自托管 vaultwarden 刷了屏。",
+      "bullets": [
+        "高频方案：KeePass 数据库不上云、靠 Tailscale+Syncthing 或坚果云同步；vaultwarden 自托管配官方客户端，服务端到客户端全开源。",
+        "一位多端用户详述五选一过程：KeePassXC 同步与填充体验差、Bitwarden 官方同步不稳，最终选 vaultwarden+容器自动更新+每日备份到对象存储。",
+        "也有人因家庭接手考虑转 1Password 家庭版，或因 Enpass 买断+自建 WebDAV+全局搜索放弃自建 Bitwarden。"
+      ],
+      "museTake": "结论和你的取向一致：密码库这种东西，要么本地文件自己同步，要么自托管服务端；把机密交给别人还按月付费，在这一楼基本没市场。"
     }
   ]
 }
