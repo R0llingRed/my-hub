@@ -3178,5 +3178,435 @@
         "note": "十年后《Blood on the Tracks》的词作密度与私人叙事"
       }
     ]
+  },
+  {
+    "id": "pet-sounds",
+    "title": "Pet Sounds",
+    "artist": "The Beach Boys",
+    "year": 1966,
+    "genre": "Baroque Pop",
+    "accentColor": "#0e7490",
+    "itunesQuery": "The Beach Boys Pet Sounds",
+    "review": "Brian Wilson 把流行歌做成室内乐：铃铛、单簧管、自行车铃与层层和声，甜美表面下全是成长的怅惘。《God Only Knows》两分多钟封神。适合戴耳机、关灯，从头到尾听一遍单声道版。",
+    "tracks": [
+      {
+        "title": "Wouldn't It Be Nice",
+        "duration": "2:22"
+      },
+      {
+        "title": "You Still Believe in Me",
+        "duration": "2:33"
+      },
+      {
+        "title": "That's Not Me",
+        "duration": "2:27"
+      },
+      {
+        "title": "Don't Talk (Put Your Head on My Shoulder)",
+        "duration": "2:52"
+      },
+      {
+        "title": "I'm Waiting for the Day",
+        "duration": "3:01"
+      },
+      {
+        "title": "Let's Go Away for Awhile",
+        "duration": "2:18"
+      },
+      {
+        "title": "Sloop John B",
+        "duration": "2:57"
+      },
+      {
+        "title": "God Only Knows",
+        "duration": "2:46"
+      },
+      {
+        "title": "I Know There's an Answer",
+        "duration": "3:10"
+      },
+      {
+        "title": "Here Today",
+        "duration": "2:38"
+      },
+      {
+        "title": "I Just Wasn't Made for These Times",
+        "duration": "3:21"
+      },
+      {
+        "title": "Pet Sounds",
+        "duration": "2:20"
+      },
+      {
+        "title": "Caroline No",
+        "duration": "2:16"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Beatles",
+        "albumId": "rubber-soul",
+        "note": "Brian Wilson 听罢决心做出回应"
+      },
+      {
+        "name": "Phil Spector",
+        "note": "音墙式制作与管弦编配的野心"
+      },
+      {
+        "name": "Burt Bacharach",
+        "note": "复杂和声与旋律走向的启发"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Beatles",
+        "albumId": "sgt-peppers-lonely-hearts-club-band",
+        "note": "录音室作为乐器的竞赛被推向高潮"
+      },
+      {
+        "name": "The Velvet Underground",
+        "note": "把专辑当完整作品的观念扩散"
+      },
+      {
+        "name": "室内流行 / 独立流行",
+        "note": "后世无数乐队的编曲教科书"
+      }
+    ]
+  },
+  {
+    "id": "electric-ladyland",
+    "title": "Electric Ladyland",
+    "artist": "The Jimi Hendrix Experience",
+    "year": 1968,
+    "genre": "Psychedelic Rock",
+    "accentColor": "#7c2d12",
+    "itunesQuery": "The Jimi Hendrix Experience Electric Ladyland",
+    "review": "Hendrix 的双专辑巅峰：蓝调、迷幻、爵士与录音室实验全揉在一起。《Voodoo Chile》十五分钟即兴、《All Along the Watchtower》把 Dylan 唱成自己的。适合音量开大，整张沉浸。",
+    "tracks": [
+      {
+        "title": "And the Gods Made Love",
+        "duration": "1:20"
+      },
+      {
+        "title": "Have You Ever Been (to Electric Ladyland)",
+        "duration": "2:10"
+      },
+      {
+        "title": "Crosstown Traffic",
+        "duration": "2:25"
+      },
+      {
+        "title": "Voodoo Chile",
+        "duration": "14:55"
+      },
+      {
+        "title": "Little Miss Strange",
+        "duration": "2:50"
+      },
+      {
+        "title": "Long Hot Summer Night",
+        "duration": "3:24"
+      },
+      {
+        "title": "Come On, Part 1",
+        "duration": "4:07"
+      },
+      {
+        "title": "Gipsy Eyes",
+        "duration": "3:41"
+      },
+      {
+        "title": "Burning of the Midnight Lamp",
+        "duration": "3:36"
+      },
+      {
+        "title": "Rainy Day, Dream Away",
+        "duration": "3:45"
+      },
+      {
+        "title": "1983…(A Merman I Should Turn to Be)",
+        "duration": "13:39"
+      },
+      {
+        "title": "Moon, Turn the Tides…gently, gently away",
+        "duration": "1:02"
+      },
+      {
+        "title": "Still Raining, Still Dreaming",
+        "duration": "4:23"
+      },
+      {
+        "title": "House Burning Down",
+        "duration": "4:31"
+      },
+      {
+        "title": "All Along the Watchtower",
+        "duration": "3:58"
+      },
+      {
+        "title": "Voodoo Chile (slight return)",
+        "duration": "5:12"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "《All Along the Watchtower》的原作与词作影响"
+      },
+      {
+        "name": "芝加哥蓝调",
+        "note": "Muddy Waters 一脉的电吉他根源"
+      },
+      {
+        "name": "The Jimi Hendrix Experience",
+        "albumId": "are-you-experienced",
+        "note": "前作的迷幻探索在此全面展开"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Prince",
+        "note": "吉他英雄与录音室全能作者的范式"
+      },
+      {
+        "name": "Stevie Ray Vaughan",
+        "note": "蓝调摇滚吉他的直接传承"
+      },
+      {
+        "name": "迷幻 / 硬摇滚",
+        "note": "双专辑体量与音效实验的标杆"
+      }
+    ]
+  },
+  {
+    "id": "the-beatles-white-album",
+    "title": "The Beatles",
+    "artist": "The Beatles",
+    "year": 1968,
+    "genre": "Rock",
+    "accentColor": "#525252",
+    "itunesQuery": "The Beatles White Album",
+    "review": "俗称「白专辑」的双专辑大杂烩：四个人各自为政，反而什么都有——民谣、硬摇滚、音乐厅、声音拼贴。《While My Guitar Gently Weeps》《Blackbird》与《Helter Skelter》同框。适合分两次听完，不必追求统一。",
+    "tracks": [
+      {
+        "title": "Back in the U.S.S.R.",
+        "duration": "2:43"
+      },
+      {
+        "title": "Dear Prudence",
+        "duration": "3:56"
+      },
+      {
+        "title": "Glass Onion",
+        "duration": "2:17"
+      },
+      {
+        "title": "Ob‐La‐Di, Ob‐La‐Da",
+        "duration": "3:08"
+      },
+      {
+        "title": "Wild Honey Pie",
+        "duration": "0:52"
+      },
+      {
+        "title": "The Continuing Story of Bungalow Bill",
+        "duration": "3:14"
+      },
+      {
+        "title": "While My Guitar Gently Weeps",
+        "duration": "4:45"
+      },
+      {
+        "title": "Happiness Is a Warm Gun",
+        "duration": "2:43"
+      },
+      {
+        "title": "Martha My Dear",
+        "duration": "2:28"
+      },
+      {
+        "title": "I’m So Tired",
+        "duration": "2:03"
+      },
+      {
+        "title": "Blackbird",
+        "duration": "2:18"
+      },
+      {
+        "title": "Piggies",
+        "duration": "2:04"
+      },
+      {
+        "title": "Rocky Raccoon",
+        "duration": "3:32"
+      },
+      {
+        "title": "Don’t Pass Me By",
+        "duration": "3:50"
+      },
+      {
+        "title": "Why Don’t We Do It in the Road?",
+        "duration": "1:41"
+      },
+      {
+        "title": "I Will",
+        "duration": "1:46"
+      },
+      {
+        "title": "Julia",
+        "duration": "2:54"
+      },
+      {
+        "title": "Birthday",
+        "duration": "2:44"
+      },
+      {
+        "title": "Yer Blues",
+        "duration": "4:01"
+      },
+      {
+        "title": "Mother Nature’s Son",
+        "duration": "2:49"
+      },
+      {
+        "title": "Everybody’s Got Something to Hide Except Me and My Monkey",
+        "duration": "2:26"
+      },
+      {
+        "title": "Sexy Sadie",
+        "duration": "3:17"
+      },
+      {
+        "title": "Helter Skelter",
+        "duration": "4:30"
+      },
+      {
+        "title": "Long, Long, Long",
+        "duration": "3:05"
+      },
+      {
+        "title": "Revolution 1",
+        "duration": "4:16"
+      },
+      {
+        "title": "Honey Pie",
+        "duration": "2:42"
+      },
+      {
+        "title": "Savoy Truffle",
+        "duration": "2:55"
+      },
+      {
+        "title": "Cry Baby Cry",
+        "duration": "3:13"
+      },
+      {
+        "title": "Revolution 9",
+        "duration": "8:13"
+      },
+      {
+        "title": "Good Night",
+        "duration": "3:11"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "blonde-on-blonde",
+        "note": "双专辑体量与个人化写作的先例"
+      },
+      {
+        "name": "The Beach Boys",
+        "albumId": "pet-sounds",
+        "note": "录音室竞争的另一极"
+      },
+      {
+        "name": "印度音乐与冥想营",
+        "note": "Rishikesh 之行带回的大批新歌"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Beatles",
+        "albumId": "abbey-road",
+        "note": "分裂之后最后一次合力收官"
+      },
+      {
+        "name": "独立摇滚",
+        "note": "粗糙、个人化、什么都往里放的专辑美学"
+      },
+      {
+        "name": "重金属",
+        "note": "《Helter Skelter》常被引为源头之一"
+      }
+    ]
+  },
+  {
+    "id": "station-to-station",
+    "title": "Station to Station",
+    "artist": "David Bowie",
+    "year": 1976,
+    "genre": "Art Rock",
+    "accentColor": "#111827",
+    "itunesQuery": "David Bowie Station to Station",
+    "review": "瘦白公爵登场：放克律动、冰冷合成器与十多分钟的同名曲开场，Bowie 在崩溃边缘做出最克制的专辑。《Golden Years》《Wild Is the Wind》一冷一热。适合深夜，听他从洛杉矶走向柏林的那一步。",
+    "tracks": [
+      {
+        "title": "Station to Station",
+        "duration": "10:14"
+      },
+      {
+        "title": "Golden Years",
+        "duration": "4:00"
+      },
+      {
+        "title": "Word on a Wing",
+        "duration": "6:03"
+      },
+      {
+        "title": "TVC 15",
+        "duration": "5:33"
+      },
+      {
+        "title": "Stay",
+        "duration": "6:15"
+      },
+      {
+        "title": "Wild Is the Wind",
+        "duration": "6:00"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "德国电子乐（Kraftwerk / Neu!）",
+        "note": "机械律动与极简重复的吸引力"
+      },
+      {
+        "name": "费城灵魂乐 / 放克",
+        "note": "《Golden Years》的律动根源"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "hunky-dory",
+        "note": "从创作歌手到角色扮演者的长线演变"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "David Bowie",
+        "albumId": "low",
+        "note": "柏林三部曲的直接前奏"
+      },
+      {
+        "name": "David Bowie",
+        "albumId": "heroes",
+        "note": "冰冷与浪漫并存的写法延续"
+      },
+      {
+        "name": "后朋克 / 新浪潮",
+        "note": "冷峻律动与疏离唱腔的范本"
+      }
+    ]
   }
 ]

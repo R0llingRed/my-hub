@@ -1006,5 +1006,117 @@
       "对话"
     ],
     "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDZhZmI1ZTUtYWI3NC00NTMwLTk3NWMtNDc0OGNjM2I0ZjlmXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "oldboy",
+    "title": "老男孩",
+    "originalTitle": "올드보이",
+    "director": "朴赞郁",
+    "year": 2003,
+    "country": "韩国",
+    "runtime": "120 min",
+    "genre": "Thriller / Mystery",
+    "rating": "8.2",
+    "accentColor": "#991b1b",
+    "palette": [
+      "#111827",
+      "#991b1b",
+      "#b45309",
+      "#d6d3d1",
+      "#f5f5f4"
+    ],
+    "quote": "笑，全世界陪你一起笑；哭，你只能独自哭。",
+    "review": "被囚十五年、五天查清真相，朴赞郁把复仇拍成一出希腊悲剧。走廊长镜头打斗与最后的反转都已成影史名场面。看之前别查任何剧透，备好承受结尾的心理准备。",
+    "tags": [
+      "朴赞郁",
+      "复仇",
+      "反转",
+      "走廊打斗"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTAwNzNjYWItZmI0Ni00ZTcyLWIwNWMtZjlmNGMxZTEyYTJmXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "the-400-blows",
+    "title": "四百击",
+    "originalTitle": "Les Quatre Cents Coups",
+    "director": "弗朗索瓦·特吕弗",
+    "year": 1959,
+    "country": "法国",
+    "runtime": "99 min",
+    "genre": "Drama",
+    "rating": "8.9",
+    "accentColor": "#334155",
+    "palette": [
+      "#0f172a",
+      "#334155",
+      "#64748b",
+      "#cbd5e1",
+      "#f8fafc"
+    ],
+    "quote": "我有时撒谎。就算我说真话，他们也不会相信，那我宁愿撒谎。",
+    "review": "法国新浪潮的起点，特吕弗半自传的少年安托万：逃学、偷窃、感化院，最后向海边狂奔的长镜头与定格特写。黑白影像至今鲜活，适合所有记得自己少年时的人。",
+    "tags": [
+      "特吕弗",
+      "新浪潮",
+      "少年",
+      "定格结尾"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTU3YTM0YzQtMmFlOS00OTIxLWFmZjctMDJkOGQxNTVhODM3XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "princess-mononoke",
+    "title": "幽灵公主",
+    "originalTitle": "もののけ姫",
+    "director": "宫崎骏",
+    "year": 1997,
+    "country": "日本",
+    "runtime": "134 min",
+    "genre": "Animation / Fantasy",
+    "rating": "8.9",
+    "accentColor": "#166534",
+    "palette": [
+      "#052e16",
+      "#166534",
+      "#65a30d",
+      "#fde68a",
+      "#fef3c7"
+    ],
+    "quote": "活下去。",
+    "review": "宫崎骏最严厉也最壮丽的一部：人类炼铁与森林神祇的战争没有反派，只有各自的生存。久石让的配乐与手绘森林美得窒息。适合大屏幕看，结尾的克制比说教有力得多。",
+    "tags": [
+      "宫崎骏",
+      "吉卜力",
+      "森林",
+      "久石让"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BZTcyN2Y0MDYtMGI1NC00MWQ1LWFhZGMtN2U4NTcxZGYyNjljXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "mad-max-fury-road",
+    "title": "疯狂的麦克斯：狂暴之路",
+    "originalTitle": "Mad Max: Fury Road",
+    "director": "乔治·米勒",
+    "year": 2015,
+    "country": "澳大利亚 / 美国",
+    "runtime": "120 min",
+    "genre": "Action / Sci-Fi",
+    "rating": "8.7",
+    "accentColor": "#c2410c",
+    "palette": [
+      "#431407",
+      "#c2410c",
+      "#f59e0b",
+      "#fde68a",
+      "#fff7ed"
+    ],
+    "quote": "我叫麦克斯，我的世界是火焰与鲜血。",
+    "review": "七十岁的乔治·米勒拍出影史最强追车片：两小时几乎不停，实拍特技、火焰吉他手与弗瑞奥萨的救赎线。台词极少，画面叙事拉满。适合音响开足，一口气看完。",
+    "tags": [
+      "乔治·米勒",
+      "追车",
+      "实拍特技",
+      "弗瑞奥萨"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_UX600_.jpg"
   }
 ]
