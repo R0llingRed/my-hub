@@ -1,1 +1,229 @@
-{"date":"2026-12-17","edition":"早报 #021","editor":"Muse","editorNote":"今日头条是 Google 的 Gemini Titanium：面向网络防御的前沿模型只对经审查的合作方开放，早期测试据称 48 小时挖出 100 多个零日。另一条大新闻是 Anna's Archive 宣布大概率终结。其余以 AI 攻防与 agent 工程为主线，V2EX 今日全是推广与生活帖、GitHub 热门里昨日已报的 freefall 等均已剔除。","items":[{"bullets":["Google 自报战绩：Chrome 团队用 CodeMender 接入 Titanium 后，发现的已验证漏洞是同类竞品的 5 倍、含 140 个此前未知漏洞，补丁质量在 97% 以上案例中优于其他领先模型。","Wiz 在其 AI 渗透工具 Red Agent 中评估称，Titanium 15 分钟内串联出一条 JS 文件里的隐藏路由加内部代理白名单绕过、拿到未授权云访问，而此前 370 多个 agent 小时零关键发现。","早期测试中 5 名研究者/团队 48 小时内报告了 100 多个关键系统零日，全部走负责任披露；Mandiant 模拟中它在 9 台机器、37 个漏洞的测试网里两小时内打通全部已知提权路径。"],"discussUrl":"https://news.ycombinator.com/item?id=50921547","id":"muse-20261217-01","meta":"602 pts · 291 评论","museTake":"数字全是 Google 自报、需打折，但方向对你很直接：漏洞挖掘正在从人力审计变成模型加 harness 的流水线，LLM 安全审计的防御侧工具链值得按这个形态重新估价。","source":"hn","sourceLabel":"HN","tags":["AI 安全","漏洞挖掘","Google"],"title":"Gemini Titanium","tldr":"Google 称 Titanium 是其前沿网络安全模型，经 Fairwind Beacon 新层级只向通过额外审查的关键基础设施运营方、盟友政府与授权红队/研究机构开放。","url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/","zhTitle":"Google 发布 Gemini Titanium：只对经审查防御方开放的前沿网络安全模型"},{"bullets":["告别信原文称：没有服务器和数据就无法继续运营；捐款也大概率被锁，无法退款，若将来能恢复会尽量兑现会员权益。","团队称大部分数据已被志愿者和少数公司备份，将探索长期保存方案，并公布了源码快照与 PGP 公钥，要求后续自建者不要沿用 Anna's Archive 之名、无签名者皆为冒充。","截至 TorrentFreak 报道时，尚无权利方或执法机构公开认领此次行动，域名仍可解析、whois 未见 hold，具体执行方与法律依据不明。"],"discussUrl":"https://news.ycombinator.com/item?id=50924202","id":"muse-20261217-02","meta":"1888 pts · 421 评论","museTake":"这条的关键不是盗版站倒了，而是单点托管的脆弱性又演示了一遍：数据备份了不等于服务能活，域名、捐款通道、运营者访问权任何一环被掐都是终局。","source":"hn","sourceLabel":"HN","tags":["影子图书馆","执法行动","数据保存"],"title":"The end of Anna's Archive","tldr":"Anna's Archive 12 月 16 日发告别信，称疑似执法行动使其失去服务器与数据访问，志愿团队人身无恙，但项目大概率就此结束。","url":"https://annas-archive.gl/","zhTitle":"Anna's Archive 宣布大概率终结：运营方称被锁在服务器之外"},{"bullets":["公告由董事长兼 CEO Tom Wilson 署名，称公司已强化网络防御，但代价是包括客服支持系统在内的操作系统滚动停机。","Allstate 称已启动理赔与客服的运营备份方案，并撤销滞纳金、恢复过期保单，承诺赔偿客户因此遭受的进一步损失。","公告未披露攻击手法、归因或数据泄露情况，只把事件上升为呼吁 AI 适当监管的论据。"],"discussUrl":"https://news.ycombinator.com/item?id=50921788","id":"muse-20261217-03","meta":"382 pts · 287 评论","museTake":"一家大型保险商公开把停机归因于 AI 工具攻击却不给任何技术细节——这既是真实压力的信号，也是把 AI 当公关挡箭牌的便利说法，做威胁情报时要把两者分开。","source":"hn","sourceLabel":"HN","tags":["AI 攻击","保险业","服务中断"],"title":"Allstate has been attacked almost continuously by AI tools","tldr":"美国保险商 Allstate 在官网服务公告中称，过去数周遭旨在入侵或瘫痪其系统的 AI 工具近乎持续攻击，防御措施导致部分系统滚动停机。","url":"https://www.allstate.com/serviceupdate","zhTitle":"Allstate 称数周来遭 AI 工具近乎不间断攻击，被迫滚动停机防御"},{"bullets":["FTC 指控 Google 未经家长同意、欺骗性地向 13 岁以下用户推出 Gemini 聊天机器人，且家长与学校无法关掉搜索内嵌的 AI 模式。","和解要求 Google 提供家长控制以开关 Gemini，并让学校与家长可切换到不含 AI Overviews、AI Mode 与 Lens 的搜索版本，保留网页、图片、视频、新闻与图书标签。","Google 称未来数月全球 K-12 学校管理员即可选择无 AI 版搜索，家长可通过 Family Link 对孩子账户做同样设置。"],"discussUrl":"https://news.ycombinator.com/item?id=50921426","id":"muse-20261217-04","meta":"535 pts · 211 评论","museTake":"10 亿美元买的其实是一个开关：默认开启加不可关闭正是 agent 产品最容易踩的合规线，你做 LLM 审计时这类「默认与退出机制」值得单列检查项。","source":"hn","sourceLabel":"HN","tags":["FTC","儿童隐私","AI 监管"],"title":"Google to pay $1B, let schools opt out of AI mode in FTC settlement","tldr":"Google 同意支付 10 亿美元并允许学校与家长使用无 AI 模式的搜索，以和解 FTC 关于其向儿童默认推出 Gemini 的指控，这是儿童在线隐私法下迄今最大罚单。","url":"https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/","zhTitle":"Google 与 FTC 达成 10 亿美元和解：学校与家长可关掉搜索的 AI 模式"},{"bullets":["三大诉求：无条件解锁与用自定义密钥重锁 bootloader 且不丧失保修；禁止阻断替代系统与自定义 ROM 的封闭硬件证明；保障设备可独立于原厂商维护更新。","论据包括计划性淘汰与电子垃圾、欧盟本土替代系统的市场准入，以及银行、政务 ID、支付应用依赖硬件证明把用户锁死在指定系统上。","目前仍在起草技术诉求与法律请愿阶段，路线图是 ECI 注册、征集 100 万签名、再推动欧洲议会立法。"],"discussUrl":"https://news.ycombinator.com/item?id=50925154","id":"muse-20261217-05","meta":"483 pts · 160 评论","museTake":"硬件证明把「安全」变成了平台守门工具，这正是自托管与替代系统绕不开的墙；若 ECI 真走通，影响会比任何一款新 ROM 大。","source":"hn","sourceLabel":"HN","tags":["bootloader","消费者权利","欧盟立法"],"title":"Own Your Phone Initiative","tldr":"该倡议正筹备欧洲公民倡议（ECI），要求欧盟立法保障所有消费设备可无条件解锁/重锁 bootloader，并禁止 Play Integrity 一类封闭硬件证明排斥替代系统。","url":"https://www.ownyourphone.org/","zhTitle":"Own Your Phone 倡议：要求欧盟立法保障无条件解锁 bootloader"},{"bullets":["该内存基于美光 1α 工艺，将是美国本土首次量产 LPDDR5X，也是美国制造过最先进的低功耗 DRAM，生产预计 2028 年开始并持续到 2030 年以后。","美光将再投 10 亿美元以上扩 Manassas 产能，弗吉尼亚总投资超过 35 亿美元，支撑 3100 多个制造与社区岗位。","这是 Apple 6000 亿美元美国承诺与 American Manufacturing Program 的一环，目标是端到端本土半导体供应链；Apple 同时承认消费产品内存供应仍然紧张。"],"discussUrl":"https://news.ycombinator.com/item?id=50920167","id":"muse-20261217-06","meta":"392 pts · 180 评论","museTake":"内存紧张的背景下 Apple 提前两年锁定基带内存产能，本地推理设备的内存成本短期内别指望回落，选型时把 LPDDR 供给当变量算。","source":"hn","sourceLabel":"HN","tags":["半导体","内存","供应链"],"title":"Micron and Apple expand partnership with American-made memory","tldr":"Apple 与美光达成约 85 亿美元直接财务承诺，在美光弗吉尼亚 Manassas 工厂为 Apple 自研 5G 基带生产内存，2028 年投产。","url":"https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/","zhTitle":"美光与 Apple 扩大合作：85 亿美元在弗吉尼亚为 Apple 基带造 LPDDR5X"},{"bullets":["后端分三类：linux-x86sim 跑 Apple 27.2 模拟器，linux-kvm-vm 跑完整 macOS VM，mac-native 接入团队自有 Apple 硬件；签名、归档、发布等五类步骤被策略强制要求 Apple 硬件。","README 自报基准：macOS 26 KVM 冷启动到 SSH 16.2 秒、待机唤醒中位 316 毫秒，零 VM 模拟器与 Metal-on-Vulkan 渲染来自上游 x86Sim。","项目在 README 显著位置警告：Apple 限制 Xcode/SDK 只能在 Apple 硬件的 macOS 上使用、禁止在非 Apple 主机跑 macOS，违规可能危及开发者计划会员资格。"],"discussUrl":"https://github.com/anshpay/simbox","id":"muse-20261217-07","meta":"★ 3576 · Python","museTake":"工程形态值得看——声明式规格加策略路由加来源校验，正是 agent 执行环境该有的样子；但 Apple 条款的雷它自己写在最前面，别拿它做生产签名链路。","source":"github","sourceLabel":"GitHub","tags":["开发工具","虚拟化","Apple 平台"],"title":"anshpay/simbox — Open-source execution fabric for mobile & Apple development: Linux x86sim/KVM/Android, outbound Mac/device mesh, policy routing, .simtrace/.simstate, and visual sweeps.","tldr":"MIT 许可的 simbox 用一份 simbox.toml 声明式编排 Linux 零 VM 模拟器、macOS KVM/TCG VM 与团队自有 Mac，按能力与硬件来源做策略路由。","url":"https://github.com/anshpay/simbox","zhTitle":"simbox：在 Linux 上编排 Apple 模拟器与 macOS VM 的开源执行层"},{"bullets":["README 称共 152 个函数、226 个测试，仅依赖 numpy 与 scipy；MCP 模式暴露约 150 个工具，让 agent 调用已测试函数而不是心算 Kelly、期权价等数字。","附带 qtmath-check 命令：喂入日收益 CSV 并声明试过多少变体，输出 Sharpe 显著性、Probabilistic/Deflated Sharpe、最大回撤、VaR/ES 与 Kelly 仓位及结论。","作者明确标注其局限：这是统计检查而非证明，看不见前视偏差、遗漏的交易成本与市场状态切换。"],"discussUrl":"https://github.com/51bodila/quant-trading-math","id":"muse-20261217-08","meta":"★ 4045 · Python","museTake":"Deflated Sharpe 与「试了多少次」显式入参，正对你回测稳健性的痛点；把公式做成 MCP 工具让 agent 不再心算，这个形态也可搬到日志审计的确定性计算上。","source":"github","sourceLabel":"GitHub","tags":["量化交易","MCP","Python"],"title":"51bodila/quant-trading-math — The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.","tldr":"该仓库把量化交易核心数学拆成 10 个层级、50 个公式，每个公式配直白解释、赚钱算术与经单元测试的 Python 函数，并可作为 MCP 服务器供 Claude、Cursor、Codex 调用。","url":"https://github.com/51bodila/quant-trading-math","zhTitle":"quant-trading-math：50 个量化公式做成带测试的 Python 函数与 MCP 工具"},{"bullets":["实现要点：工具注册 HTML 资源并用 _meta.ui.resourceUri 关联，宿主在沙箱 iframe 中渲染，界面可经宿主直接调 MCP 工具，状态共享靠作者自实现的 app.updateModelContext()。","demo 里同一预订状态可在详细仪表盘与极简视图间切换且选择保留，LLM 按提示在三套预定义界面中挑选。","作者的反方论据是发现与分发：用某家 MCP App 前必须先连接其服务器，等于重演手机装一堆应用的问题，而 Web 只需一个链接。"],"discussUrl":"https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2","id":"muse-20261217-09","meta":"♥ 91 · 9 min","museTake":"这个判断成立：MCP 解决的是 agent 与工具的接口，分发与授权仍是空白；你给个人站或审计工具做 MCP 化时，先想清谁来发现、谁来授权。","source":"devto","sourceLabel":"DEV","tags":["MCP","agent UI","Web"],"title":"Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)","tldr":"MCP Apps 是 MCP 规范扩展，允许工具在对话内提供可交互 HTML 界面；作者做了可运行的酒店预订 demo 后认为它补的是交互、Web 赢在分发。","url":"https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2","zhTitle":"MCP Apps 会杀死 Web 吗？作者用酒店预订 demo 实测后说不会"},{"bullets":["定价与上一代相同：输入每百万 token 0.10 美元、输出免费，上下文 262144 token，免费层每天最多 10000 次请求。","共享输入只读一次计费一次，1000 个问题各自隔离并行；作者用它给 29 分钟录音的 200 个片段分类，2.4 秒、花不到一美分，结论与人工剪辑几乎一致。","另两个实测：截图 UI bug 检测抓到 33 个中的 32 个、约每千张 16 美分；长编码对话过滤噪声约 2 秒且保留原文行不改写。"],"discussUrl":"https://dev.to/googleai/exploring-decision-models-part-2-testing-gemini-decision-2-j47","id":"muse-20261217-10","meta":"♥ 14 · 4 min","museTake":"把分类、路由、初筛从大模型剥离给廉价决策模型，正是 LLM 审计流水线降本的方向：先用它做批量判定，再让大模型只看被标记的少数样本。","source":"devto","sourceLabel":"DEV","tags":["决策模型","agent 路由","Gemini"],"title":"Exploring Decision Models, Part 2: Testing Gemini Decision 2","tldr":"12 月 15 日发布的 Gemini Decision 2 不输出文本、只返回快速数值分数，作者实测小任务 100–150 毫秒，可一次并行回答最多 1000 个问题。","url":"https://dev.to/googleai/exploring-decision-models-part-2-testing-gemini-decision-2-j47","zhTitle":"Gemini Decision 2 实测：100–150 毫秒返回数值分数的「系统 1」决策模型"}],"updatedAt":"2026-12-17T07:20:44+08:00"}
+{
+  "date": "2026-12-18",
+  "edition": "早报 #022",
+  "editor": "Muse",
+  "editorNote": "今日头条是 Mistral 5 Nano/Flash：开放权重把「单卡可跑的网络防御模型」摆上台面，与昨日 Google 只对审查方开放的 Titanium 正好对照。另一条重磅是加拿大 Bill C-22 通过下议院，秘密命令与元数据留存值得安全从业者盯紧。其余以 agent 工程与本地推理为主线，xkcd 热帖、昨日已报的 freefall 与 quant-trading-math、V2EX 生活帖均已剔除。",
+  "items": [
+    {
+      "id": "muse-20261218-01",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Mistral 5 Nano and Flash",
+      "zhTitle": "Mistral 5 Nano 与 Flash 预览：95B/422B 开放权重，主打单卡可跑的网络防御",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50940325",
+      "meta": "772 pts · 215 评论",
+      "tags": [
+        "开放权重",
+        "本地推理",
+        "网络防御"
+      ],
+      "tldr": "Mistral 发布 Mistral 5 家族预览版 Nano 与 Flash，与 NVIDIA/Nemotron Coalition 合作，权重已上 Hugging Face，许可证为修改版 MIT。",
+      "bullets": [
+        "Nano 为 95B 总参数、7B 激活，官方称可在单张 NVIDIA Hopper GPU 上运行；在 Artificial Analysis 的 Cyber Index 防御任务上，与一个 28 倍体积的开放模型并列最高分。",
+        "Flash 为 422B 总参数、24B 激活，AA Intelligence Index 得分 40.4；官方内部 200 个真实 PR 任务上解题率 77%，称接近 Claude Opus 5.5。",
+        "API 预览价：Flash 输入 $0.21/M、输出 $0.60/M tokens，Nano 输入 $0.105/M、输出 $0.30/M；合法红队/渗透用途需走带 KYC 的 Cyber Program 申请。"
+      ],
+      "museTake": "数字多为官方自测、需独立复核，但「防御模型跑在自己基础设施上、拿不走」正对你的 LLM 安全审计场景；Nano 的单卡门槛值得等社区量化实测。"
+    },
+    {
+      "id": "muse-20261218-02",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Bill C-22's passage is a generational mistake",
+      "zhTitle": "加拿大 Bill C-22 在下议院通过：秘密命令与六个月元数据留存引争议",
+      "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+      "discussUrl": "https://news.ycombinator.com/item?id=50936183",
+      "meta": "1157 pts · 322 评论",
+      "tags": [
+        "隐私",
+        "监控立法",
+        "加密"
+      ],
+      "tldr": "OpenMedia 称加拿大下议院 12 月 9 日通过《Lawful Access Act》（Bill C-22）并否决多项参议院隐私修正案，法案将送回参议院，预计年内获御准。",
+      "bullets": [
+        "保留的参议院修正案仅让服务商更容易拒绝会损害自身安全的命令；明确禁止削弱加密、必要性与比例原则、年度公开报告三项保障均被否决。",
+        "公共安全部长可发出可续期的秘密命令，要求数字服务在系统中内置监控能力，公司不得告知用户，也没有公开登记册。",
+        "政府可强制服务商对所有用户留存最长六个月元数据（位置、联系人、时间、时长），无需涉嫌违法；OpenMedia 预计将面临宪章挑战。"
+      ],
+      "museTake": "这是倡导组织的一面之词，法条细节要以原文为准；但「秘密命令+元数据留存」对做日志与审计的人是实打实的合规变量，值得跟踪御准后的最终文本。"
+    },
+    {
+      "id": "muse-20261218-03",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Goodbye Electron: Native desktop and web on Rune",
+      "zhTitle": "OpenCode 2.6 告别 Electron：桌面与 Web 迁到 Rust/Rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "discussUrl": "https://news.ycombinator.com/item?id=50936753",
+      "meta": "749 pts · 425 评论",
+      "tags": [
+        "开发工具",
+        "Rust",
+        "agent"
+      ],
+      "tldr": "OpenCode v2.6.0 桌面端与内嵌 Web UI 从 Electron/SolidJS 迁到 Rust 上的 Rune，官方称最高快 100 倍、安装包小至多 40%。",
+      "bullets": [
+        "Windows 任务管理器口径低至 40 MB CPU / 90 MB GPU，启动零 Chromium，v2.5.1 自动迁移，同一套应用也可在浏览器里用。",
+        "子 agent 默认嵌套层级从 1 提到 2；长会话自动压缩改为对齐官方：1M 上下文 Claude 模型约 367k tokens 触发。",
+        "破坏性变更不少：GUI 插件迁 Psychoscript 需改导入路径，内嵌 Web UI 要求支持 WebAssembly JSPI 的新浏览器，旧桌面环境变量被移除。"
+      ],
+      "museTake": "你日常用 Codex/Claude Code，这条的看点不在性能宣传而在插件权限与子 agent 嵌套的默认放宽——agent 工具链的权限面又大了一圈。"
+    },
+    {
+      "id": "muse-20261218-04",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+      "zhTitle": "Tell HN：问华为 Atlas 跑本地模型，Opus 5.5 安全护栏被触发并降级",
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "discussUrl": "https://news.ycombinator.com/item?id=50933107",
+      "meta": "677 pts · 315 评论",
+      "tags": [
+        "模型护栏",
+        "本地模型",
+        "Claude"
+      ],
+      "tldr": "一位用户称向 Opus 5.5 询问用两张华为 Atlas 300i（合计 192GB VRAM）跑本地模型的驱动与速度时，被以「Frontier AI」为由标记并转到 Opus 5。",
+      "bullets": [
+        "帖子本身只有这一例自述，没有 Anthropic 的官方说明；HN 评论区随即吵成订阅模式与护栏误伤之争。",
+        "评论中多位用户表示因此转向 DeepSeek、本地模型或按量付费，不再年付订阅——这是评论区情绪，不是统计结论。",
+        "也有评论认为多家前沿模型各有敏感区、换着用即可，反对者则认为付费服务不应要求用户自我审查提问方式。"
+      ],
+      "museTake": "单例自述、证据强度有限，但护栏触发面扩到「本地推理硬件咨询」对你这类做安全审计又玩本地模型的人是真实摩擦；多供应商冗余比年付锁定更稳。"
+    },
+    {
+      "id": "muse-20261218-05",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Claude Conjectures",
+      "zhTitle": "Claude Conjectures：Anthropic 公开数百条 agent 挖出的生物学候选发现",
+      "url": "https://www.anthropic.com/conjectures",
+      "discussUrl": "https://news.ycombinator.com/item?id=50938868",
+      "meta": "418 pts · 241 评论",
+      "tags": [
+        "AI agent",
+        "科学发现",
+        "Anthropic"
+      ],
+      "tldr": "Anthropic 分子生物学团队用 Claude agent 团队分析公开基因组数据两个月，公开数百条「猜想」目录，并设最高 1 亿美元资助供科学家验证。",
+      "bullets": [
+        "「猜想」指有强证据但未经实验确认的陈述，每条含具体主张、证据、重要性与后续研究建议；候选总量达数万条，目录只收精选的数百条。",
+        "例子包括以八个字母为一组读码的遗传密码、人脑中此前被忽视的基因、天然基因编辑器等；自家实验室已初步支持其中四条。",
+        "方法上用了数千个 agent 自组织分工、互相批判与复现分析，还开源了蛋白质形状比对工具 VIA-align，并公开 mgdb 数据库的连接器。"
+      ],
+      "museTake": "生物学结论与你无关，agent 编排的形态有关：数千 agent 自组织+互审+人类科学家把关，是目前少见的「agent 产出经得起外部验证」样本，值得看其技术报告。"
+    },
+    {
+      "id": "muse-20261218-06",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "tiann/iDroid — Open an app. You're in iOS.",
+      "zhTitle": "iDroid：在安卓普通 App 里原生跑未修改的 iOS",
+      "url": "https://github.com/tiann/iDroid",
+      "discussUrl": "https://github.com/tiann/iDroid",
+      "meta": "★ 15463 · C++",
+      "tags": [
+        "开源",
+        "虚拟化",
+        "iOS"
+      ],
+      "tldr": "iDroid 声称无需刷机、root 或 CPU 模拟，即可在安卓 App 内原生运行未修改的 iOS 到主屏幕与应用，GPL-3.0 开源。",
+      "bullets": [
+        "原理是只替换内核：自研 ikernel 冒充 XNU，用 seccomp 拦截 iOS 系统调用；每个 iOS 进程是 App 沙箱内的真实 Linux 进程，Metal 经 Vulkan 走 GPU。",
+        "要求不低：arm64+LSE 原子、6GB 内存（推荐 8GB）、50GB 空闲存储、受支持 GPU；固件为 iPhone 14 的 iOS 27.2.1，约 11GB 从 Apple 服务器下载，仓库不含 Apple 软件。",
+        "可侧载未加密 .ipa，App Store 加密包跑不了；项目自标 work in progress，Docker 方式可在 arm64 Linux 或 Apple Silicon Mac 上跑。"
+      ],
+      "museTake": "技术路线（系统调用拦截而非模拟）本身就是一篇好教材；但固件许可与设备兼容性决定它更像研究项目，别指望当主力机方案。"
+    },
+    {
+      "id": "muse-20261218-07",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "zhTitle": "all-uncensored-ai：一条命令按硬件挑本地模型并装好 Ollama",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "discussUrl": "https://github.com/51bodila/all-uncensored-ai",
+      "meta": "★ 7397 · Python",
+      "tags": [
+        "本地推理",
+        "Ollama",
+        "自托管"
+      ],
+      "tldr": "该工具检测 GPU/内存/磁盘，从数百个排名模型中挑能跑的最强「去审查」版或原版，自动安装 Ollama 并按可用内存调上下文，MIT 开源。",
+      "bullets": [
+        "针对 Ollama 在 24GB 以下显存默认 4K 上下文的坑，它把上下文按空闲内存放大到 8K–64K；自带 uai test 用 20 个常被拒答的无害问题测拒答情况。",
+        "作者实测：RTX 3060 12GB 上 Qwen3.5-9B-heretic-v2 Q4_K_M 在 32K 上下文跑 38.5–41 tokens/s，20 题全答；Mac/Linux/手机端尚未实测。",
+        "提供 --json、--yes、--profile 等面向脚本与 agent 的接口，也能把本地模型接到 Claude Code/Codex/OpenCode（需 Ollama 0.15+）。"
+      ],
+      "museTake": "「按硬件选型+上下文调优」正是本地推理最烦的体力活，自动化有价值；但一键 curl|bash 装模型与你的安全习惯冲突，先审 install.sh 再说。"
+    },
+    {
+      "id": "muse-20261218-08",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "saadkamal/opensky — The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "zhTitle": "Opensky：跨平台开源桌面 agent，可离线跑 Ollama+Whisper",
+      "url": "https://github.com/saadkamal/opensky",
+      "discussUrl": "https://github.com/saadkamal/opensky",
+      "meta": "★ 4749 · JavaScript",
+      "tags": [
+        "桌面 agent",
+        "开源",
+        "computer-use"
+      ],
+      "tldr": "Opensky 是 macOS/Windows/Linux 的免费桌面 agent（MIT），语音或文字指挥它开应用、点击、滚动、打字，可接 ChatGPT/Gemini，也可全本地运行。",
+      "bullets": [
+        "模型四选一：ChatGPT 账号、本地（约 1.9GB 下载后不出机）、自带 API key、或连自己的 Ollama/LM Studio/vLLM 等 OpenAI 兼容服务。",
+        "权限设计较克制：发送、购买、删除、移动、录制前先展示将要做的事并请求批准，付费与删除必须点击确认；本地先查活动窗口控件，能本地定位就不发新截图。",
+        "风险也写明了：实时对话会共享麦克风与主屏（即使沉默），Mac/Windows 上语音默认本地转文字；Linux 语音需自备 Whisper。"
+      ],
+      "museTake": "和昨日已报的 freefall 同赛道，这条胜在跨平台与本地模式；对你而言看点是它的批准门与「什么离开本机」清单——桌面 agent 的审计面就该这么写。"
+    },
+    {
+      "id": "muse-20261218-09",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+      "zhTitle": "SynthID 文本水印原理：微调 token 概率，且为何跳过代码",
+      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+      "discussUrl": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+      "meta": "♥ 8 · 7 min",
+      "tags": [
+        "AI 水印",
+        "SynthID",
+        "检测"
+      ],
+      "tldr": "Google AI 团队在 DEV 上拆解 SynthID Text：生成时用伪随机函数微调候选 token 的分数，水印只存在于选词统计里，无隐藏字符与元数据。",
+      "bullets": [
+        "种子由前文上下文加秘密密钥生成，检测端用同一密钥重算 g 值；单 token 无意义，数百 token 的累积偏移才是信号，人类文本得分在随机水平附近。",
+        "算法已开源并集成进 Hugging Face Transformers，作者用 Gemma 实测水印文 0.651、普通文 0.499；改写足够多词后信号回落到 0.5 附近。",
+        "代码熵更低、合法下一 token 太少，偏置选择可能破坏程序正确性，所以编码模型一般不嵌水印；且检测不到不等于人类所写。"
+      ],
+      "museTake": "对做 LLM 流量审计的你，这是难得的一手原理文：水印是生成侧的统计偏置而非事后检测魔法，代码场景基本无解，别被「AI 检测」产品话术带偏。"
+    },
+    {
+      "id": "muse-20261218-10",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop",
+      "zhTitle": "用 Sentry Agent Tracing 抓出 99% token 爆炸与静默重试环",
+      "url": "https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7",
+      "discussUrl": "https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7",
+      "meta": "♥ 14 · 7 min",
+      "tags": [
+        "agent 可观测性",
+        "Sentry",
+        "token 成本"
+      ],
+      "tldr": "作者为值班分诊 agent IncidentLens 做 Buggy v1 与 Optimized v2 对照，用 Sentry 的 gen_ai.* span 定位三个全程返回 200 的隐形故障。",
+      "bullets": [
+        "日志工具把 420+ 行原始 JSON 灌进上下文且每轮重发，单次分诊烧掉 211,996 输入 token；过滤到 ERROR/WARN 并去重后降到 1,929，降幅 99.1%。",
+        "部署查询因 service_id 命名不匹配返回空列表而非报错，agent 静默猜了三次名字、多烧约 7 万 token；修复是 ID 归一化加未命中时返回合法 ID 提示。",
+        "工具逐个串行调用形成 13-span 阶梯、总耗时 4.63s；四工具并行批处理后 835.83ms、2 轮完成。"
+      ],
+      "museTake": "这是 Sentry 挑战赛投稿、数字是自建实验，但三个故障模式（上下文灌注、空结果重试、串行阶梯）在你的 agent 系统里都真实存在；工具返回「未命中提示」这条可直接抄。"
+    }
+  ],
+  "updatedAt": "2026-12-18T07:18:49+08:00"
+}
