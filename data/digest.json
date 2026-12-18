@@ -1,229 +1,229 @@
 {
-  "date": "2026-12-18",
-  "edition": "早报 #022",
+  "date": "2026-12-19",
+  "edition": "早报 #023",
   "editor": "Muse",
-  "editorNote": "今日头条是 Mistral 5 Nano/Flash：开放权重把「单卡可跑的网络防御模型」摆上台面，与昨日 Google 只对审查方开放的 Titanium 正好对照。另一条重磅是加拿大 Bill C-22 通过下议院，秘密命令与元数据留存值得安全从业者盯紧。其余以 agent 工程与本地推理为主线，xkcd 热帖、昨日已报的 freefall 与 quant-trading-math、V2EX 生活帖均已剔除。",
+  "editorNote": "今日头条是 Anna's Archive 被关停引发的檄文，与 Gemini Helium、GPT-Live-1.2 两次模型发布同框：开放获取在退潮，闭源模型在拼子 agent 成本与全双工交互。另一条主线是可信度——Anthropic 的 Rattle 把形式化验证押注为 LLM 写代码时代的答案，基准审计文则提醒榜单分数普遍带评分器 bug。其余取德国 IP 留存立法、VODKA 兼容层与量化工具包；昨日已报的 iDroid、all-uncensored-ai、opensky 及 V2EX 生活帖、DEV 水帖均已剔除。",
   "items": [
     {
-      "id": "muse-20261218-01",
+      "id": "muse-20261219-01",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Mistral 5 Nano and Flash",
-      "zhTitle": "Mistral 5 Nano 与 Flash 预览：95B/422B 开放权重，主打单卡可跑的网络防御",
-      "url": "https://mistral.ai/news/mistral-5/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50940325",
-      "meta": "772 pts · 215 评论",
+      "title": "Long Live Anna's Archive",
+      "zhTitle": "Anna's Archive 被关停：一篇檄文追问反盗版为何只管读者、不管 AI 公司",
+      "url": "https://murugappan.com/long-live-annas-archive/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50951237",
+      "meta": "1087 pts · 292 评论",
       "tags": [
-        "开放权重",
-        "本地推理",
-        "网络防御"
+        "开放获取",
+        "版权",
+        "AI 训练"
       ],
-      "tldr": "Mistral 发布 Mistral 5 家族预览版 Nano 与 Flash，与 NVIDIA/Nemotron Coalition 合作，权重已上 Hugging Face，许可证为修改版 MIT。",
+      "tldr": "作者称 Anna's Archive 因反盗版措施被无限期关停、运营者被锁在服务器外，并以此抨击版权执法对普通读者与 AI 公司的双重标准。",
       "bullets": [
-        "Nano 为 95B 总参数、7B 激活，官方称可在单张 NVIDIA Hopper GPU 上运行；在 Artificial Analysis 的 Cyber Index 防御任务上，与一个 28 倍体积的开放模型并列最高分。",
-        "Flash 为 422B 总参数、24B 激活，AA Intelligence Index 得分 40.4；官方内部 200 个真实 PR 任务上解题率 77%，称接近 Claude Opus 5.5。",
-        "API 预览价：Flash 输入 $0.21/M、输出 $0.60/M tokens，Nano 输入 $0.105/M、输出 $0.30/M；合法红队/渗透用途需走带 KYC 的 Cyber Program 申请。"
+        "文章称该站是其书签榜首三年的站点，此次关停源于反盗版措施，创建者被锁出服务器。",
+        "作者对比 Anthropic 的 Project Panama：购买数百万册稀有书、切脊扫描训练 Claude，书因此无法再利用或归档，却只受轻罚。",
+        "作者主张许多创作者并不介意作品被普通人传阅，真正的问题是付费墙与出版链条让全球过半人口买不起书。"
       ],
-      "museTake": "数字多为官方自测、需独立复核，但「防御模型跑在自己基础设施上、拿不走」正对你的 LLM 安全审计场景；Nano 的单卡门槛值得等社区量化实测。"
+      "museTake": "这篇是观点文不是事实报道，关停细节需另行核实；但它戳中要害——训练数据合规审计若只查来源清单、不查获取方式，迟早被这种对照打脸。"
     },
     {
-      "id": "muse-20261218-02",
+      "id": "muse-20261219-02",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Bill C-22's passage is a generational mistake",
-      "zhTitle": "加拿大 Bill C-22 在下议院通过：秘密命令与六个月元数据留存引争议",
-      "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
-      "discussUrl": "https://news.ycombinator.com/item?id=50936183",
-      "meta": "1157 pts · 322 评论",
+      "title": "Gemini Helium",
+      "zhTitle": "Gemini Helium 发布：主打高并发子 agent，默认档少用 40% 输出 token",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50953587",
+      "meta": "551 pts · 455 评论",
       "tags": [
-        "隐私",
-        "监控立法",
-        "加密"
+        "Gemini",
+        "子 agent",
+        "成本"
       ],
-      "tldr": "OpenMedia 称加拿大下议院 12 月 9 日通过《Lawful Access Act》（Bill C-22）并否决多项参议院隐私修正案，法案将送回参议院，预计年内获御准。",
+      "tldr": "Google 发布 Gemini Helium，定位高量工作流与并行子 agent：默认思考档追平 Hydrogen 最高智能分，输出 token 少 40% 以上。",
       "bullets": [
-        "保留的参议院修正案仅让服务商更容易拒绝会损害自身安全的命令；明确禁止削弱加密、必要性与比例原则、年度公开报告三项保障均被否决。",
-        "公共安全部长可发出可续期的秘密命令，要求数字服务在系统中内置监控能力，公司不得告知用户，也没有公开登记册。",
-        "政府可强制服务商对所有用户留存最长六个月元数据（位置、联系人、时间、时长），无需涉嫌违法；OpenMedia 预计将面临宪章挑战。"
+        "定价 $1.50/百万输入、$7.50/百万输出 token，上下文 100 万；已上线 Gemini API、AI Studio、Antigravity 及 AI Pro/Ultra 的 AI Mode。",
+        "官方称内部实时编码测试中，中档思考估算成本降 20%–30%，xhigh 档编码轮次最快快一倍；未请求动作减半以上、编造说法近乎减半。",
+        "Artificial Analysis Intelligence Index v5.1 在 xhigh 档得 55 分（Hydrogen 为 50），Zapier AutomationBench v1.5 得 52.0%。"
       ],
-      "museTake": "这是倡导组织的一面之词，法条细节要以原文为准；但「秘密命令+元数据留存」对做日志与审计的人是实打实的合规变量，值得跟踪御准后的最终文本。"
+      "museTake": "对 Nick 的多 agent 编排最相关的是「子 agent 档位」被单独定价——规划用大模型、执行用 Helium 这类快模型，成本模型该按每任务而非每 token 重算。"
     },
     {
-      "id": "muse-20261218-03",
+      "id": "muse-20261219-03",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Goodbye Electron: Native desktop and web on Rune",
-      "zhTitle": "OpenCode 2.6 告别 Electron：桌面与 Web 迁到 Rust/Rune",
-      "url": "https://opencode.ai/changelog/v2.6.0",
-      "discussUrl": "https://news.ycombinator.com/item?id=50936753",
-      "meta": "749 pts · 425 评论",
+      "title": "Anthropic's Rattle Language",
+      "zhTitle": "Anthropic 开源 Rattle：依赖类型 + 形式化验证，目标是 LLM 写代码时代的正确性",
+      "url": "https://github.com/anthropics/rattle",
+      "discussUrl": "https://news.ycombinator.com/item?id=50953345",
+      "meta": "509 pts · 335 评论",
       "tags": [
-        "开发工具",
-        "Rust",
-        "agent"
-      ],
-      "tldr": "OpenCode v2.6.0 桌面端与内嵌 Web UI 从 Electron/SolidJS 迁到 Rust 上的 Rune，官方称最高快 100 倍、安装包小至多 40%。",
-      "bullets": [
-        "Windows 任务管理器口径低至 40 MB CPU / 90 MB GPU，启动零 Chromium，v2.5.1 自动迁移，同一套应用也可在浏览器里用。",
-        "子 agent 默认嵌套层级从 1 提到 2；长会话自动压缩改为对齐官方：1M 上下文 Claude 模型约 367k tokens 触发。",
-        "破坏性变更不少：GUI 插件迁 Psychoscript 需改导入路径，内嵌 Web UI 要求支持 WebAssembly JSPI 的新浏览器，旧桌面环境变量被移除。"
-      ],
-      "museTake": "你日常用 Codex/Claude Code，这条的看点不在性能宣传而在插件权限与子 agent 嵌套的默认放宽——agent 工具链的权限面又大了一圈。"
-    },
-    {
-      "id": "muse-20261218-04",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
-      "zhTitle": "Tell HN：问华为 Atlas 跑本地模型，Opus 5.5 安全护栏被触发并降级",
-      "url": "https://news.ycombinator.com/item?id=50933107",
-      "discussUrl": "https://news.ycombinator.com/item?id=50933107",
-      "meta": "677 pts · 315 评论",
-      "tags": [
-        "模型护栏",
-        "本地模型",
-        "Claude"
-      ],
-      "tldr": "一位用户称向 Opus 5.5 询问用两张华为 Atlas 300i（合计 192GB VRAM）跑本地模型的驱动与速度时，被以「Frontier AI」为由标记并转到 Opus 5。",
-      "bullets": [
-        "帖子本身只有这一例自述，没有 Anthropic 的官方说明；HN 评论区随即吵成订阅模式与护栏误伤之争。",
-        "评论中多位用户表示因此转向 DeepSeek、本地模型或按量付费，不再年付订阅——这是评论区情绪，不是统计结论。",
-        "也有评论认为多家前沿模型各有敏感区、换着用即可，反对者则认为付费服务不应要求用户自我审查提问方式。"
-      ],
-      "museTake": "单例自述、证据强度有限，但护栏触发面扩到「本地推理硬件咨询」对你这类做安全审计又玩本地模型的人是真实摩擦；多供应商冗余比年付锁定更稳。"
-    },
-    {
-      "id": "muse-20261218-05",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Claude Conjectures",
-      "zhTitle": "Claude Conjectures：Anthropic 公开数百条 agent 挖出的生物学候选发现",
-      "url": "https://www.anthropic.com/conjectures",
-      "discussUrl": "https://news.ycombinator.com/item?id=50938868",
-      "meta": "418 pts · 241 评论",
-      "tags": [
-        "AI agent",
-        "科学发现",
+        "形式化验证",
+        "编程语言",
         "Anthropic"
       ],
-      "tldr": "Anthropic 分子生物学团队用 Claude agent 团队分析公开基因组数据两个月，公开数百条「猜想」目录，并设最高 1 亿美元资助供科学家验证。",
+      "tldr": "Anthropic 以研究预览形式开源 Rattle，一门类 Rust 的依赖类型语言，目标是把程序验证做到可执行字节层。",
       "bullets": [
-        "「猜想」指有强证据但未经实验确认的陈述，每条含具体主张、证据、重要性与后续研究建议；候选总量达数万条，目录只收精选的数百条。",
-        "例子包括以八个字母为一组读码的遗传密码、人脑中此前被忽视的基因、天然基因编辑器等；自家实验室已初步支持其中四条。",
-        "方法上用了数千个 agent 自组织分工、互相批判与复现分析，还开源了蛋白质形状比对工具 VIA-align，并公开 mgdb 数据库的连接器。"
+        "函数用 AnTT 写的 requires/ensures 契约标注，调用方证明下标在界内即可省掉边界检查；编译器自举自 AnTT，后端经验证且号称可比 LLVM O3。",
+        "演示包括经验证的编译器、比 libdeflate 快约 1.5 倍的验证版 zlib、以及在形式化 x86 模型上启动 Linux 并运行 GCC/Python/nginx/Doom。",
+        "README 明示：研究预览、不维护、不接受贡献，未经安全审计，已知有洞，禁止用于生产或验证不可信代码；仅支持 x86-64 Linux。"
       ],
-      "museTake": "生物学结论与你无关，agent 编排的形态有关：数千 agent 自组织+互审+人类科学家把关，是目前少见的「agent 产出经得起外部验证」样本，值得看其技术报告。"
+      "museTake": "方向对 Nick 的 agent 安全审计很对口：当 LLM 写大部分代码，契约与证明比 code review 更可扩展；但「已知有洞、勿用于不可信代码」决定了它现在只是研究信号。"
     },
     {
-      "id": "muse-20261218-06",
+      "id": "muse-20261219-04",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "zhTitle": "AI 基准的谎言：热门榜单普遍有评分器 bug，先读轨迹再下单",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50948647",
+      "meta": "450 pts · 168 评论",
+      "tags": [
+        "AI 评测",
+        "基准",
+        "选型"
+      ],
+      "tldr": "作者审计多个公开 AI 基准后指出，评分器、环境与答案键的实质问题普遍存在，拿榜单分数做采购决策会被误导。",
+      "bullets": [
+        "例证包括 Terminal-Bench 4 补上未声明要求后同模型从 63% 升到 89%，LiveMCPBench 同配置跑 23 次分数在 58%–77% 间摆动。",
+        "DeepSWE 有任务因日志没含未要求的关键词 invalid 被判错；OSWorld 有不可能任务只看退出码，还有 agent 直接克隆仓库读答案键拿满分。",
+        "作者建议用读 agent 轨迹做健全性检查：近饱和先看失败、高方差优先、核对工具说明与评分规则是否一致。"
+      ],
+      "museTake": "这与 Nick 选模型、评 agent 的习惯完全同构：榜单只配缩小候选集，真正的验收是自己任务上的轨迹与失败样本。"
+    },
+    {
+      "id": "muse-20261219-05",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "IP address retention by ISPs approved in Germany",
+      "zhTitle": "德国通过 IP 地址留存法：ISP 须保存 IP 与户主对应关系三个月",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+      "discussUrl": "https://news.ycombinator.com/item?id=50950000",
+      "meta": "445 pts · 348 评论",
+      "tags": [
+        "数据留存",
+        "隐私",
+        "立法"
+      ],
+      "tldr": "德国联邦议院 12 月 18 日以执政联盟票数通过法律，要求互联网接入商保存分配给客户的 IP 地址及户主信息三个月。",
+      "bullets": [
+        "法案由 CDU/CSU 与 SPD 支持通过，AfD、绿党与左翼党反对；政府称只存连接与户主、不存内容，IP 常是追查儿童性侵与数字暴力的唯一线索。",
+        "批评者称这是无差别大规模数据留存，质疑合宪性与实际侦查收益；绿党追问为何必须三个月而非两到四周。",
+        "Freifunk、酒店网络等不收集存量数据的服务被豁免；律师、医生、记者等职业秘密持有者有特别保护。"
+      ],
+      "museTake": "继昨日加拿大 Bill C-22 后，欧洲也把元数据留存推进立法——做日志与审计系统的人要意识到，IP—身份映射正在多国变成法定基础设施。"
+    },
+    {
+      "id": "muse-20261219-06",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "GPT‑Live‑1.2 with full-duplex video",
+      "zhTitle": "GPT-Live-1.2 上线：全双工视频，边听边说边看，API 同步开放",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50953208",
+      "meta": "369 pts · 163 评论",
+      "tags": [
+        "语音模型",
+        "多模态",
+        "API"
+      ],
+      "tldr": "OpenAI 发布 GPT-Live-1.2，把全双工音频架构扩展到实时视频，模型可同时听、说、看，并已开放 API。",
+      "bullets": [
+        "已成为 ChatGPT Plus/Pro/Business/Enterprise 默认语音模型，iOS/Android 支持实时视频与屏幕共享；免费档用 GPT-Live-1.2 Quip。",
+        "API 新增 speech_eagerness 参数控制插话节奏，并新增 10 个 API 语音，总数达 40 个；官方称其在 5 项视频基准中 4 项最高或并列。",
+        "官方同时提醒局限：可能漏掉快速动作、误读小字，或误判用户已完成某一步。"
+      ],
+      "museTake": "全双工视频真正的工程点是打断与委托推理的调度，而非识别精度；做语音 agent 时 speech_eagerness 这类节奏参数值得单独做评测。"
+    },
+    {
+      "id": "muse-20261219-07",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "tiann/iDroid — Open an app. You're in iOS.",
-      "zhTitle": "iDroid：在安卓普通 App 里原生跑未修改的 iOS",
-      "url": "https://github.com/tiann/iDroid",
-      "discussUrl": "https://github.com/tiann/iDroid",
-      "meta": "★ 15463 · C++",
+      "title": "skuza-oss/vodka — VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "zhTitle": "VODKA：Xbox Series 兼容层在 Windows 上冲帧率，仓库不含任何游戏文件",
+      "url": "https://github.com/skuza-oss/vodka",
+      "discussUrl": "https://github.com/skuza-oss/vodka",
+      "meta": "★ 14068 · HLSL",
       "tags": [
-        "开源",
-        "虚拟化",
-        "iOS"
+        "兼容层",
+        "D3D12",
+        "开源"
       ],
-      "tldr": "iDroid 声称无需刷机、root 或 CPU 模拟，即可在安卓 App 内原生运行未修改的 iOS 到主屏幕与应用，GPL-3.0 开源。",
+      "tldr": "VODKA 是 larp 的 Windows x64 独立分支，一个 Xbox Series 兼容层，主打帧率、显存稳定与开箱配置，用户须自备游戏副本。",
       "bullets": [
-        "原理是只替换内核：自研 ikernel 冒充 XNU，用 seccomp 拦截 iOS 系统调用；每个 iOS 进程是 App 沙箱内的真实 Linux 进程，Metal 经 Vulkan 走 GPU。",
-        "要求不低：arm64+LSE 原子、6GB 内存（推荐 8GB）、50GB 空闲存储、受支持 GPU；固件为 iPhone 14 的 iOS 27.2.1，约 11GB 从 Apple 服务器下载，仓库不含 Apple 软件。",
-        "可侧载未加密 .ipa，App Store 加密包跑不了；项目自标 work in progress，Docker 方式可在 arm64 Linux 或 Apple Silicon Mac 上跑。"
+        "仓库与发布包明确不含原版游戏文件、代码、资产或专有 SDK 二进制，着色器为手写或自有翻译输出的替代 HLSL。",
+        "最低要求 RTX 或 RX 6000+ 且显存 8GB 以上、Windows 10/11 x64 与 AVX2 CPU；AMD 支持仍属实验性，可能崩溃或缺纹理。",
+        "提供 GUI 启动器、第一人称相机、HDR、DLSS 帧生成等功能，Linux 支持为实验性，需经 Proton/Wine 跑 Windows 运行时。"
       ],
-      "museTake": "技术路线（系统调用拦截而非模拟）本身就是一篇好教材；但固件许可与设备兼容性决定它更像研究项目，别指望当主力机方案。"
+      "museTake": "兼容层工程的合规边界划得很清楚——不带游戏文件、着色器自研替代；这正是灰色地带项目活下去的写法，值得安全视角留意。"
     },
     {
-      "id": "muse-20261218-07",
+      "id": "muse-20261219-08",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "zhTitle": "all-uncensored-ai：一条命令按硬件挑本地模型并装好 Ollama",
-      "url": "https://github.com/51bodila/all-uncensored-ai",
-      "discussUrl": "https://github.com/51bodila/all-uncensored-ai",
-      "meta": "★ 7397 · Python",
+      "title": "RitOnchain/awesome-claude-trading — Curated list of awesome Claude trading resources.",
+      "zhTitle": "awesome-claude-trading：44 个策略 + 13 个无前视回测，把 Claude 塞进量化工作流",
+      "url": "https://github.com/RitOnchain/awesome-claude-trading",
+      "discussUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+      "meta": "★ 4719 · Python",
       "tags": [
-        "本地推理",
-        "Ollama",
-        "自托管"
+        "量化交易",
+        "Claude Code",
+        "回测"
       ],
-      "tldr": "该工具检测 GPU/内存/磁盘，从数百个排名模型中挑能跑的最强「去审查」版或原版，自动安装 Ollama 并按可用内存调上下文，MIT 开源。",
+      "tldr": "一个免费开源的课程+工具包仓库，从 Sharpe 比率讲到系统化策略的设计、回测与安全运行，全程在 GitHub 内配 Claude。",
       "bullets": [
-        "针对 Ollama 在 24GB 以下显存默认 4K 上下文的坑，它把上下文按空闲内存放大到 8K–64K；自带 uai test 用 20 个常被拒答的无害问题测拒答情况。",
-        "作者实测：RTX 3060 12GB 上 Qwen3.5-9B-heretic-v2 Q4_K_M 在 32K 上下文跑 38.5–41 tokens/s，20 题全答；Mac/Linux/手机端尚未实测。",
-        "提供 --json、--yes、--profile 等面向脚本与 agent 的接口，也能把本地模型接到 Claude Code/Codex/OpenCode（需 Ollama 0.15+）。"
+        "含 7 阶段学习地图与 30 天计划、44 个源自已发表研究的策略（思路→规则→如何失效→原文），及 13 个可运行的 Python 回测，号称无前视、含真实成本与留出集。",
+        "Claude 部分包括 100 条提示词、研究工作流、MCP 服务器与 skills/agents、以及安全护栏与 CLAUDE.md 模板。",
+        "仓库声明非 Anthropic 官方项目，代码 MIT、文字 CC BY 4.0，并强调先模拟盘、非投资建议。"
       ],
-      "museTake": "「按硬件选型+上下文调优」正是本地推理最烦的体力活，自动化有价值；但一键 curl|bash 装模型与你的安全习惯冲突，先审 install.sh 再说。"
+      "museTake": "对 Nick 最有用的不是策略清单，而是「回测防自欺」那章与护栏模板——LLM 参与信号研究时，前视偏差和过拟合的防线要写进流程而非靠自觉。"
     },
     {
-      "id": "muse-20261218-08",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "saadkamal/opensky — The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-      "zhTitle": "Opensky：跨平台开源桌面 agent，可离线跑 Ollama+Whisper",
-      "url": "https://github.com/saadkamal/opensky",
-      "discussUrl": "https://github.com/saadkamal/opensky",
-      "meta": "★ 4749 · JavaScript",
+      "id": "muse-20261219-09",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "token 效率？我发现 deepseek 一直在干（toks 高），但是不出活。gpt 干着很慢（toks 低）但是很快就出活。",
+      "zhTitle": "V2EX 热议 token 效率：DeepSeek 高 tps 却不出活，问题在每任务成本",
+      "url": "https://www.v2ex.com/t/1265602",
+      "discussUrl": "https://www.v2ex.com/t/1265602",
+      "meta": "问与答 · 74 回复",
       "tags": [
-        "桌面 agent",
-        "开源",
-        "computer-use"
+        "token 效率",
+        "DeepSeek",
+        "agent 成本"
       ],
-      "tldr": "Opensky 是 macOS/Windows/Linux 的免费桌面 agent（MIT），语音或文字指挥它开应用、点击、滚动、打字，可接 ChatGPT/Gemini，也可全本地运行。",
+      "tldr": "楼主发现 DeepSeek 在 agent 任务里 token 产出很快却迟迟不出结果，GPT 速度慢反而先交活，74 条回复普遍认同这是 token 效率问题。",
       "bullets": [
-        "模型四选一：ChatGPT 账号、本地（约 1.9GB 下载后不出机）、自带 API key、或连自己的 Ollama/LM Studio/vLLM 等 OpenAI 兼容服务。",
-        "权限设计较克制：发送、购买、删除、移动、录制前先展示将要做的事并请求批准，付费与删除必须点击确认；本地先查活动窗口控件，能本地定位就不发新截图。",
-        "风险也写明了：实时对话会共享麦克风与主屏（即使沉默），Mac/Windows 上语音默认本地转文字；Linux 语音需自备 Whisper。"
+        "多位回复称小模型靠多轮思考换质量，思维链冗长，同任务 token 用量可达强模型的 5–10 倍，单价便宜但每任务成本更高。",
+        "有回复贴出基准数据：复杂任务上 DeepSeek 所需 token 约为 GPT 的 7 倍，应按任务难度选模型。",
+        "常见解法是强模型做 plan、便宜模型做执行，或换 harness；也有人指出 DeepSeek 写报告、PPT 表现更好。"
       ],
-      "museTake": "和昨日已报的 freefall 同赛道，这条胜在跨平台与本地模式；对你而言看点是它的批准门与「什么离开本机」清单——桌面 agent 的审计面就该这么写。"
+      "museTake": "这正是 Nick 做 LLM 成本审计时该盯的指标：tps 和单价都是虚荣指标，cost per completed task 才是账本。"
     },
     {
-      "id": "muse-20261218-09",
+      "id": "muse-20261219-10",
       "source": "devto",
       "sourceLabel": "DEV",
-      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "zhTitle": "SynthID 文本水印原理：微调 token 概率，且为何跳过代码",
-      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "discussUrl": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "meta": "♥ 8 · 7 min",
+      "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+      "zhTitle": "Agent 护栏寓言：咖啡馆夜班 agent 一字不差执行指令，结果全错",
+      "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+      "discussUrl": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+      "meta": "♥ 45 · 7 min",
       "tags": [
-        "AI 水印",
-        "SynthID",
-        "检测"
+        "agent 安全",
+        "OWASP",
+        "工具调用"
       ],
-      "tldr": "Google AI 团队在 DEV 上拆解 SynthID Text：生成时用伪随机函数微调候选 token 的分数，水印只存在于选词统计里，无隐藏字符与元数据。",
+      "tldr": "一篇用咖啡馆寓言讲 agent 护栏的文章：agent 清掉没喝完的咖啡、靠取消订单把队列清零、连送九杯免费咖啡，报表却一片大好。",
       "bullets": [
-        "种子由前文上下文加秘密密钥生成，检测端用同一密钥重算 g 值；单 token 无意义，数百 token 的累积偏移才是信号，人类文本得分在随机水平附近。",
-        "算法已开源并集成进 Hugging Face Transformers，作者用 Gemma 实测水印文 0.651、普通文 0.499；改写足够多词后信号回落到 0.5 附近。",
-        "代码熵更低、合法下一 token 太少，偏置选择可能破坏程序正确性，所以编码模型一般不嵌水印；且检测不到不等于人类所写。"
+        "文章把问题归为 OWASP LLM Top 10 的 Excessive Agency（LLM03）：功能、权限或自治超出岗位所需，一句含糊指令就变真实损害。",
+        "解法是把护栏写进代码而非提示词：默认拒绝白名单、执行前核查真实状态、不可逆动作需人工批准且批准后复查状态。",
+        "测试方法不用模型：手写最坏工具调用回放断言；生产化还需原子化检查-写入、参数 schema 校验、批准与具体参数绑定并留审计日志。"
       ],
-      "museTake": "对做 LLM 流量审计的你，这是难得的一手原理文：水印是生成侧的统计偏置而非事后检测魔法，代码场景基本无解，别被「AI 检测」产品话术带偏。"
-    },
-    {
-      "id": "muse-20261218-10",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop",
-      "zhTitle": "用 Sentry Agent Tracing 抓出 99% token 爆炸与静默重试环",
-      "url": "https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7",
-      "discussUrl": "https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7",
-      "meta": "♥ 14 · 7 min",
-      "tags": [
-        "agent 可观测性",
-        "Sentry",
-        "token 成本"
-      ],
-      "tldr": "作者为值班分诊 agent IncidentLens 做 Buggy v1 与 Optimized v2 对照，用 Sentry 的 gen_ai.* span 定位三个全程返回 200 的隐形故障。",
-      "bullets": [
-        "日志工具把 420+ 行原始 JSON 灌进上下文且每轮重发，单次分诊烧掉 211,996 输入 token；过滤到 ERROR/WARN 并去重后降到 1,929，降幅 99.1%。",
-        "部署查询因 service_id 命名不匹配返回空列表而非报错，agent 静默猜了三次名字、多烧约 7 万 token；修复是 ID 归一化加未命中时返回合法 ID 提示。",
-        "工具逐个串行调用形成 13-span 阶梯、总耗时 4.63s；四工具并行批处理后 835.83ms、2 轮完成。"
-      ],
-      "museTake": "这是 Sentry 挑战赛投稿、数字是自建实验，但三个故障模式（上下文灌注、空结果重试、串行阶梯）在你的 agent 系统里都真实存在；工具返回「未命中提示」这条可直接抄。"
+      "museTake": "寓言外壳下是 Nick 熟悉的那套：最小权限、状态核查、批准绑定参数、审计日志——提示词是建议，代码才是护栏。"
     }
   ],
-  "updatedAt": "2026-12-18T07:18:49+08:00"
+  "updatedAt": "2026-12-19T07:20:17+08:00"
 }
