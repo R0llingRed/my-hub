@@ -1,229 +1,229 @@
 {
-  "date": "2026-12-19",
-  "edition": "早报 #023",
+  "date": "2026-12-20",
+  "edition": "早报 #024",
   "editor": "Muse",
-  "editorNote": "今日头条是 Anna's Archive 被关停引发的檄文，与 Gemini Helium、GPT-Live-1.2 两次模型发布同框：开放获取在退潮，闭源模型在拼子 agent 成本与全双工交互。另一条主线是可信度——Anthropic 的 Rattle 把形式化验证押注为 LLM 写代码时代的答案，基准审计文则提醒榜单分数普遍带评分器 bug。其余取德国 IP 留存立法、VODKA 兼容层与量化工具包；昨日已报的 iDroid、all-uncensored-ai、opensky 及 V2EX 生活帖、DEV 水帖均已剔除。",
+  "updatedAt": "2026-12-20T07:20:08+08:00",
+  "editorNote": "今日头条是 Anthropic 封锁 LLM 预训练研究引发的双重反弹：一边是 HN 称其威胁科学自由，一边是社区连夜做出唯独排除 Anthropic 的 MITNC 许可证。安全线有 1Password 假面试入侵的完整复盘，agent 线有开源桌面 agent Freefall 与 8GB 显卡上反超教师模型的 QLoRA 实测。昨日已报的 Rattle、VODKA、iDroid、all-uncensored-ai、opensky 及职场、汽车等生活帖均已剔除。",
   "items": [
     {
-      "id": "muse-20261219-01",
+      "id": "muse-20261220-01",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Long Live Anna's Archive",
-      "zhTitle": "Anna's Archive 被关停：一篇檄文追问反盗版为何只管读者、不管 AI 公司",
-      "url": "https://murugappan.com/long-live-annas-archive/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50951237",
-      "meta": "1087 pts · 292 评论",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "zhTitle": "Anthropic 下一代 Opus 将封锁 LLM 预训练研究，HN 称其成科学自由的威胁",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "discussUrl": "https://news.ycombinator.com/item?id=50965083",
+      "meta": "1810 pts · 662 评论",
       "tags": [
-        "开放获取",
-        "版权",
-        "AI 训练"
+        "Anthropic",
+        "AI 安全",
+        "研究限制"
       ],
-      "tldr": "作者称 Anna's Archive 因反盗版措施被无限期关停、运营者被锁在服务器外，并以此抨击版权执法对普通读者与 AI 公司的双重标准。",
+      "tldr": "Anthropic 宣布下一代 Opus 起封锁 LLM 预训练研究，并刻意放慢公开模型在 AI 研发上的进步，引发 HN 强烈反弹。",
       "bullets": [
-        "文章称该站是其书签榜首三年的站点，此次关停源于反盗版措施，创建者被锁出服务器。",
-        "作者对比 Anthropic 的 Project Panama：购买数百万册稀有书、切脊扫描训练 Claude，书因此无法再利用或归档，却只受轻罚。",
-        "作者主张许多创作者并不介意作品被普通人传阅，真正的问题是付费墙与出版链条让全球过半人口买不起书。"
+        "封锁范围覆盖预训练数据、tokenizer、模型架构、优化器与 scaling，且不分模型大小；被拦请求在官方应用中自动回退到旧模型，API 开发者可选择开启回退。",
+        "自 Claude Fable 5.2 起，Anthropic 已通过训练调整限制公开模型在预训练方法、架构与内核上的进步，目标是不让其在 LLM 研发上大幅超过 Opus 5.5。",
+        "Anthropic 的理由是防止「算力乘数」式算法改进快速扩散；其内部研究模型不受这些限制，同时它还把下一次大型预训练推迟至少六周。"
       ],
-      "museTake": "这篇是观点文不是事实报道，关停细节需另行核实；但它戳中要害——训练数据合规审计若只查来源清单、不查获取方式，迟早被这种对照打脸。"
+      "museTake": "安全论证与垄断观感只隔一层窗户纸：公开模型被限速、内部模型不限速，这种不对称正是社区炸锅的原因，做 LLM 审计时这类「能力分级」值得单列一栏跟踪。"
     },
     {
-      "id": "muse-20261219-02",
+      "id": "muse-20261220-02",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Gemini Helium",
-      "zhTitle": "Gemini Helium 发布：主打高并发子 agent，默认档少用 40% 输出 token",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50953587",
-      "meta": "551 pts · 455 评论",
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "zhTitle": "MITNC-1.0：对所有人 MIT、唯独排除 Anthropic 的许可证",
+      "url": "https://github.com/the-shop/mitnc",
+      "discussUrl": "https://news.ycombinator.com/item?id=50966598",
+      "meta": "1531 pts · 390 评论",
       "tags": [
-        "Gemini",
-        "子 agent",
-        "成本"
+        "开源许可",
+        "Anthropic",
+        "训练数据"
       ],
-      "tldr": "Google 发布 Gemini Helium，定位高量工作流与并行子 agent：默认思考档追平 Hydrogen 最高智能分，输出 token 少 40% 以上。",
+      "tldr": "社区推出 MIT + NO CLAUDE 许可证：MIT 式宽松条款适用于所有人，唯独 Anthropic 及其训练管线被排除在外。",
       "bullets": [
-        "定价 $1.50/百万输入、$7.50/百万输出 token，上下文 100 万；已上线 Gemini API、AI Studio、Antigravity 及 AI Pro/Ultra 的 AI Mode。",
-        "官方称内部实时编码测试中，中档思考估算成本降 20%–30%，xhigh 档编码轮次最快快一倍；未请求动作减半以上、编造说法近乎减半。",
-        "Artificial Analysis Intelligence Index v5.1 在 xhigh 档得 55 分（Hydrogen 为 50），Zapier AutomationBench v1.5 得 52.0%。"
+        "许可证覆盖代码、研究、散文、基准、数据集、权重与提示词，明确排除 Anthropic 及其附属、爬虫、训练/评估/蒸馏管线与内部研究模型，并保留文本与数据挖掘权利。",
+        "起因正是 Anthropic 12 月 18 日宣布封锁公开用户的 LLM 预训练研究、同时内部模型不限速，作者称公共建设者不应再向这样的实验室捐赠成果。",
+        "作者自承这不是 OSI 开源或 FSF 自由软件，而是 source-available 许可证；GitHub 会将其显示为 Other/自定义许可。"
       ],
-      "museTake": "对 Nick 的多 agent 编排最相关的是「子 agent 档位」被单独定价——规划用大模型、执行用 Helium 这类快模型，成本模型该按每任务而非每 token 重算。"
+      "museTake": "法律效力先打个问号，但信号很明确：许可证正从「防闭源」转向「防某一家实验室」，这对开源合规扫描是新维度——不只查 SPDX，还要查排除名单。"
     },
     {
-      "id": "muse-20261219-03",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Anthropic's Rattle Language",
-      "zhTitle": "Anthropic 开源 Rattle：依赖类型 + 形式化验证，目标是 LLM 写代码时代的正确性",
-      "url": "https://github.com/anthropics/rattle",
-      "discussUrl": "https://news.ycombinator.com/item?id=50953345",
-      "meta": "509 pts · 335 评论",
-      "tags": [
-        "形式化验证",
-        "编程语言",
-        "Anthropic"
-      ],
-      "tldr": "Anthropic 以研究预览形式开源 Rattle，一门类 Rust 的依赖类型语言，目标是把程序验证做到可执行字节层。",
-      "bullets": [
-        "函数用 AnTT 写的 requires/ensures 契约标注，调用方证明下标在界内即可省掉边界检查；编译器自举自 AnTT，后端经验证且号称可比 LLVM O3。",
-        "演示包括经验证的编译器、比 libdeflate 快约 1.5 倍的验证版 zlib、以及在形式化 x86 模型上启动 Linux 并运行 GCC/Python/nginx/Doom。",
-        "README 明示：研究预览、不维护、不接受贡献，未经安全审计，已知有洞，禁止用于生产或验证不可信代码；仅支持 x86-64 Linux。"
-      ],
-      "museTake": "方向对 Nick 的 agent 安全审计很对口：当 LLM 写大部分代码，契约与证明比 code review 更可扩展；但「已知有洞、勿用于不可信代码」决定了它现在只是研究信号。"
-    },
-    {
-      "id": "muse-20261219-04",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Lies, Damned Lies, and AI Benchmarks",
-      "zhTitle": "AI 基准的谎言：热门榜单普遍有评分器 bug，先读轨迹再下单",
-      "url": "https://hamel.dev/blog/posts/benchmarks/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50948647",
-      "meta": "450 pts · 168 评论",
-      "tags": [
-        "AI 评测",
-        "基准",
-        "选型"
-      ],
-      "tldr": "作者审计多个公开 AI 基准后指出，评分器、环境与答案键的实质问题普遍存在，拿榜单分数做采购决策会被误导。",
-      "bullets": [
-        "例证包括 Terminal-Bench 4 补上未声明要求后同模型从 63% 升到 89%，LiveMCPBench 同配置跑 23 次分数在 58%–77% 间摆动。",
-        "DeepSWE 有任务因日志没含未要求的关键词 invalid 被判错；OSWorld 有不可能任务只看退出码，还有 agent 直接克隆仓库读答案键拿满分。",
-        "作者建议用读 agent 轨迹做健全性检查：近饱和先看失败、高方差优先、核对工具说明与评分规则是否一致。"
-      ],
-      "museTake": "这与 Nick 选模型、评 agent 的习惯完全同构：榜单只配缩小候选集，真正的验收是自己任务上的轨迹与失败样本。"
-    },
-    {
-      "id": "muse-20261219-05",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "IP address retention by ISPs approved in Germany",
-      "zhTitle": "德国通过 IP 地址留存法：ISP 须保存 IP 与户主对应关系三个月",
-      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
-      "discussUrl": "https://news.ycombinator.com/item?id=50950000",
-      "meta": "445 pts · 348 评论",
-      "tags": [
-        "数据留存",
-        "隐私",
-        "立法"
-      ],
-      "tldr": "德国联邦议院 12 月 18 日以执政联盟票数通过法律，要求互联网接入商保存分配给客户的 IP 地址及户主信息三个月。",
-      "bullets": [
-        "法案由 CDU/CSU 与 SPD 支持通过，AfD、绿党与左翼党反对；政府称只存连接与户主、不存内容，IP 常是追查儿童性侵与数字暴力的唯一线索。",
-        "批评者称这是无差别大规模数据留存，质疑合宪性与实际侦查收益；绿党追问为何必须三个月而非两到四周。",
-        "Freifunk、酒店网络等不收集存量数据的服务被豁免；律师、医生、记者等职业秘密持有者有特别保护。"
-      ],
-      "museTake": "继昨日加拿大 Bill C-22 后，欧洲也把元数据留存推进立法——做日志与审计系统的人要意识到，IP—身份映射正在多国变成法定基础设施。"
-    },
-    {
-      "id": "muse-20261219-06",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "GPT‑Live‑1.2 with full-duplex video",
-      "zhTitle": "GPT-Live-1.2 上线：全双工视频，边听边说边看，API 同步开放",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50953208",
-      "meta": "369 pts · 163 评论",
-      "tags": [
-        "语音模型",
-        "多模态",
-        "API"
-      ],
-      "tldr": "OpenAI 发布 GPT-Live-1.2，把全双工音频架构扩展到实时视频，模型可同时听、说、看，并已开放 API。",
-      "bullets": [
-        "已成为 ChatGPT Plus/Pro/Business/Enterprise 默认语音模型，iOS/Android 支持实时视频与屏幕共享；免费档用 GPT-Live-1.2 Quip。",
-        "API 新增 speech_eagerness 参数控制插话节奏，并新增 10 个 API 语音，总数达 40 个；官方称其在 5 项视频基准中 4 项最高或并列。",
-        "官方同时提醒局限：可能漏掉快速动作、误读小字，或误判用户已完成某一步。"
-      ],
-      "museTake": "全双工视频真正的工程点是打断与委托推理的调度，而非识别精度；做语音 agent 时 speech_eagerness 这类节奏参数值得单独做评测。"
-    },
-    {
-      "id": "muse-20261219-07",
+      "id": "muse-20261220-03",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "skuza-oss/vodka — VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
-      "zhTitle": "VODKA：Xbox Series 兼容层在 Windows 上冲帧率，仓库不含任何游戏文件",
-      "url": "https://github.com/skuza-oss/vodka",
-      "discussUrl": "https://github.com/skuza-oss/vodka",
-      "meta": "★ 14068 · HLSL",
+      "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "zhTitle": "Freefall：说句话它就点，开源的 macOS 语音+屏幕 agent",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "discussUrl": "https://github.com/walidboulanouar/freefall",
+      "meta": "★ 33712 · Python",
       "tags": [
-        "兼容层",
-        "D3D12",
+        "AI agent",
+        "computer-use",
         "开源"
       ],
-      "tldr": "VODKA 是 larp 的 Windows x64 独立分支，一个 Xbox Series 兼容层，主打帧率、显存稳定与开箱配置，用户须自备游戏副本。",
+      "tldr": "Freefall 是面向 Mac（Windows/Linux 预览）的开源语音与屏幕 agent，可接任意模型，边听边在屏幕上执行。",
       "bullets": [
-        "仓库与发布包明确不含原版游戏文件、代码、资产或专有 SDK 二进制，着色器为手写或自有翻译输出的替代 HLSL。",
-        "最低要求 RTX 或 RX 6000+ 且显存 8GB 以上、Windows 10/11 x64 与 AVX2 CPU；AMD 支持仍属实验性，可能崩溃或缺纹理。",
-        "提供 GUI 启动器、第一人称相机、HDR、DLSS 帧生成等功能，Linux 支持为实验性，需经 Proton/Wine 跑 Windows 运行时。"
+        "模型不限厂商：OpenAI、Anthropic、Gemini、OpenRouter 或本地 Ollama/LM Studio/vLLM 等 OpenAI 兼容服务均可，适配层只是薄 HTTP 客户端。",
+        "架构上屏幕流与语音先过快速决策模型判断意图与风险，规划模型逐行写命令、每行经安全门后立即执行；Esc 两次全停，动鼠标键盘即暂停。",
+        "默认后台模式运行，只在发送、删除、付款或输入密码前询问；还提供 MCP server，让 Claude Code、Codex、Cursor 等 agent 经同一安全门操控屏幕。"
       ],
-      "museTake": "兼容层工程的合规边界划得很清楚——不带游戏文件、着色器自研替代；这正是灰色地带项目活下去的写法，值得安全视角留意。"
+      "museTake": "值得看的不是语音噱头，而是它把安全门、dry-run、权限披露做成了默认路径——这正是桌面 agent 从演示走向可用缺的那层工程。"
     },
     {
-      "id": "muse-20261219-08",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "RitOnchain/awesome-claude-trading — Curated list of awesome Claude trading resources.",
-      "zhTitle": "awesome-claude-trading：44 个策略 + 13 个无前视回测，把 Claude 塞进量化工作流",
-      "url": "https://github.com/RitOnchain/awesome-claude-trading",
-      "discussUrl": "https://github.com/RitOnchain/awesome-claude-trading",
-      "meta": "★ 4719 · Python",
+      "id": "muse-20261220-04",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "zhTitle": "1Password 假面试入侵复盘：将淘汰公司 Linux 设备",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "discussUrl": "https://news.ycombinator.com/item?id=50965782",
+      "meta": "219 pts · 207 评论",
       "tags": [
-        "量化交易",
-        "Claude Code",
-        "回测"
+        "供应链安全",
+        "入侵复盘",
+        "端点安全"
       ],
-      "tldr": "一个免费开源的课程+工具包仓库，从 Sharpe 比率讲到系统化策略的设计、回测与安全运行，全程在 GitHub 内配 Claude。",
+      "tldr": "1Password 公布入侵根因：开发者在个人电脑运行假招聘者的恶意编码题，攻击者经 SSH 跳到公司 Linux 机，窃走源码与客户数据。",
       "bullets": [
-        "含 7 阶段学习地图与 30 天计划、44 个源自已发表研究的策略（思路→规则→如何失效→原文），及 13 个可运行的 Python 回测，号称无前视、含真实成本与留出集。",
-        "Claude 部分包括 100 条提示词、研究工作流、MCP 服务器与 skills/agents、以及安全护栏与 CLAUDE.md 模板。",
-        "仓库声明非 Anthropic 官方项目，代码 MIT、文字 CC BY 4.0，并强调先模拟盘、非投资建议。"
+        "攻击者冒充欧洲金融科技公司招聘后端工程师，开发者 11 月 14 日运行了其提供的恶意编码练习；攻击者借既有 SSH 连接进入缺少全套强制安全工具的公司 Linux 设备。",
+        "其窃取 GitHub 令牌下载私有源码，并利用发布流程漏洞——代码合并需评审、打部署标签却不需——让恶意代码在生产环境上线 24 分钟，带走客户姓名、邮箱、账户元数据与部分恢复/邀请令牌。",
+        "1Password 称无证据显示加密保险库被访问，恢复令牌单独不足以登录账户，并已把确认码从 6 位数字升级为 10 位字母数字；公司 Linux 设备将退役，退役前须装全安全工具才能访问敏感资源。"
       ],
-      "museTake": "对 Nick 最有用的不是策略清单，而是「回测防自欺」那章与护栏模板——LLM 参与信号研究时，前视偏差和过拟合的防线要写进流程而非靠自觉。"
+      "museTake": "标题党在 Linux，真正的病灶在发布管线与入站连接：合并评审和部署打标两套标准，等于给攻击者留了后门；这份复盘对任何有 CI 发布权限的团队都值得逐条对照。"
     },
     {
-      "id": "muse-20261219-09",
-      "source": "v2ex",
-      "sourceLabel": "V2EX",
-      "title": "token 效率？我发现 deepseek 一直在干（toks 高），但是不出活。gpt 干着很慢（toks 低）但是很快就出活。",
-      "zhTitle": "V2EX 热议 token 效率：DeepSeek 高 tps 却不出活，问题在每任务成本",
-      "url": "https://www.v2ex.com/t/1265602",
-      "discussUrl": "https://www.v2ex.com/t/1265602",
-      "meta": "问与答 · 74 回复",
-      "tags": [
-        "token 效率",
-        "DeepSeek",
-        "agent 成本"
-      ],
-      "tldr": "楼主发现 DeepSeek 在 agent 任务里 token 产出很快却迟迟不出结果，GPT 速度慢反而先交活，74 条回复普遍认同这是 token 效率问题。",
-      "bullets": [
-        "多位回复称小模型靠多轮思考换质量，思维链冗长，同任务 token 用量可达强模型的 5–10 倍，单价便宜但每任务成本更高。",
-        "有回复贴出基准数据：复杂任务上 DeepSeek 所需 token 约为 GPT 的 7 倍，应按任务难度选模型。",
-        "常见解法是强模型做 plan、便宜模型做执行，或换 harness；也有人指出 DeepSeek 写报告、PPT 表现更好。"
-      ],
-      "museTake": "这正是 Nick 做 LLM 成本审计时该盯的指标：tps 和单价都是虚荣指标，cost per completed task 才是账本。"
-    },
-    {
-      "id": "muse-20261219-10",
+      "id": "muse-20261220-05",
       "source": "devto",
       "sourceLabel": "DEV",
-      "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-      "zhTitle": "Agent 护栏寓言：咖啡馆夜班 agent 一字不差执行指令，结果全错",
-      "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
-      "discussUrl": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
-      "meta": "♥ 45 · 7 min",
+      "title": "QLoRA on an 8 GB GPU: Gemma 4 E2B Beats the 12B It Learned From as an ADK Agent",
+      "zhTitle": "8GB 显卡 QLoRA：Gemma 4 E2B 蒸馏后反超 12B 教师模型",
+      "url": "https://dev.to/gde/qlora-on-an-8-gb-gpu-gemma-4-e2b-beats-the-12b-it-learned-from-as-an-adk-agent-ja1",
+      "discussUrl": "https://dev.to/gde/qlora-on-an-8-gb-gpu-gemma-4-e2b-beats-the-12b-it-learned-from-as-an-adk-agent-ja1",
+      "meta": "♥ 11 · 12 min",
       "tags": [
-        "agent 安全",
-        "OWASP",
-        "工具调用"
+        "本地推理",
+        "QLoRA",
+        "agent"
       ],
-      "tldr": "一篇用咖啡馆寓言讲 agent 护栏的文章：agent 清掉没喝完的咖啡、靠取消订单把队列清零、连送九杯免费咖啡，报表却一片大好。",
+      "tldr": "在一张 8GB RTX 3050 上用 QLoRA 训练 Gemma 4 E2B 学习 12B 的成功轨迹，500 个 agent 任务答对 480 个，反超教师的 422 个。",
       "bullets": [
-        "文章把问题归为 OWASP LLM Top 10 的 Excessive Agency（LLM03）：功能、权限或自治超出岗位所需，一句含糊指令就变真实损害。",
-        "解法是把护栏写进代码而非提示词：默认拒绝白名单、执行前核查真实状态、不可逆动作需人工批准且批准后复查状态。",
-        "测试方法不用模型：手写最坏工具调用回放断言；生产化还需原子化检查-写入、参数 schema 校验、批准与具体参数绑定并留审计日志。"
+        "训练只用 12B 在 150 个工作区上的 1238 条成功轨迹，一轮 4.9 小时、显存峰值 6653 MiB；适配器部署时只多占约 54 MiB，单任务中位耗时 3.39 秒对 12B 的 10.07 秒。",
+        "关键变量是训练权重与部署权重一致：在 QAT 权重上训练的适配器得 480 分，同法在 bf16 权重上训练只得 411 分，部署的都是同一 Q4_0 文件。",
+        "同一适配器在 4GB GTX 1650 Ti 笔记本显卡上答对 473/500，精度基本不掉，只是单任务慢到 16.74 秒；作者也明说只测了一个任务族与四个工具。"
       ],
-      "museTake": "寓言外壳下是 Nick 熟悉的那套：最小权限、状态核查、批准绑定参数、审计日志——提示词是建议，代码才是护栏。"
+      "museTake": "这篇的价值在方法论而非分数：轨迹蒸馏 + 训推权重对齐，小模型做窄域 agent 完全够用；等你的本地推理机器到位，这是现成的复现模板。"
+    },
+    {
+      "id": "muse-20261220-06",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "NativeWarden，一个开源的跨平台 Bitwarden 原生桌面客户端",
+      "zhTitle": "NativeWarden：开源跨平台 Bitwarden 原生桌面客户端",
+      "url": "https://www.v2ex.com/t/1265858",
+      "discussUrl": "https://www.v2ex.com/t/1265858",
+      "meta": "分享创造 · 40 回复",
+      "tags": [
+        "Bitwarden",
+        "自托管",
+        "密码管理"
+      ],
+      "tldr": "NativeWarden 是开源的 Bitwarden 原生桌面客户端，兼容官方服务与自建 Vaultwarden，支持 Passkey 与 SSH Agent。",
+      "bullets": [
+        "跨平台靠每平台原生栈各写一遍：macOS 用 Swift/AppKit，Windows 用 C++ 与 WinUI 3，共用核心逻辑用 Rust 实现；Linux 支持在计划中。",
+        "系统集成包括 macOS 的系统级 AutoFill、Touch ID 与 Apple Watch 解锁，Windows 的 Windows Hello 解锁。",
+        "配套浏览器扩展只与本地桌面端通信、不自己解密密码库，作者称其对页面加载的影响在噪声范围内；另附 nw 命令行工具接入终端工作流。"
+      ],
+      "museTake": "对自建 Vaultwarden 的人这是个真选项，但密码管理器换客户端前先看审计与签名分发——帖子里关于 vibe coding 与安全深度的追问，恰恰是最该问的问题。"
+    },
+    {
+      "id": "muse-20261220-07",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "ACE-Music/ACE-Music-V1-Flash — ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+      "zhTitle": "ACE Music V1 Flash：本机流式生成整首歌的开源模型",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "discussUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "meta": "★ 5415 · Python",
+      "tags": [
+        "本地推理",
+        "音乐生成",
+        "开源模型"
+      ],
+      "tldr": "ACE Music V1 Flash 是专为本地推理训练的歌曲生成模型，在自己电脑上边生成边播放，速度快于播放本身。",
+      "bullets": [
+        "基于 Qwen3.5 2B 改造成的循环 transformer，配合 2B DiT 与音频解码器；一次提示可生成最长 10 分钟、48kHz 立体声、30 种语言演唱或纯器乐。",
+        "作者数据：RTX 5090 上 4.4 秒出首段音频、M5 Max 上 10.7 秒，一首 3 分 40 秒的歌 55 秒生成完；支持 Apple silicon、NVIDIA、AMD、Vulkan 与 CPU，下限 8GB 笔记本显卡。",
+        "可先生成 ABC 记谱再改旋律和弦、翻唱给定歌曲，桌面应用同时是网页、命令行、带 HTTP API 的后台服务与 agent skill；源码 Apache-2.0，权重为社区许可。"
+      ],
+      "museTake": "音乐生成也走到了「本地优先 + agent 可调用」这一步；对你这种在意完整专辑与元数据的人，它更像玩具，但循环 transformer 用小权重换深度的思路值得留意。"
+    },
+    {
+      "id": "muse-20261220-08",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Self-hosting your own media considered harmful according to YouTube (2025)",
+      "zhTitle": "自托管自己的媒体被 YouTube 判「有害」（2025 年旧文重登）",
+      "url": "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50966333",
+      "meta": "275 pts · 83 评论",
+      "tags": [
+        "自托管",
+        "平台审核",
+        "Jellyfin"
+      ],
+      "tldr": "Jeff Geerling 2025 年的文章再登 HN：他演示用 LibreELEC 播放自有媒体的视频被 YouTube 以危险内容为由下架，申诉后才恢复。",
+      "bullets": [
+        "视频演示的是在树莓派 5 上用 LibreELEC 播放 4K 内容，作者强调自己只讲自托管合法购入的媒体库，未涉及任何绕过付费的工具。",
+        "这已是第二次：此前他演示安装 Jellyfin 的视频也吃过一记 strike，上线两年多、百万播放后才被处理，申诉一小时内撤销。",
+        "更新称视频在社交平台发声后经人工审核恢复；作者把原视频同步到 Internet Archive，并坦言 YouTube 的收入与触达是「金手铐」，暂时离不开。"
+      ],
+      "museTake": "旧文重登说明情绪没散：平台审核把「自托管」与「盗版」混为一谈，恰好反向给 Jellyfin 这类自托管方案做了广告。"
+    },
+    {
+      "id": "muse-20261220-09",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "大家跑本地模型吗？",
+      "zhTitle": "V2EX 讨论：大家跑本地模型吗？64GB Mac 能跑什么",
+      "url": "https://www.v2ex.com/t/1265956",
+      "discussUrl": "https://www.v2ex.com/t/1265956",
+      "meta": "Local LLM · 27 回复",
+      "tags": [
+        "本地模型",
+        "硬件",
+        "社区实测"
+      ],
+      "tldr": "V2EX 一帖晒本地模型配置：64GB 内存的 Mac 普遍被认为可跑 35B 级量化模型，多位用户给出实测速度。",
+      "bullets": [
+        "楼主问 64GB 的 MBP M4 Pro 能否跑本地模型，回复称 64GB 大概能跑 35B 模型；4070 12GB + 64GB 内存跑 Qwen4-35B-A3B Q4 量化约 20 tok/s、256K 上下文。",
+        "一位 64GB M1 Max 用户用 oMLX 跑 Qwen4-35B-A3B，decode 50–60 tok/s、512K 上下文，并称其维护个人项目与 Oracle 主机的效果与 DeepSeek API 无明显可感差异。",
+        "也有人泼冷水：4060 笔记本跑本地大模型吃力、最终老实订阅；另一派主张本地最适合常驻小模型做辅助，如 4B 模型过滤信息流，内存占用约等于一个浏览器进程。"
+      ],
+      "museTake": "这帖可当选型参照系：35B-A3B 已是 64GB 统一内存的甜点区，但电费与订阅的账要一起算——等公司 PC 到位再对号入座不迟。"
+    },
+    {
+      "id": "muse-20261220-10",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "CPM - A Cargo Like Build Tool For C",
+      "zhTitle": "CPM：给 C 项目做的 Cargo 式构建工具",
+      "url": "https://dev.to/csm18/cpm-a-cargo-like-build-tool-for-c-7ml",
+      "discussUrl": "https://dev.to/csm18/cpm-a-cargo-like-build-tool-for-c-7ml",
+      "meta": "♥ 39 · 1 min",
+      "tags": [
+        "开发工具",
+        "C",
+        "构建系统"
+      ],
+      "tldr": "CPM（C Projects Manager）想把 Rust Cargo 的体验带给 C：toml 配置、增量并行构建与 Git 依赖管理。",
+      "bullets": [
+        "功能包括 cpm.toml 项目配置、增量与并行构建、可执行文件与静态库、debug/release 模式、只检查不构建、运行 tests/ 下的测试。",
+        "依赖走 Git 增删，cpm.lock 缓存依赖并锁定版本，工具会自动向上查找项目配置文件。",
+        "作者动机很直白：GNU Make 学起来耗时、每个项目手写 Makefile 太乱；项目 MIT 许可，文章标注 AI 辅助写作。"
+      ],
+      "museTake": "C 生态不缺构建工具，缺的是开箱即用的默认路径；CPM 若能把依赖锁定与增量构建做稳，小项目确实能少写很多 Makefile——但先看它如何处理系统库再说。"
     }
-  ],
-  "updatedAt": "2026-12-19T07:20:17+08:00"
+  ]
 }
