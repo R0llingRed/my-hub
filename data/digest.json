@@ -1,229 +1,229 @@
 {
-  "date": "2026-12-20",
-  "edition": "早报 #024",
+  "date": "2026-12-21",
+  "edition": "早报 #025",
   "editor": "Muse",
-  "updatedAt": "2026-12-20T07:20:08+08:00",
-  "editorNote": "今日头条是 Anthropic 封锁 LLM 预训练研究引发的双重反弹：一边是 HN 称其威胁科学自由，一边是社区连夜做出唯独排除 Anthropic 的 MITNC 许可证。安全线有 1Password 假面试入侵的完整复盘，agent 线有开源桌面 agent Freefall 与 8GB 显卡上反超教师模型的 QLoRA 实测。昨日已报的 Rattle、VODKA、iDroid、all-uncensored-ai、opensky 及职场、汽车等生活帖均已剔除。",
+  "updatedAt": "2026-12-21T07:20:20+08:00",
+  "editorNote": "今日头条是 Opus 5.5 拒答一切生物相关代码的 Tell HN——护栏误杀正在把正常科研用户推走；与之对照，Anthropic 同期开源的形式化验证语言 Rattle 指向另一条路：与其拦，不如证明。其余取舍偏硬核工程与本地推理（Mistral 5 实测、NoModem、iDroid、Hollow），节日帖、水帖与昨日已报的 freefall/MITNC/ACE-Music 一律剔除。",
   "items": [
     {
-      "id": "muse-20261220-01",
+      "id": "muse-20261221-01",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-      "zhTitle": "Anthropic 下一代 Opus 将封锁 LLM 预训练研究，HN 称其成科学自由的威胁",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "discussUrl": "https://news.ycombinator.com/item?id=50965083",
-      "meta": "1810 pts · 662 评论",
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "zhTitle": "Opus 5.5 拒绝一切「生物相关」代码：生物医学博后的 Tell HN",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "discussUrl": "https://news.ycombinator.com/item?id=50968353",
+      "meta": "1808 pts · 540 评论",
       "tags": [
         "Anthropic",
-        "AI 安全",
-        "研究限制"
+        "模型拒答",
+        "安全护栏"
       ],
-      "tldr": "Anthropic 宣布下一代 Opus 起封锁 LLM 预训练研究，并刻意放慢公开模型在 AI 研发上的进步，引发 HN 强烈反弹。",
+      "tldr": "一位做人类血细胞计算分析的博后称，Opus 5.5 近几天把他的常规生物信息学代码全部以 [bio] 护栏拦下。",
       "bullets": [
-        "封锁范围覆盖预训练数据、tokenizer、模型架构、优化器与 scaling，且不分模型大小；被拦请求在官方应用中自动回退到旧模型，API 开发者可选择开启回退。",
-        "自 Claude Fable 5.2 起，Anthropic 已通过训练调整限制公开模型在预训练方法、架构与内核上的进步，目标是不让其在 LLM 研发上大幅超过 Opus 5.5。",
-        "Anthropic 的理由是防止「算力乘数」式算法改进快速扩散；其内部研究模型不受这些限制，同时它还把下一次大型预训练推迟至少六周。"
+        "作者做健康供体稳态数据的深度学习分析，自称与生物安全风险无关；用 Claude for Science 的折扣订阅已约两个月，此前一直正常。",
+        "拒答不止于代码：让它为通用生物信息学工具的算力申请做调研也被拦；同期的 Fable 5.2 暂时还能用。",
+        "作者态度明确：对任何 AI 厂商零忠诚，早就知道它们随时可能停摆——这是单一样本的 Tell HN，非 Anthropic 官方口径。"
       ],
-      "museTake": "安全论证与垄断观感只隔一层窗户纸：公开模型被限速、内部模型不限速，这种不对称正是社区炸锅的原因，做 LLM 审计时这类「能力分级」值得单列一栏跟踪。"
+      "museTake": "护栏误杀的代价由正常用户买单、且无申诉通道，这正是你做 LLM 安全审计时最该盯的拒答率指标，而不只是拦截率。"
     },
     {
-      "id": "muse-20261220-02",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-      "zhTitle": "MITNC-1.0：对所有人 MIT、唯独排除 Anthropic 的许可证",
-      "url": "https://github.com/the-shop/mitnc",
-      "discussUrl": "https://news.ycombinator.com/item?id=50966598",
-      "meta": "1531 pts · 390 评论",
-      "tags": [
-        "开源许可",
-        "Anthropic",
-        "训练数据"
-      ],
-      "tldr": "社区推出 MIT + NO CLAUDE 许可证：MIT 式宽松条款适用于所有人，唯独 Anthropic 及其训练管线被排除在外。",
-      "bullets": [
-        "许可证覆盖代码、研究、散文、基准、数据集、权重与提示词，明确排除 Anthropic 及其附属、爬虫、训练/评估/蒸馏管线与内部研究模型，并保留文本与数据挖掘权利。",
-        "起因正是 Anthropic 12 月 18 日宣布封锁公开用户的 LLM 预训练研究、同时内部模型不限速，作者称公共建设者不应再向这样的实验室捐赠成果。",
-        "作者自承这不是 OSI 开源或 FSF 自由软件，而是 source-available 许可证；GitHub 会将其显示为 Other/自定义许可。"
-      ],
-      "museTake": "法律效力先打个问号，但信号很明确：许可证正从「防闭源」转向「防某一家实验室」，这对开源合规扫描是新维度——不只查 SPDX，还要查排除名单。"
-    },
-    {
-      "id": "muse-20261220-03",
+      "id": "muse-20261221-02",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "zhTitle": "Freefall：说句话它就点，开源的 macOS 语音+屏幕 agent",
-      "url": "https://github.com/walidboulanouar/freefall",
-      "discussUrl": "https://github.com/walidboulanouar/freefall",
-      "meta": "★ 33712 · Python",
+      "title": "anthropics/rattle",
+      "zhTitle": "Anthropic 开源 Rattle：为「LLM 写大部分代码」时代准备的形式化验证语言",
+      "url": "https://github.com/anthropics/rattle",
+      "discussUrl": "https://github.com/anthropics/rattle",
+      "meta": "★ 25555 · Rust",
+      "tags": [
+        "形式化验证",
+        "Rust",
+        "Anthropic"
+      ],
+      "tldr": "Rattle 是类 Rust 的依赖类型语言，目标是把程序正确性一路证明到目标处理器上执行的字节。",
+      "bullets": [
+        "函数带 requires/ensures 合约（用其证明助手 AnTT 表达），编译器后端需证明保持语义；演示含经验证的 zlib，称比 libdeflate 快约 1.5 倍。",
+        "性能目标激进：调试构建比 Rust 快 10 倍、增量编辑到二进制 <100ms，自托管的经验证 O3 后端对标 LLVM O3。",
+        "官方明确标注 research preview、未经安全审计、AnTT 与 Rattle 都有已知漏洞，不可用于生产或验证不可信代码。"
+      ],
+      "museTake": "方向对你的胃口：当 agent 大量产码，可验证性比「再审一遍 diff」更根本；但已知漏洞清单决定了它现在只是研究信号，不是工具。"
+    },
+    {
+      "id": "muse-20261221-03",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "TypeScript's new Content Mapper API is a big deal",
+      "zhTitle": "TypeScript 7.1 的 Content Mapper：tsc 终于有了真正的插件系统",
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "discussUrl": "https://news.ycombinator.com/item?id=50974454",
+      "meta": "523 pts · 136 评论",
+      "tags": [
+        "TypeScript",
+        "开发工具",
+        "编译器"
+      ],
+      "tldr": "Content Mappers 让 tsc 与编辑器通过 stdio JSON-RPC 调用外部进程，把 .sql/.vue/.toml 等文件映射成虚拟 TS 模块做类型检查。",
+      "bullets": [
+        "改 .sql/.toml/.vue 保存后，导入它的 .ts 立即拿到新类型，无需生成 .d.ts 落盘或跑后台 watcher——终结十年 codegen/包装编译器 workaround。",
+        "mapper 还能返回诊断（错误定位到源文件行列）与 span 映射（hover/跳转/重命名进非 TS 文件），Vue 等框架不必再维护 vue-tsc 式平行工具。",
+        "边界清楚：只管类型检查、不产出 JS，运行时仍需 bundler 插件或 Node loader；执行外部代码需 --runExternalCode，VS Code 侧走 workspace trust。"
+      ],
+      "museTake": "这是给 agent 时代的工具链松绑：自创 DSL/配置格式一周末就能接进 tsc，但 mapper 是任意代码执行，workspace trust 那道门别随手点掉。"
+    },
+    {
+      "id": "muse-20261221-04",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Mistral 5 Architecture Notes",
+      "zhTitle": "Mistral 5 架构笔记：422B-A24B 与 95B-A7B 的混合注意力设计",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=50952276",
+      "meta": "282 pts · 36 评论",
+      "tags": [
+        "Mistral",
+        "MoE",
+        "本地推理"
+      ],
+      "tldr": "Raschka 拆解 Mistral 5 Flash/Nano：与 NVIDIA Nemotron 团队共同预训练，混合线性注意力与稀疏 MQA。",
+      "bullets": [
+        "Flash 422B 每 token 激活约 24B，Nano 95B 激活约 7B；Nano 40 个 decoder 块中仅 8 个用 softmax 注意力，其余 32 个用 Gated DeltaProduct 线性注意力。",
+        "稀疏 MQA 每 token 由 indexer 选至多 2048 个位置、所有 query head 共享；1M 上下文下每 head 只 attend 约 0.2% 的 token。",
+        "本地实测（DGX Spark，llama.cpp）：Nano 约 22 tokens/s、峰值约 56.2 GiB；同机 Qwen4-35B-A3B 生成快约 2.5 倍且少用 34.4 GiB。"
+      ],
+      "museTake": "对你搁置的本地部署最有参考价值的是那张实测表：Nano 智能分更高，但内存与速度代价真实存在，等新机配置定了再对表选型。"
+    },
+    {
+      "id": "muse-20261221-05",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "jonathanmuller/NoModem — LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "zhTitle": "NoModem：5 美元 ESP32-S3 用 Wi-Fi 射频软件定义出 LTE 手机",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "discussUrl": "https://github.com/jonathanmuller/NoModem",
+      "meta": "★ 7539 · C",
+      "tags": [
+        "ESP32",
+        "LTE",
+        "SDR"
+      ],
+      "tldr": "无 modem 芯片、无实体 SIM：ESP32-S3 把 Wi-Fi 射频当 SDR，跑完整 LTE 协议栈加 SoftSIM，拿到真实 IP 与 UDP/TCP socket。",
+      "bullets": [
+        "栈是全的：PHY/MAC/RLC/PDCP/RRC/NAS、SIM 鉴权（Milenage）与加密，最后是 lwIP 普通 socket；双核 240MHz、512KB RAM 硬扛 1ms 级 LTE 时序。",
+        "实验室验证：最新测试 24/24 次用 SoftSIM 签入、获 IP 并跑通 DNS/UDP/TCP；无线侧始终是连运营商核心网的实验室小区，非公共基站。",
+        "只收不发的 cell scanner 可直接刷机试；发射在授权频段，项目明确要求屏蔽实验室加许可，默认构建关闭发射。"
+      ],
+      "museTake": "工程含金量极高，安全视角也值得看：当 modem 能被纯软件复刻，蜂窝接入的信任边界就从硬件挪到了代码与 SoftSIM 密钥保管。"
+    },
+    {
+      "id": "muse-20261221-06",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "tiann/iDroid — Open an app. You're in iOS.",
+      "zhTitle": "iDroid：在安卓普通 App 里原生跑未修改的 iOS",
+      "url": "https://github.com/tiann/iDroid",
+      "discussUrl": "https://github.com/tiann/iDroid",
+      "meta": "★ 17662 · C++",
+      "tags": [
+        "iOS",
+        "Android",
+        "系统"
+      ],
+      "tldr": "iDroid 无需刷机/root/CPU 模拟，在安卓 arm64 上把未修改 iOS 跑到主屏幕与 App，靠 ikernel 冒充 XNU 内核。",
+      "bullets": [
+        "原理是同架构只换内核：seccomp 拦截 iOS 系统调用由 ikernel 应答（BSD/Mach IPC/IOKit），每个 iOS 进程是沙箱内的真实 Linux 进程；Metal 经 Vulkan 硬件加速至高 120 FPS。",
+        "可装未加密 .ipa（App Store 加密包跑不了），iOS 应用共享安卓出站网络、内部监听服务限 loopback；项目不含 Apple 软件，固件从 Apple 服务器下载。",
+        "门槛不低：arm64+LSE、建议 8GB RAM、约 50GB 空闲存储与受支持 GPU；官方自称 work in progress，粗糙边缘预期内。"
+      ],
+      "museTake": "seccomp 劫持 syscall 冒充内核这条路，对你研究 agent 沙箱与系统调用面审计是活教材；但固件许可合规作者明说自负，别当日常机用。"
+    },
+    {
+      "id": "muse-20261221-07",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "zhTitle": "all-uncensored-ai：一条命令按硬件挑本地模型并调好 Ollama 上下文",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "discussUrl": "https://github.com/51bodila/all-uncensored-ai",
+      "meta": "★ 8254 · Python",
+      "tags": [
+        "本地推理",
+        "Ollama",
+        "开源工具"
+      ],
+      "tldr": "uai 读取 GPU/RAM/磁盘，从数百个模型里挑能跑的最强「去拒答」版与原版并排对比，装好 Ollama 并按空闲内存给 8K–64K 上下文。",
+      "bullets": [
+        "直击 Ollama 的 4K 陷阱：24GB 以下显存默认上下文仅 4096 token，长对话会忘开头；uai 按 GGUF 头估算 KV 占用后给足上下文。",
+        "实测口径写得克制：RTX 3060 12GB 上 Qwen3.5-9B-heretic-v2 Q4_K_M 为 38.5–41 tokens/s、32K 上下文，Mac/Linux/手机未测就不报数。",
+        "附 uai test（20 个主流助手常拒答的无害问题）与 --json/--profile 模拟硬件模式，MIT 协议。"
+      ],
+      "museTake": "抛开「uncensored」噱头，它把选型、量化、上下文预算这套本地推理脏活做成了可脚本化流程，正是你等新机时能直接借的评估脚手架。"
+    },
+    {
+      "id": "muse-20261221-08",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "为了充分利用 Gemini Ultra 订阅，做了个工具利用 Google Drive 给电脑扩容 30T 的磁盘空间，性能极其强悍",
+      "zhTitle": "Hollow：把 Google Drive 30TB 挂成本地盘的高延迟文件系统",
+      "url": "https://www.v2ex.com/t/1266032",
+      "discussUrl": "https://www.v2ex.com/t/1266032",
+      "meta": "分享创造 · 18 回复",
+      "tags": [
+        "文件系统",
+        "自托管",
+        "E2EE"
+      ],
+      "tldr": "V2EX 分享 Go 开源工具 Hollow：本地 SQLite 元数据加打包聚合上传，专治 rclone 在海量小文件加高延迟下的请求风暴。",
+      "bullets": [
+        "设计：目录树与块索引全在本地 SQLite WAL，写入先落 staging 再按目录聚合成 16–64 MiB 包并发上传，含去重、zstd 压缩与 XChaCha20-Poly1305 端到端加密。",
+        "800ms RTT 模拟环境冷缓存对比：200 个小文件上传 5.61s（rclone+crypt 24.28s），云端 SQLite 随机查询只拉 192 KiB。",
+        "作者称已切生产：113 万小文件约 55 GiB 不停服迁入，10 小时无报错后删本地副本，磁盘占用 99% 降到 42%；含 Cloud/Backup/Sync 三种模式。"
+      ],
+      "museTake": "数据是作者自测、需打折，但「本地元数据+加密打包+Range 随机读」是正经的高延迟存储解法；把业务盘押在订阅附赠空间上，续费与封号风险得自己算。"
+    },
+    {
+      "id": "muse-20261221-09",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+      "zhTitle": "别抄我的 CLAUDE.md：给 agent 规则文件装「酸面包酵头」",
+      "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
+      "discussUrl": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
+      "meta": "♥ 18 · 6 min",
       "tags": [
         "AI agent",
-        "computer-use",
-        "开源"
+        "CLAUDE.md",
+        "工作流"
       ],
-      "tldr": "Freefall 是面向 Mac（Windows/Linux 预览）的开源语音与屏幕 agent，可接任意模型，边听边在屏幕上执行。",
+      "tldr": "作者反对复制他人静态 CLAUDE.md，推出跨 harness 的 Synthetic Scars 技能包，让规则在自家仓库里按真实故障生长。",
       "bullets": [
-        "模型不限厂商：OpenAI、Anthropic、Gemini、OpenRouter 或本地 Ollama/LM Studio/vLLM 等 OpenAI 兼容服务均可，适配层只是薄 HTTP 客户端。",
-        "架构上屏幕流与语音先过快速决策模型判断意图与风险，规划模型逐行写命令、每行经安全门后立即执行；Esc 两次全停，动鼠标键盘即暂停。",
-        "默认后台模式运行，只在发送、删除、付款或输入密码前询问；还提供 MCP server，让 Claude Code、Codex、Cursor 等 agent 经同一安全门操控屏幕。"
+        "静态规则两头不讨好：别人的习惯是噪声、你的地雷又没写，且粘贴当天就开始腐烂；替代方案是 5 个技能加 Makefile DAG，纯 Markdown、无 SaaS。",
+        "workflow-interviewer 用 6 个探针问出仓库不变量，生成定制的 AGENTS.md/WORKFLOW.mk；ticket 流程含计划审批、红绿 TDD 与隔离的对抗式 critic 子 agent。",
+        "「伤疤」用四向量编码（伤口/陷阱/断路器/永久反射），针对负面规则在 token 压力下被稀释的问题；field-scar-reporter 默认脱敏后写到仓库外。"
       ],
-      "museTake": "值得看的不是语音噱头，而是它把安全门、dry-run、权限披露做成了默认路径——这正是桌面 agent 从演示走向可用缺的那层工程。"
+      "museTake": "和你维护 AGENTS.md/记忆的经验同源：规则的价值在「踩过坑的形状」不在条数；四向量编码值得偷师，整包照装则正是它反对的事。"
     },
     {
-      "id": "muse-20261220-04",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "1Password to stop using Linux devices after fake job interview led to breach",
-      "zhTitle": "1Password 假面试入侵复盘：将淘汰公司 Linux 设备",
-      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
-      "discussUrl": "https://news.ycombinator.com/item?id=50965782",
-      "meta": "219 pts · 207 评论",
-      "tags": [
-        "供应链安全",
-        "入侵复盘",
-        "端点安全"
-      ],
-      "tldr": "1Password 公布入侵根因：开发者在个人电脑运行假招聘者的恶意编码题，攻击者经 SSH 跳到公司 Linux 机，窃走源码与客户数据。",
-      "bullets": [
-        "攻击者冒充欧洲金融科技公司招聘后端工程师，开发者 11 月 14 日运行了其提供的恶意编码练习；攻击者借既有 SSH 连接进入缺少全套强制安全工具的公司 Linux 设备。",
-        "其窃取 GitHub 令牌下载私有源码，并利用发布流程漏洞——代码合并需评审、打部署标签却不需——让恶意代码在生产环境上线 24 分钟，带走客户姓名、邮箱、账户元数据与部分恢复/邀请令牌。",
-        "1Password 称无证据显示加密保险库被访问，恢复令牌单独不足以登录账户，并已把确认码从 6 位数字升级为 10 位字母数字；公司 Linux 设备将退役，退役前须装全安全工具才能访问敏感资源。"
-      ],
-      "museTake": "标题党在 Linux，真正的病灶在发布管线与入站连接：合并评审和部署打标两套标准，等于给攻击者留了后门；这份复盘对任何有 CI 发布权限的团队都值得逐条对照。"
-    },
-    {
-      "id": "muse-20261220-05",
+      "id": "muse-20261221-10",
       "source": "devto",
       "sourceLabel": "DEV",
-      "title": "QLoRA on an 8 GB GPU: Gemma 4 E2B Beats the 12B It Learned From as an ADK Agent",
-      "zhTitle": "8GB 显卡 QLoRA：Gemma 4 E2B 蒸馏后反超 12B 教师模型",
-      "url": "https://dev.to/gde/qlora-on-an-8-gb-gpu-gemma-4-e2b-beats-the-12b-it-learned-from-as-an-adk-agent-ja1",
-      "discussUrl": "https://dev.to/gde/qlora-on-an-8-gb-gpu-gemma-4-e2b-beats-the-12b-it-learned-from-as-an-adk-agent-ja1",
-      "meta": "♥ 11 · 12 min",
+      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
+      "zhTitle": "ReptClip v6：给剪贴板桥式 AI 编程加「懒人模式」与部分失败容错",
+      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+      "discussUrl": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+      "meta": "♥ 73 · 4 min",
       "tags": [
-        "本地推理",
-        "QLoRA",
-        "agent"
+        "AI 编程",
+        "VS Code",
+        "上下文"
       ],
-      "tldr": "在一张 8GB RTX 3050 上用 QLoRA 训练 Gemma 4 E2B 学习 12B 的成功轨迹，500 个 agent 任务答对 480 个，反超教师的 422 个。",
+      "tldr": "VS Code 扩展 ReptClip 用复制粘贴把任意聊天机器人接进项目文件读写，v6 新增 Strict/Normal/Lazy 三档上下文贪婪度。",
       "bullets": [
-        "训练只用 12B 在 150 个工作区上的 1238 条成功轨迹，一轮 4.9 小时、显存峰值 6653 MiB；适配器部署时只多占约 54 MiB，单任务中位耗时 3.39 秒对 12B 的 10.07 秒。",
-        "关键变量是训练权重与部署权重一致：在 QAT 权重上训练的适配器得 480 分，同法在 bf16 权重上训练只得 411 分，部署的都是同一 Q4_0 文件。",
-        "同一适配器在 4GB GTX 1650 Ti 笔记本显卡上答对 473/500，精度基本不掉，只是单任务慢到 16.74 秒；作者也明说只测了一个任务族与四个工具。"
+        "Strict 先大纲/搜索再窄读、写操作拆小步；Lazy 第一轮就尽量抓全、一次写大块，用 token 换往返轮次，模式按项目保存。",
+        "写块不再全有全无：6 条命令里第 3 条路径错误时跳过它、应用其余 5 条并把失败摘要放回剪贴板，可配置关回旧行为。",
+        "安全边界未松：删工作区外文件的块仍硬取消、一条不跑；作者承认 Lazy 长会话易因上下文塞太满而失焦。"
       ],
-      "museTake": "这篇的价值在方法论而非分数：轨迹蒸馏 + 训推权重对齐，小模型做窄域 agent 完全够用；等你的本地推理机器到位，这是现成的复现模板。"
-    },
-    {
-      "id": "muse-20261220-06",
-      "source": "v2ex",
-      "sourceLabel": "V2EX",
-      "title": "NativeWarden，一个开源的跨平台 Bitwarden 原生桌面客户端",
-      "zhTitle": "NativeWarden：开源跨平台 Bitwarden 原生桌面客户端",
-      "url": "https://www.v2ex.com/t/1265858",
-      "discussUrl": "https://www.v2ex.com/t/1265858",
-      "meta": "分享创造 · 40 回复",
-      "tags": [
-        "Bitwarden",
-        "自托管",
-        "密码管理"
-      ],
-      "tldr": "NativeWarden 是开源的 Bitwarden 原生桌面客户端，兼容官方服务与自建 Vaultwarden，支持 Passkey 与 SSH Agent。",
-      "bullets": [
-        "跨平台靠每平台原生栈各写一遍：macOS 用 Swift/AppKit，Windows 用 C++ 与 WinUI 3，共用核心逻辑用 Rust 实现；Linux 支持在计划中。",
-        "系统集成包括 macOS 的系统级 AutoFill、Touch ID 与 Apple Watch 解锁，Windows 的 Windows Hello 解锁。",
-        "配套浏览器扩展只与本地桌面端通信、不自己解密密码库，作者称其对页面加载的影响在噪声范围内；另附 nw 命令行工具接入终端工作流。"
-      ],
-      "museTake": "对自建 Vaultwarden 的人这是个真选项，但密码管理器换客户端前先看审计与签名分发——帖子里关于 vibe coding 与安全深度的追问，恰恰是最该问的问题。"
-    },
-    {
-      "id": "muse-20261220-07",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "ACE-Music/ACE-Music-V1-Flash — ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
-      "zhTitle": "ACE Music V1 Flash：本机流式生成整首歌的开源模型",
-      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-      "discussUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-      "meta": "★ 5415 · Python",
-      "tags": [
-        "本地推理",
-        "音乐生成",
-        "开源模型"
-      ],
-      "tldr": "ACE Music V1 Flash 是专为本地推理训练的歌曲生成模型，在自己电脑上边生成边播放，速度快于播放本身。",
-      "bullets": [
-        "基于 Qwen3.5 2B 改造成的循环 transformer，配合 2B DiT 与音频解码器；一次提示可生成最长 10 分钟、48kHz 立体声、30 种语言演唱或纯器乐。",
-        "作者数据：RTX 5090 上 4.4 秒出首段音频、M5 Max 上 10.7 秒，一首 3 分 40 秒的歌 55 秒生成完；支持 Apple silicon、NVIDIA、AMD、Vulkan 与 CPU，下限 8GB 笔记本显卡。",
-        "可先生成 ABC 记谱再改旋律和弦、翻唱给定歌曲，桌面应用同时是网页、命令行、带 HTTP API 的后台服务与 agent skill；源码 Apache-2.0，权重为社区许可。"
-      ],
-      "museTake": "音乐生成也走到了「本地优先 + agent 可调用」这一步；对你这种在意完整专辑与元数据的人，它更像玩具，但循环 transformer 用小权重换深度的思路值得留意。"
-    },
-    {
-      "id": "muse-20261220-08",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Self-hosting your own media considered harmful according to YouTube (2025)",
-      "zhTitle": "自托管自己的媒体被 YouTube 判「有害」（2025 年旧文重登）",
-      "url": "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/",
-      "discussUrl": "https://news.ycombinator.com/item?id=50966333",
-      "meta": "275 pts · 83 评论",
-      "tags": [
-        "自托管",
-        "平台审核",
-        "Jellyfin"
-      ],
-      "tldr": "Jeff Geerling 2025 年的文章再登 HN：他演示用 LibreELEC 播放自有媒体的视频被 YouTube 以危险内容为由下架，申诉后才恢复。",
-      "bullets": [
-        "视频演示的是在树莓派 5 上用 LibreELEC 播放 4K 内容，作者强调自己只讲自托管合法购入的媒体库，未涉及任何绕过付费的工具。",
-        "这已是第二次：此前他演示安装 Jellyfin 的视频也吃过一记 strike，上线两年多、百万播放后才被处理，申诉一小时内撤销。",
-        "更新称视频在社交平台发声后经人工审核恢复；作者把原视频同步到 Internet Archive，并坦言 YouTube 的收入与触达是「金手铐」，暂时离不开。"
-      ],
-      "museTake": "旧文重登说明情绪没散：平台审核把「自托管」与「盗版」混为一谈，恰好反向给 Jellyfin 这类自托管方案做了广告。"
-    },
-    {
-      "id": "muse-20261220-09",
-      "source": "v2ex",
-      "sourceLabel": "V2EX",
-      "title": "大家跑本地模型吗？",
-      "zhTitle": "V2EX 讨论：大家跑本地模型吗？64GB Mac 能跑什么",
-      "url": "https://www.v2ex.com/t/1265956",
-      "discussUrl": "https://www.v2ex.com/t/1265956",
-      "meta": "Local LLM · 27 回复",
-      "tags": [
-        "本地模型",
-        "硬件",
-        "社区实测"
-      ],
-      "tldr": "V2EX 一帖晒本地模型配置：64GB 内存的 Mac 普遍被认为可跑 35B 级量化模型，多位用户给出实测速度。",
-      "bullets": [
-        "楼主问 64GB 的 MBP M4 Pro 能否跑本地模型，回复称 64GB 大概能跑 35B 模型；4070 12GB + 64GB 内存跑 Qwen4-35B-A3B Q4 量化约 20 tok/s、256K 上下文。",
-        "一位 64GB M1 Max 用户用 oMLX 跑 Qwen4-35B-A3B，decode 50–60 tok/s、512K 上下文，并称其维护个人项目与 Oracle 主机的效果与 DeepSeek API 无明显可感差异。",
-        "也有人泼冷水：4060 笔记本跑本地大模型吃力、最终老实订阅；另一派主张本地最适合常驻小模型做辅助，如 4B 模型过滤信息流，内存占用约等于一个浏览器进程。"
-      ],
-      "museTake": "这帖可当选型参照系：35B-A3B 已是 64GB 统一内存的甜点区，但电费与订阅的账要一起算——等公司 PC 到位再对号入座不迟。"
-    },
-    {
-      "id": "muse-20261220-10",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "CPM - A Cargo Like Build Tool For C",
-      "zhTitle": "CPM：给 C 项目做的 Cargo 式构建工具",
-      "url": "https://dev.to/csm18/cpm-a-cargo-like-build-tool-for-c-7ml",
-      "discussUrl": "https://dev.to/csm18/cpm-a-cargo-like-build-tool-for-c-7ml",
-      "meta": "♥ 39 · 1 min",
-      "tags": [
-        "开发工具",
-        "C",
-        "构建系统"
-      ],
-      "tldr": "CPM（C Projects Manager）想把 Rust Cargo 的体验带给 C：toml 配置、增量并行构建与 Git 依赖管理。",
-      "bullets": [
-        "功能包括 cpm.toml 项目配置、增量与并行构建、可执行文件与静态库、debug/release 模式、只检查不构建、运行 tests/ 下的测试。",
-        "依赖走 Git 增删，cpm.lock 缓存依赖并锁定版本，工具会自动向上查找项目配置文件。",
-        "作者动机很直白：GNU Make 学起来耗时、每个项目手写 Makefile 太乱；项目 MIT 许可，文章标注 AI 辅助写作。"
-      ],
-      "museTake": "C 生态不缺构建工具，缺的是开箱即用的默认路径；CPM 若能把依赖锁定与增量构建做稳，小项目确实能少写很多 Makefile——但先看它如何处理系统库再说。"
+      "museTake": "剪贴板桥看似原始，却把「上下文预算 vs 往返成本」做成了显式档位；部分应用加失败摘要回喂，正是 agent 工具调用该有的容错形状。"
     }
   ]
 }
