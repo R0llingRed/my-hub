@@ -3653,5 +3653,334 @@
       }
     ],
     "appleMusicUrl": "https://music.apple.com/cn/album/station-to-station-2016-remaster/1195104858"
+  },
+  {
+    "id": "loaded",
+    "title": "Loaded",
+    "artist": "The Velvet Underground",
+    "year": 1970,
+    "genre": "Rock",
+    "accentColor": "#dc2626",
+    "itunesQuery": "The Velvet Underground Loaded",
+    "review": "Lou Reed 离队前最明亮的一张：少了噪音墙，多了钩子。《Sweet Jane》《Rock & Roll》把地下丝绒写进主流摇滚的 DNA。适合白天大声放，听先锋如何写成流行歌。",
+    "tracks": [
+      {
+        "title": "Who Loves the Sun",
+        "duration": "2:47"
+      },
+      {
+        "title": "Sweet Jane",
+        "duration": "3:18"
+      },
+      {
+        "title": "Rock & Roll",
+        "duration": "4:40"
+      },
+      {
+        "title": "Cool It Down",
+        "duration": "3:04"
+      },
+      {
+        "title": "New Age",
+        "duration": "4:40"
+      },
+      {
+        "title": "Head Held High",
+        "duration": "2:58"
+      },
+      {
+        "title": "Lonesome Cowboy Bill",
+        "duration": "2:44"
+      },
+      {
+        "title": "I Found a Reason",
+        "duration": "4:16"
+      },
+      {
+        "title": "Train Round the Bend",
+        "duration": "3:21"
+      },
+      {
+        "title": "Oh! Sweet Nuthin’",
+        "duration": "7:23"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Velvet Underground & Nico",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "从噪音先锋转向歌曲本身"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "bringing-it-all-back-home",
+        "note": "叙事歌词与摇滚乐队的结合"
+      },
+      {
+        "name": "纽约地下场景",
+        "note": "工厂与俱乐部文化的余温"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "David Bowie",
+        "albumId": "ziggy-stardust",
+        "note": "Lou Reed 的歌曲写法与形象塑造"
+      },
+      {
+        "name": "朋克 / 新浪潮",
+        "note": "简洁编曲与都市疏离感的模板"
+      },
+      {
+        "name": "独立摇滚",
+        "note": "《Sweet Jane》式的吉他流行源头之一"
+      }
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/loaded-remastered/1050415251"
+  },
+  {
+    "id": "bringing-it-all-back-home",
+    "title": "Bringing It All Back Home",
+    "artist": "Bob Dylan",
+    "year": 1965,
+    "genre": "Folk Rock",
+    "accentColor": "#92400e",
+    "itunesQuery": "Bob Dylan Bringing It All Back Home",
+    "review": "电吉他插上的那一刻，民谣就回不去了。A 面乐队轰鸣连珠炮，B 面一把木吉他唱《It's All Over Now, Baby Blue》。适合与《Highway 61》连听，听 Dylan 亲手拆掉自己的神坛。",
+    "tracks": [
+      {
+        "title": "Subterranean Homesick Blues",
+        "duration": "2:24"
+      },
+      {
+        "title": "She Belongs to Me",
+        "duration": "2:49"
+      },
+      {
+        "title": "Maggie's Farm",
+        "duration": "3:57"
+      },
+      {
+        "title": "Love Minus Zero/No Limit",
+        "duration": "2:54"
+      },
+      {
+        "title": "Outlaw Blues",
+        "duration": "3:07"
+      },
+      {
+        "title": "On the Road Again",
+        "duration": "2:38"
+      },
+      {
+        "title": "Bob Dylan's 115th Dream",
+        "duration": "6:32"
+      },
+      {
+        "title": "Mr. Tambourine Man",
+        "duration": "5:33"
+      },
+      {
+        "title": "Gates of Eden",
+        "duration": "5:43"
+      },
+      {
+        "title": "It's Alright, Ma (I'm Only Bleeding)",
+        "duration": "7:32"
+      },
+      {
+        "title": "It's All Over Now, Baby Blue",
+        "duration": "4:13"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "伍迪·格思里与民谣传统",
+        "note": "叙事与口琴的根"
+      },
+      {
+        "name": "摇滚乐（Chuck Berry 一路）",
+        "note": "电声乐队的冲击力"
+      },
+      {
+        "name": "垮掉派诗歌",
+        "note": "意象连珠炮式的歌词写法"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Beatles",
+        "albumId": "rubber-soul",
+        "note": "民谣摇滚与内省歌词的回响"
+      },
+      {
+        "name": "Bob Dylan",
+        "albumId": "highway-61-revisited",
+        "note": "同年更彻底的电声宣言"
+      },
+      {
+        "name": "民谣摇滚浪潮",
+        "note": "The Byrds 等乐队的直接源头"
+      }
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/bringing-it-all-back-home/177964575"
+  },
+  {
+    "id": "some-girls",
+    "title": "Some Girls",
+    "artist": "The Rolling Stones",
+    "year": 1978,
+    "genre": "Rock",
+    "accentColor": "#ec4899",
+    "itunesQuery": "The Rolling Stones Some Girls",
+    "review": "滚石在迪斯科与朋克夹击下打出的反击：《Miss You》的贝斯律动、《Beast of Burden》的慵懒、《Shattered》的纽约神经质。Ronnie Wood 的双吉他咬合至此成型。适合夜里开车放，是老乐队不服老的样本。",
+    "tracks": [
+      {
+        "title": "Miss You",
+        "duration": "4:48"
+      },
+      {
+        "title": "When the Whip Comes Down",
+        "duration": "4:21"
+      },
+      {
+        "title": "Just My Imagination (Running Away With Me)",
+        "duration": "4:38"
+      },
+      {
+        "title": "Some Girls",
+        "duration": "4:36"
+      },
+      {
+        "title": "Lies",
+        "duration": "3:11"
+      },
+      {
+        "title": "Far Away Eyes",
+        "duration": "4:23"
+      },
+      {
+        "title": "Respectable",
+        "duration": "3:07"
+      },
+      {
+        "title": "Before They Make Me Run",
+        "duration": "3:25"
+      },
+      {
+        "title": "Beast of Burden",
+        "duration": "4:25"
+      },
+      {
+        "title": "Shattered",
+        "duration": "3:47"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "迪斯科 / 放克",
+        "note": "《Miss You》的律动来源"
+      },
+      {
+        "name": "朋克浪潮",
+        "note": "速度与粗糙感的压力"
+      },
+      {
+        "name": "The Rolling Stones",
+        "albumId": "sticky-fingers",
+        "note": "蓝调摇滚的底子仍在"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Rolling Stones《Tattoo You》",
+        "note": "八十年代滚石声音的延续"
+      },
+      {
+        "name": "主流摇滚的律动化",
+        "note": "老牌乐队吸收舞曲的范例"
+      },
+      {
+        "name": "纽约摇滚场景",
+        "note": "《Shattered》写尽的城市焦虑"
+      }
+    ]
+  },
+  {
+    "id": "whats-going-on",
+    "title": "What's Going On",
+    "artist": "Marvin Gaye",
+    "year": 1971,
+    "genre": "Soul",
+    "accentColor": "#0f766e",
+    "itunesQuery": "Marvin Gaye What's Going On",
+    "review": "九首歌连成一封写给越战时代的信：弦乐、萨克斯与 Marvin Gaye 层叠的人声，像雨声一样绵密。没有一首是填充，从同名曲到《Inner City Blues》一气呵成。适合关灯整张听完，不要切歌。",
+    "tracks": [
+      {
+        "title": "What’s Going On",
+        "duration": "4:00"
+      },
+      {
+        "title": "What’s Happening Brother",
+        "duration": "2:57"
+      },
+      {
+        "title": "Flyin’ High (in the Friendly Sky)",
+        "duration": "3:40"
+      },
+      {
+        "title": "Save the Children",
+        "duration": "4:06"
+      },
+      {
+        "title": "God Is Love",
+        "duration": "1:44"
+      },
+      {
+        "title": "Mercy Mercy Me (The Ecology)",
+        "duration": "3:03"
+      },
+      {
+        "title": "Right On",
+        "duration": "7:15"
+      },
+      {
+        "title": "Wholy Holy",
+        "duration": "3:06"
+      },
+      {
+        "title": "Inner City Blues (Make Me Wanna Holler)",
+        "duration": "5:30"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Motown 流行工业",
+        "note": "在流水线里夺回创作主导权"
+      },
+      {
+        "name": "越战与民权时代",
+        "note": "弟弟的战场来信是创作起点"
+      },
+      {
+        "name": "福音与爵士编曲",
+        "note": "弦乐与萨克斯的绵密织体"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Stevie Wonder 七十年代作品",
+        "note": "概念化灵魂乐的接力"
+      },
+      {
+        "name": "Prince",
+        "note": "一人包办与社会议题的写法"
+      },
+      {
+        "name": "现代 R&B 概念专辑",
+        "note": "整张叙事的源头之一"
+      }
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/whats-going-on/1538081586"
   }
 ]

@@ -1118,5 +1118,117 @@
       "弗瑞奥萨"
     ],
     "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "metropolis",
+    "title": "大都会",
+    "originalTitle": "Metropolis",
+    "director": "弗里茨·朗",
+    "year": 1927,
+    "country": "德国",
+    "runtime": "153 min",
+    "genre": "Sci-Fi / Silent",
+    "rating": "9.0",
+    "accentColor": "#334155",
+    "palette": [
+      "#0f172a",
+      "#334155",
+      "#94a3b8",
+      "#d4af37",
+      "#f8fafc"
+    ],
+    "quote": "头脑与双手之间，必须有心来调停。",
+    "review": "默片时代的科幻巨制：摩天楼与地下工厂、机器人玛丽亚、洪水与暴动，几乎每个画面都被后世科幻引用过。剧情是寓言式的，但美术与调度至今震撼。建议看 2010 年修复版，配乐开足。",
+    "tags": [
+      "弗里茨·朗",
+      "德国表现主义",
+      "默片",
+      "机器人玛丽亚"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjhjMGYyMjAtMzJkYy00NzhlLWIwY2MtMWQ2ODIxZDUyOGYyXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "casablanca",
+    "title": "卡萨布兰卡",
+    "originalTitle": "Casablanca",
+    "director": "迈克尔·柯蒂兹",
+    "year": 1942,
+    "country": "美国",
+    "runtime": "102 min",
+    "genre": "Romance / Drama",
+    "rating": "8.7",
+    "accentColor": "#b45309",
+    "palette": [
+      "#1c1917",
+      "#78350f",
+      "#b45309",
+      "#f59e0b",
+      "#fef3c7"
+    ],
+    "quote": "世界上有那么多城镇，那么多酒馆，她却偏偏走进了我这一家。",
+    "review": "好莱坞黄金时代的完美样本：台词句句是金句，爱情与大义在雾气弥漫的机场收束。鲍嘉的克制与褒曼的回眸，八十年后依然成立。适合雨夜重看，留意《As Time Goes By》每次响起的时机。",
+    "tags": [
+      "亨弗莱·鲍嘉",
+      "英格丽·褒曼",
+      "二战",
+      "里克咖啡馆"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWEzN2U1YTYtYTQyMS00NTVkLWE2NGQtZWFlMmM0MDNjMmRiXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "eat-drink-man-woman",
+    "title": "饮食男女",
+    "originalTitle": "Eat Drink Man Woman",
+    "director": "李安",
+    "year": 1994,
+    "country": "中国台湾",
+    "runtime": "123 min",
+    "genre": "Drama / Comedy",
+    "rating": "9.2",
+    "accentColor": "#b91c1c",
+    "palette": [
+      "#450a0a",
+      "#991b1b",
+      "#dc2626",
+      "#f59e0b",
+      "#fff7ed"
+    ],
+    "quote": "饮食男女，人之大欲。",
+    "review": "李安「父亲三部曲」的收官作：一桌周日家宴，父女四人各怀心事，话都在菜里。开场十分钟的做菜段落是影史级享受，结尾的反转温柔又狡黠。建议吃饱了再看，或者备好夜宵。",
+    "tags": [
+      "李安",
+      "父亲三部曲",
+      "郎雄",
+      "家庭"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYmZjMDNiOTgtYjBjMi00OWU0LThkYTAtNjgyOTliNTgzN2M3XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "capernaum",
+    "title": "何以为家",
+    "originalTitle": "Capernaum",
+    "director": "娜丁·拉巴基",
+    "year": 2018,
+    "country": "黎巴嫩",
+    "runtime": "126 min",
+    "genre": "Drama",
+    "rating": "9.1",
+    "accentColor": "#0369a1",
+    "palette": [
+      "#082f49",
+      "#0369a1",
+      "#38bdf8",
+      "#fbbf24",
+      "#fefce8"
+    ],
+    "quote": "我想起诉我的父母，因为他们生下了我。",
+    "review": "十二岁的赞恩把父母告上法庭，控诉他们生而不养。非职业演员、贝鲁特贫民窟实景，纪实感强到令人窒息，却在绝望里留了一点光。戛纳评审团奖作品，建议留出整晚看完并缓一缓。",
+    "tags": [
+      "娜丁·拉巴基",
+      "贝鲁特",
+      "童工",
+      "戛纳评审团奖"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzEyMzQ1OTktZTljZi00OWQzLWE2ZmUtZjQyNzBjYjE1NTc0XkEyXkFqcGc@._V1_UX600_.jpg"
   }
 ]
