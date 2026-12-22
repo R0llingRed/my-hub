@@ -85,6 +85,7 @@
       "host": "程衍樑",
       "accent": "#6366f1",
       "tagline": "文化沙龙 · 历史、文学与公共议题深谈",
+      "appleId": 1493503146,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/5e4ee557418a84a0466737b7"
     },
@@ -94,6 +95,7 @@
       "host": "筱狸 / Nelly / 程衍樑",
       "accent": "#ec4899",
       "tagline": "社会文化 · 介于掉书袋和扯闲篇之间的文化观察",
+      "appleId": 1525513899,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/63351ec94a11f24d276bdfa9"
     },
@@ -103,6 +105,7 @@
       "host": "单向街基金会",
       "accent": "#f59e0b",
       "tagline": "学术对谈 · 与历史学人探讨经验、制度与理性思考",
+      "appleId": 1684118923,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/606558e223363456382092ad"
     },
@@ -112,6 +115,7 @@
       "host": "郑诗亮 / 沙青青等",
       "accent": "#14b8a6",
       "tagline": "跨界漫谈 · 从边角史料与书影切入本质",
+      "appleId": 1656702239,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/5eec60e5b8c558f6d338a087"
     },
@@ -121,8 +125,9 @@
       "host": "陆大鹏 / 张向荣",
       "accent": "#f97316",
       "tagline": "东西对照 · 两位历史作家的跨文化故事与神话历史",
+      "appleId": 1860842507,
       "rssUrl": "",
-      "xiaoyuzhouUrl": ""
+      "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06"
     },
     {
       "id": "syh",
@@ -130,6 +135,7 @@
       "host": "汉洋等",
       "accent": "#10b981",
       "tagline": "行旅访古 · 古建筑、地理与文化田野",
+      "appleId": 1728626858,
       "rssUrl": "https://feeds.fireside.fm/shanyouhu/rss",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/65cfb18361093122ee132f81"
     },
@@ -139,6 +145,7 @@
       "host": "老马 / 阿吴",
       "accent": "#f43f5e",
       "tagline": "深度影评 · 聚焦导演风格、文本拆解与电影史料",
+      "appleId": 1692160997,
       "rssUrl": "https://www.ximalaya.com/album/76473718.xml",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/6471e4cc8073fae2669e710d"
     },
@@ -148,6 +155,7 @@
       "host": "柯紫 / 日谈公园",
       "accent": "#06b6d4",
       "tagline": "知识科普 · 与一线学者聊人文、社科与自然知识",
+      "appleId": 1527514372,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/602204ebfa87b7a1d17d5fa7"
     },
@@ -157,6 +165,7 @@
       "host": "Kai",
       "accent": "#8b5cf6",
       "tagline": "社会观察 · 公共议题、制度细节与理性思辨",
+      "appleId": 1885855012,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/697d89b181f5d59286969451"
     },
@@ -166,6 +175,7 @@
       "host": "梵一如 / 沙青青 / 权小星",
       "accent": "#38bdf8",
       "tagline": "东亚观察 · 中日韩社会现场、近现代史与文化脉络",
+      "appleId": 1508293790,
       "rssUrl": "",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/5e9a4e25418a84a046bc6156"
     },
@@ -175,6 +185,7 @@
       "host": "曲柄睿 / 李二 / 李A",
       "accent": "#eab308",
       "tagline": "文史叙事 · 从史料缝隙打捞鲜活的古代与近代故事",
+      "appleId": 1714216217,
       "rssUrl": "https://www.fmfn.online/feed/audio.xml",
       "xiaoyuzhouUrl": "https://www.xiaoyuzhoufm.com/podcast/62762a4bdf0a6114eb919a3b"
     }
@@ -399,7 +410,7 @@
       ],
       "books": [],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/54-%E7%88%B1%E7%A5%9E%E5%81%B7%E6%83%85-%E9%85%92%E7%A5%9E%E5%8F%91%E7%96%AF-%E5%A5%A5%E6%9E%97%E5%8C%B9%E6%96%AF%E4%BC%97%E7%A5%9E%E7%9A%84%E5%8F%A6%E4%B8%80%E9%9D%A2-%E5%B8%8C%E8%85%8A%E7%A5%9E%E8%AF%9D4/id1860842507?i=1000808066293&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 54 爱神偷情、酒神发疯"
     },
     {
@@ -977,7 +988,7 @@
         "《奥古斯都：从革命者到皇帝》"
       ],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/53-%E4%BA%BA%E7%B1%BB%E4%BC%9A%E6%8C%81%E7%BB%AD%E8%BF%9B%E6%AD%A5%E5%90%97-%E8%8E%B1%E5%A7%86-%E7%B4%A2%E6%8B%89%E9%87%8C%E6%96%AF%E6%98%9F/id1860842507?i=1000806806112&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 53 人类会持续进步吗"
     },
     {
@@ -1427,7 +1438,7 @@
       ],
       "books": [],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/52-%E5%AE%99%E6%96%AF%E4%B8%BA%E4%BD%95%E6%AE%8B%E5%BF%8D%E5%90%9E%E9%A3%9F%E6%80%80%E5%AD%95%E6%83%85%E4%BA%BA-%E4%BB%8E%E7%88%B6%E4%BA%B2%E5%A4%B4%E9%A2%85%E4%B8%AD%E8%AF%9E%E7%94%9F%E7%9A%84%E9%9B%85%E5%85%B8%E5%A8%9C-%E6%97%A5%E6%9C%88%E5%8F%8C%E7%A5%9E%E7%99%BB%E5%9C%BA-%E5%B8%8C%E8%85%8A%E7%A5%9E%E8%AF%9D3/id1860842507?i=1000805500916&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 52 宙斯为何残忍吞食怀孕情人"
     },
     {
@@ -1862,7 +1873,7 @@
       ],
       "books": [],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/51-%E5%AE%99%E6%96%AF%E7%9A%84%E6%96%B0%E5%A9%9A%E4%B9%8B%E5%A4%9C%E9%95%BF%E8%BE%BE300%E5%B9%B4-%E5%B8%8C%E8%85%8A%E4%BC%97%E7%A5%9E%E7%9A%84%E8%8D%92%E5%94%90%E6%97%A5%E5%B8%B8-%E5%B8%8C%E8%85%8A%E7%A5%9E%E8%AF%9D2/id1860842507?i=1000804232606&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 51 宙斯的新婚之夜长达300年"
     },
     {
@@ -2368,7 +2379,7 @@
       ],
       "books": [],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/50-%E4%BB%8E%E6%B7%B7%E6%B2%8C%E5%88%B0%E5%AE%99%E6%96%AF-%E4%BC%97%E7%A5%9E%E4%B9%8B%E7%8E%8B%E6%98%AF%E5%A6%82%E4%BD%95%E8%AF%9E%E7%94%9F%E7%9A%84-%E5%B8%8C%E8%85%8A%E7%A5%9E%E8%AF%9D1/id1860842507?i=1000802962859&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 50 从混沌到宙斯"
     },
     {
@@ -2706,7 +2717,7 @@
       ],
       "books": [],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/49-%E6%AF%92%E8%8D%AF%E4%B8%8E%E6%8A%95%E6%AF%92%E5%8F%B2-%E4%BB%8E%E6%AD%A6%E5%A4%A7%E9%83%8E%E5%88%B0%E5%B8%8C%E7%89%B9%E5%8B%92/id1860842507?i=1000801543221&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 49 毒药与投毒史"
     },
     {
@@ -3026,7 +3037,7 @@
       ],
       "books": [],
       "appleUrl": "https://podcasts.apple.com/cn/podcast/48-%E4%BA%8C%E6%88%98%E6%9C%9F%E9%97%B4%E7%9A%84%E8%B6%8A%E7%8B%B1-%E9%80%83%E7%A6%BB%E5%A5%A5%E6%96%AF%E7%BB%B4%E8%BE%9B%E9%9B%86%E4%B8%AD%E8%90%A5-%E6%8A%97%E8%81%94%E6%88%98%E5%A3%AB%E9%80%83%E7%A6%BB%E9%AD%94%E7%AA%9F/id1860842507?i=1000800061553&uo=4",
-      "showXyzUrl": "",
+      "showXyzUrl": "https://www.xiaoyuzhoufm.com/podcast/6931553f9b4b1a003186ac06",
       "searchQuery": "怪东西Weird History 48 二战期间的越狱"
     },
     {

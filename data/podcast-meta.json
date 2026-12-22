@@ -1,0 +1,63 @@
+{
+  "updatedAt": "2026-12-19",
+  "showCount": 11,
+  "episodeCount": 504,
+  "guestCount": 287,
+  "shows": [
+    {
+      "id": "hzhy",
+      "name": "忽左忽右",
+      "count": 431
+    },
+    {
+      "id": "gfey",
+      "name": "鼓腹而游",
+      "count": 6
+    },
+    {
+      "id": "lsxr",
+      "name": "历史学人",
+      "count": 7
+    },
+    {
+      "id": "bjl",
+      "name": "边角聊",
+      "count": 7
+    },
+    {
+      "id": "gdx",
+      "name": "怪东西Weird History",
+      "count": 7
+    },
+    {
+      "id": "syh",
+      "name": "山有虎",
+      "count": 12
+    },
+    {
+      "id": "dyjb",
+      "name": "电影巨辩",
+      "count": 7
+    },
+    {
+      "id": "rzl",
+      "name": "日知录",
+      "count": 5
+    },
+    {
+      "id": "syj",
+      "name": "时雨集",
+      "count": 5
+    },
+    {
+      "id": "dygcj",
+      "name": "东亚观察局",
+      "count": 7
+    },
+    {
+      "id": "fmfn",
+      "name": "非马非牛",
+      "count": 10
+    }
+  ]
+}

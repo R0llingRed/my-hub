@@ -81,7 +81,8 @@
         "name": "Tool",
         "note": "大跨度概念编排与宏大冷峻的动态音墙"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/the-dark-side-of-the-moon-50th-anniversary-remastered/1665303755"
   },
   {
     "id": "led-zeppelin-iv",
@@ -157,7 +158,8 @@
         "name": "Soundgarden",
         "note": "沉重降调吉他 Riff 与高亢撕裂唱腔的直接源头"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/led-zeppelin-iv-remastered/580708175"
   },
   {
     "id": "ok-computer",
@@ -249,7 +251,8 @@
         "albumId": "omnipotent-youth-society",
         "note": "现代性焦虑叙事与由静入爆的器乐情绪张力"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/ok-computer/1097861387"
   },
   {
     "id": "nevermind",
@@ -339,7 +342,8 @@
         "name": "Silverchair",
         "note": "90 年代末全球青少年乐队对噪音与忧郁的仿效"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/nevermind/1440783617"
   },
   {
     "id": "abbey-road",
@@ -408,7 +412,8 @@
       },
       {
         "name": "The Beach Boys",
-        "note": "复调和声叠录与如管弦乐般精密的编曲视野"
+        "note": "复调和声叠录与如管弦乐般精密的编曲视野",
+        "albumId": "pet-sounds"
       },
       {
         "name": "Chuck Berry",
@@ -431,7 +436,8 @@
         "albumId": "ok-computer",
         "note": "精妙细腻的录音室音色控制与组曲衔接野心"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/abbey-road-2019-mix/1474815798"
   },
   {
     "id": "a-night-at-the-opera",
@@ -515,7 +521,8 @@
         "name": "My Chemical Romance",
         "note": "摇滚歌剧叙事野心与充满戏剧冲突的副歌爆发"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/a-night-at-the-opera/6781023399"
   },
   {
     "id": "ziggy-stardust",
@@ -604,7 +611,8 @@
         "albumId": "nevermind",
         "note": "《The Man Who Sold the World》与悲怆旋律共鸣"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/the-rise-and-fall-of-ziggy-stardust-and-the/1039796877"
   },
   {
     "id": "rumours",
@@ -690,7 +698,8 @@
         "name": "Florence + the Machine",
         "note": "Stevie Nicks 式神秘吟游感与宏大旋律线"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/rumours/594061854"
   },
   {
     "id": "omnipotent-youth-society",
@@ -769,7 +778,8 @@
         "name": "华语独立艺术摇滚新生代",
         "note": "确立器乐叙事、文学性歌词与宏大编制的华语标杆"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/%E4%B8%87%E8%83%BD%E9%9D%92%E5%B9%B4%E6%97%85%E5%BA%97/1538548871"
   },
   {
     "id": "appetite-for-destruction",
@@ -852,7 +862,8 @@
         "name": "90 年代初硬摇滚复兴浪潮",
         "note": "把洛杉矶街头躁动重新推向全球主流摇滚舞台"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/appetite-for-destruction/1377813284"
   },
   {
     "id": "back-in-black",
@@ -936,7 +947,8 @@
         "name": "Airbourne",
         "note": "几乎原汁原味继承澳式高能硬摇滚派对火药味"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/back-in-black/574050396"
   },
   {
     "id": "hotel-california",
@@ -1011,7 +1023,8 @@
         "name": "当代成人摇滚与民谣摇滚",
         "note": "树立双吉他对飙与高完成度录音室制作的行业标准"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/hotel-california/635770200"
   },
   {
     "id": "unknown-pleasures",
@@ -1096,7 +1109,8 @@
         "name": "Interpol",
         "note": "冷峻西装后朋克美学、低音贝斯旋律与沉郁嗓音"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/unknown-pleasures-collectors-edition/266603040"
   },
   {
     "id": "whats-the-story-morning-glory",
@@ -1178,7 +1192,8 @@
         "name": "Kasabian",
         "note": "气势如虹的英伦摇滚体育场节奏与合唱副歌"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/whats-the-story-morning-glory-remastered/894949345"
   },
   {
     "id": "wish-you-were-here",
@@ -1242,7 +1257,8 @@
         "albumId": "ok-computer",
         "note": "对商业机器异化个体的清醒审视与冷冽氛围铺陈"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/wish-you-were-here/1065973975"
   },
   {
     "id": "black-dream",
@@ -1326,7 +1342,8 @@
         "name": "后海大鲨鱼",
         "note": "北京地下摇滚把车库躁动与冷调合成器融合的灵感"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/%E9%BB%91%E5%A4%A2/158796449"
   },
   {
     "id": "master-of-puppets",
@@ -1400,7 +1417,8 @@
         "name": "Trivium",
         "note": "旋律吉他对飙与激流金属高速 Riff 的直接现代继承"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/master-of-puppets-remastered/1440901428"
   },
   {
     "id": "the-joshua-tree",
@@ -1482,7 +1500,8 @@
         "name": "Arcade Fire",
         "note": "充满悲悯与信念感的集体大合唱独立摇滚格局"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/the-joshua-tree/1443155637"
   },
   {
     "id": "brothers-in-arms",
@@ -1560,7 +1579,8 @@
         "name": "高保真数字录音制作潮",
         "note": "作为早期全数字（DDD）经典确立 CD 时代音响测试标杆"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/brothers-in-arms-remastered-1996/1565391787"
   },
   {
     "id": "the-doors",
@@ -1647,7 +1667,8 @@
         "name": "Echo & the Bunnymen",
         "note": "迷幻后朋克华丽阴柔的声线与戏剧张力"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/the-doors/1622368510"
   },
   {
     "id": "rock-n-roll-on-the-new-long-march",
@@ -1727,7 +1748,8 @@
         "name": "中国摇滚黄金一代",
         "note": "确立中文歌词断句与摇滚节奏咬合的开山范本"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/%E6%96%B0%E9%95%BF%E5%BE%81%E8%B7%AF%E4%B8%8A%E7%9A%84%E6%91%87%E6%BB%9A/1585625540"
   },
   {
     "id": "exile-on-main-st",
@@ -1842,7 +1864,8 @@
         "name": "Primal Scream",
         "note": "《Screamadelica》时期借鉴的福音合唱与南方布鲁斯摇摆"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/exile-on-main-street-2010-remaster/1440872228"
   },
   {
     "id": "sticky-fingers",
@@ -1925,7 +1948,8 @@
         "name": "Aerosmith",
         "note": "70 年代美式硬摇滚对双吉他粗粝声线和舞台魅力的吸收"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/sticky-fingers-2015-remaster/1440812661"
   },
   {
     "id": "revolver",
@@ -2006,7 +2030,8 @@
       },
       {
         "name": "The Beach Boys",
-        "note": "《Pet Sounds》激发的录音室精密和声与实验竞争"
+        "note": "《Pet Sounds》激发的录音室精密和声与实验竞争",
+        "albumId": "pet-sounds"
       }
     ],
     "influenced": [
@@ -2025,7 +2050,8 @@
         "albumId": "whats-the-story-morning-glory",
         "note": "《Tomorrow Never Knows》迷幻鼓点与英伦抓耳旋律源流"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/revolver-2022-mix/1642995371"
   },
   {
     "id": "hunky-dory",
@@ -2113,7 +2139,8 @@
         "name": "Elton John",
         "note": "戏剧化钢琴摇滚编曲与华美叙事结构共振"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/hunky-dory-2015-remaster/1039798000"
   },
   {
     "id": "the-velvet-underground-and-nico",
@@ -2201,7 +2228,8 @@
         "albumId": "nevermind",
         "note": "以噪音失真反叛主流精雕细琢的地下独立摇滚精神"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"
   },
   {
     "id": "highway-61-revisited",
@@ -2280,7 +2308,8 @@
         "albumId": "rock-n-roll-on-the-new-long-march",
         "note": "借尖锐提问与荒诞现实意象撬动华语摇滚文本革命"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/highway-61-revisited/201281514"
   },
   {
     "id": "are-you-experienced",
@@ -2368,7 +2397,8 @@
         "name": "Stevie Ray Vaughan",
         "note": "德州电布鲁斯狂飙凌厉、浑然天成的吉他即兴魂灵"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/are-you-experienced-deluxe-version/344789894"
   },
   {
     "id": "poetics-between-montparnasse-and-mongkok",
@@ -2552,7 +2582,8 @@
         "name": "The Black Crowes",
         "note": "90 年代南方布鲁斯摇滚对滚石黄金年代音色的复兴"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/let-it-bleed-remastered-2019/1500642838"
   },
   {
     "id": "sgt-peppers-lonely-hearts-club-band",
@@ -2620,7 +2651,8 @@
     "influencedBy": [
       {
         "name": "The Beach Boys",
-        "note": "《Pet Sounds》带来的宏大交响编曲与整体专辑艺术野心"
+        "note": "《Pet Sounds》带来的宏大交响编曲与整体专辑艺术野心",
+        "albumId": "pet-sounds"
       },
       {
         "name": "Bob Dylan",
@@ -2648,7 +2680,8 @@
         "albumId": "ziggy-stardust",
         "note": "虚拟乐队人格扮演与整张专辑叙事的舞台化雏形"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/sgt-peppers-lonely-hearts-club-band-2017-mix/1573250333"
   },
   {
     "id": "low",
@@ -2736,7 +2769,8 @@
         "albumId": "black-dream",
         "note": "极简电子节拍与抽离传统摇滚范式的氛围实验"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/low-2017-remaster/1347895593"
   },
   {
     "id": "blood-on-the-tracks",
@@ -2819,7 +2853,8 @@
         "name": "Elliott Smith / Phoebe Bridgers",
         "note": "当代独立民谣私密解剖伤痛的最高文学标杆"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/blood-on-the-tracks/158320766"
   },
   {
     "id": "rubber-soul",
@@ -2906,7 +2941,8 @@
     "influenced": [
       {
         "name": "The Beach Boys",
-        "note": "Brian Wilson 听罢决心做出回应，写出了《Pet Sounds》"
+        "note": "Brian Wilson 听罢决心做出回应，写出了《Pet Sounds》",
+        "albumId": "pet-sounds"
       },
       {
         "name": "The Beatles",
@@ -2917,7 +2953,8 @@
         "name": "60 年代民谣摇滚",
         "note": "把流行专辑当作完整作品来做的范式"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/rubber-soul-2026-mix/6790866923"
   },
   {
     "id": "beggars-banquet",
@@ -2992,13 +3029,15 @@
       },
       {
         "name": "Led Zeppelin",
-        "note": "蓝调根源与硬摇滚的接合方式"
+        "note": "蓝调根源与硬摇滚的接合方式",
+        "albumId": "led-zeppelin-iv"
       },
       {
         "name": "另类乡村 / 美式根源摇滚",
         "note": "把乡村元素带回摇滚主流的示范"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/beggars-banquet-2018-remaster/1500643395"
   },
   {
     "id": "heroes",
@@ -3080,7 +3119,8 @@
         "name": "80 年代合成器流行",
         "note": "艺术摇滚与电子音色的融合范本"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/heroes-2017-remaster/1347894082"
   },
   {
     "id": "blonde-on-blonde",
@@ -3177,7 +3217,8 @@
         "albumId": "blood-on-the-tracks",
         "note": "十年后《Blood on the Tracks》的词作密度与私人叙事"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/blonde-on-blonde/178049863"
   },
   {
     "id": "pet-sounds",
@@ -3271,7 +3312,8 @@
         "name": "室内流行 / 独立流行",
         "note": "后世无数乐队的编曲教科书"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/pet-sounds/1440841241"
   },
   {
     "id": "electric-ladyland",
@@ -3377,7 +3419,8 @@
         "name": "迷幻 / 硬摇滚",
         "note": "双专辑体量与音效实验的标杆"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/electric-ladyland-50th-anniversary-deluxe-edition/1435652266"
   },
   {
     "id": "the-beatles-white-album",
@@ -3540,7 +3583,8 @@
         "name": "重金属",
         "note": "《Helter Skelter》常被引为源头之一"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/the-beatles-remastered/6818178636"
   },
   {
     "id": "station-to-station",
@@ -3607,6 +3651,7 @@
         "name": "后朋克 / 新浪潮",
         "note": "冷峻律动与疏离唱腔的范本"
       }
-    ]
+    ],
+    "appleMusicUrl": "https://music.apple.com/cn/album/station-to-station-2016-remaster/1195104858"
   }
 ]

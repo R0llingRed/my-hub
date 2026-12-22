@@ -53,7 +53,19 @@ posterImage.addEventListener('error', () => {
 let films = [];
 let currentFilmIdx = 0;
 let todayFilmIdx = 0;
+let currentPosterUrl = '';
 let shelfMode = 'recent';
+
+function syncFilmUrl(film, idx) {
+  if (!film) return;
+  const nextUrl =
+    idx === todayFilmIdx
+      ? window.location.pathname
+      : `${window.location.pathname}?film=${encodeURIComponent(film.id)}`;
+  try {
+    history.replaceState(null, '', nextUrl);
+  } catch (_) {}
+}
 
 let quizOpen = false;
 let quizRoundId = 0;
@@ -337,6 +349,7 @@ async function renderFilm(idx, badgeText) {
 
   posterImage.classList.remove('loaded');
   posterImage.removeAttribute('src');
+  currentPosterUrl = '';
 
   document.documentElement.style.setProperty('--film-accent', accent);
   document.getElementById('ambientGlow').style.background = `
@@ -404,9 +417,11 @@ async function renderFilm(idx, badgeText) {
   `;
 
   renderPersonalLog(film);
+  syncFilmUrl(film, idx);
 
   const posterUrl = await fetchFilmPoster(film);
   if (currentFilmIdx !== idx || !posterUrl) return;
+  currentPosterUrl = posterUrl;
   posterImage.alt = `${film.title} 海报`;
   posterImage.src = posterUrl;
 }
@@ -450,6 +465,8 @@ function renderShelf() {
     }));
     if (shelfMode === 'watched') {
       items = items.filter(({ film }) => Boolean(notes[film.id]?.watched));
+    } else if (shelfMode === 'unwatched') {
+      items = items.filter(({ film }) => !notes[film.id]?.watched);
     }
   }
 
@@ -594,11 +611,240 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// ==================== 导出 PNG 日签海报 ====================
+function loadImageForCanvas(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const paragraphs = String(text || '').split('\n');
+  let drawnLines = 0;
+  let curY = y;
+
+  for (let p = 0; p < paragraphs.length; p++) {
+    const chars = Array.from(paragraphs[p]);
+    let line = '';
+
+    for (let i = 0; i < chars.length; i++) {
+      const testLine = line + chars[i];
+      if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+        if (drawnLines + 1 >= maxLines) {
+          ctx.fillText(`${line.slice(0, -1)}…`, x, curY);
+          return curY + lineHeight;
+        }
+        ctx.fillText(line, x, curY);
+        line = chars[i];
+        curY += lineHeight;
+        drawnLines += 1;
+      } else {
+        line = testLine;
+      }
+    }
+
+    if (line) {
+      if (drawnLines + 1 >= maxLines && p < paragraphs.length - 1) {
+        ctx.fillText(`${line.slice(0, -1)}…`, x, curY);
+        return curY + lineHeight;
+      }
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+      drawnLines += 1;
+      if (drawnLines >= maxLines) return curY;
+    }
+  }
+
+  return curY;
+}
+
+function drawFilmPosterCanvas(ctx, film, palette, posterImg, sh) {
+  const accent = film.accentColor || '#6366f1';
+  ctx.fillStyle = '#09090b';
+  ctx.fillRect(0, 0, 900, 1200);
+  const glow = ctx.createRadialGradient(450, 260, 40, 450, 260, 560);
+  glow.addColorStop(0, `${accent}44`);
+  glow.addColorStop(1, 'rgba(9,9,11,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 900, 1200);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(42, 42, 816, 1116);
+
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = '500 22px monospace';
+  ctx.fillText(`DAILY FILM · ${sh.displayDate}`, 84, 106);
+
+  // 海报框
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(84, 146, 290, 435, 18);
+  ctx.clip();
+  if (posterImg) {
+    const ratio = posterImg.width / Math.max(1, posterImg.height);
+    const boxRatio = 290 / 435;
+    let dw = 290;
+    let dh = 435;
+    let dx = 84;
+    let dy = 146;
+    if (ratio > boxRatio) {
+      dw = 435 * ratio;
+      dx = 84 - (dw - 290) / 2;
+    } else {
+      dh = 290 / ratio;
+      dy = 146 - (dh - 435) / 2;
+    }
+    ctx.drawImage(posterImg, dx, dy, dw, dh);
+  } else {
+    const grad = ctx.createLinearGradient(84, 146, 374, 581);
+    grad.addColorStop(0, palette[0] || '#09090b');
+    grad.addColorStop(0.55, palette[1] || '#18181b');
+    grad.addColorStop(1, palette[2] || accent);
+    ctx.fillStyle = grad;
+    ctx.fillRect(84, 146, 290, 435);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.font = '500 16px monospace';
+    ctx.fillText(`#${String(currentFilmIdx + 1).padStart(2, '0')} · ${film.year}`, 110, 190);
+    ctx.fillStyle = '#fafafa';
+    ctx.font = '700 32px sans-serif';
+    drawWrappedText(ctx, film.title, 110, 420, 238, 40, 3);
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+    ctx.font = '400 18px sans-serif';
+    ctx.fillText(film.director, 110, 546);
+  }
+  ctx.restore();
+
+  // 右侧影片信息
+  ctx.fillStyle = '#fafafa';
+  ctx.font = '700 42px sans-serif';
+  let infoY = drawWrappedText(ctx, film.title, 410, 210, 406, 52, 2);
+
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = '500 22px sans-serif';
+  infoY = drawWrappedText(ctx, film.originalTitle || '', 410, infoY + 4, 406, 30, 2);
+
+  ctx.fillStyle = '#d4d4d8';
+  ctx.font = '500 21px sans-serif';
+  ctx.fillText(`导演 · ${film.director}`, 410, infoY + 26);
+
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = '400 19px monospace';
+  ctx.fillText(`${film.year} · ${film.runtime}`, 410, infoY + 62);
+  ctx.fillText(`${film.country} · ${film.genre}`, 410, infoY + 94);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '600 24px monospace';
+  ctx.fillText(`★ ${film.rating}`, 410, infoY + 138);
+
+  // 5 色色盘
+  ctx.fillStyle = '#71717a';
+  ctx.font = '500 17px monospace';
+  ctx.fillText('FILM COLOR PALETTE', 84, 636);
+  const swatchCount = palette.length;
+  const gap = 12;
+  const swatchW = (732 - gap * (swatchCount - 1)) / Math.max(1, swatchCount);
+  palette.forEach((hex, i) => {
+    const sx = 84 + i * (swatchW + gap);
+    ctx.fillStyle = hex;
+    ctx.beginPath();
+    ctx.roundRect(sx, 654, swatchW, 56, 10);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = '#a1a1aa';
+    ctx.font = '500 15px monospace';
+    ctx.fillText(hex.toUpperCase(), sx + 4, 734);
+  });
+
+  // 经典台词
+  ctx.fillStyle = accent;
+  ctx.fillRect(84, 774, 5, 112);
+  ctx.fillStyle = '#f4f4f5';
+  ctx.font = 'italic 24px sans-serif';
+  drawWrappedText(ctx, `“${film.quote}”`, 110, 808, 706, 36, 3);
+
+  // 个人短评或影评
+  const log = loadNotes()[film.id] || {};
+  const bodyText = log.note ? `「${log.note}」\n${film.review}` : film.review;
+  ctx.fillStyle = '#d4d4d8';
+  ctx.font = '400 22px sans-serif';
+  drawWrappedText(ctx, bodyText, 84, 936, 732, 34, 4);
+
+  if (log.rating) {
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '600 24px sans-serif';
+    ctx.fillText('★'.repeat(log.rating) + '☆'.repeat(5 - log.rating), 84, 1094);
+  }
+  ctx.fillStyle = '#71717a';
+  ctx.font = '500 19px monospace';
+  ctx.fillText('DEV // HUB · DAILY FILM ARCHIVE', 84, 1128);
+}
+
+const btnExportFilmPoster = document.getElementById('btnExportFilmPoster');
+if (btnExportFilmPoster) {
+  btnExportFilmPoster.addEventListener('click', async () => {
+    const film = films[currentFilmIdx];
+    if (!film) return;
+    const prevText = btnExportFilmPoster.textContent;
+    btnExportFilmPoster.textContent = '生成中...';
+
+    try {
+      const palette = (film.palette || ['#09090b', film.accentColor || '#6366f1', '#27272a', '#a1a1aa', '#fafafa']).slice(0, 5);
+      const sh = getShanghaiDate(0);
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 1200;
+      const ctx = canvas.getContext('2d');
+
+      let posterImg = null;
+      if (currentPosterUrl) {
+        try {
+          posterImg = await loadImageForCanvas(currentPosterUrl);
+        } catch (_) {
+          posterImg = null;
+        }
+      }
+
+      drawFilmPosterCanvas(ctx, film, palette, posterImg, sh);
+      let dataUrl;
+      try {
+        dataUrl = canvas.toDataURL('image/png');
+      } catch (_) {
+        // External poster without CORS headers tainted canvas: redraw with palette fallback
+        drawFilmPosterCanvas(ctx, film, palette, null, sh);
+        dataUrl = canvas.toDataURL('image/png');
+      }
+
+      const link = document.createElement('a');
+      link.download = `film-${film.id}-${sh.yyyymmdd}.png`;
+      link.href = dataUrl;
+      link.click();
+      btnExportFilmPoster.textContent = '✓ 已导出';
+      setTimeout(() => { btnExportFilmPoster.textContent = prevText; }, 1600);
+    } catch (_) {
+      btnExportFilmPoster.textContent = '导出失败';
+      setTimeout(() => { btnExportFilmPoster.textContent = prevText; }, 1600);
+    }
+  });
+}
+
 async function init() {
   const res = await fetch('../data/films.json');
   films = await res.json();
   todayFilmIdx = getDailyItemIndex(films.length, 0, 7);
-  renderFilm(todayFilmIdx);
+  const filmParam = new URLSearchParams(window.location.search).get('film');
+  const requestedIdx = filmParam ? films.findIndex((f) => f.id === filmParam) : -1;
+  if (requestedIdx >= 0 && requestedIdx !== todayFilmIdx) {
+    renderFilm(requestedIdx, `🔗 直达佳片 · #${String(requestedIdx + 1).padStart(2, '0')}`);
+  } else {
+    renderFilm(todayFilmIdx);
+  }
   renderShelf();
   startMidnightCountdown();
 }

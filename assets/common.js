@@ -277,6 +277,7 @@ if (typeof document !== 'undefined' && document.body?.classList) {
  */
 export function startClock(dateEl, timeEl) {
   mountTopbarTimeToggle(dateEl);
+  mountCommandPalette(dateEl);
   bindTimeModeStorageSync();
   let lastModeMinuteKey = '';
 
@@ -322,11 +323,37 @@ export function buildFallbackCover(album) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+function extractAppleAlbumId(url) {
+  if (typeof url !== 'string') return '';
+  const m = url.match(/music\.apple\.com\/[^/]+\/album\/(?:[^/]+\/)?(\d+)/i);
+  return m ? m[1] : '';
+}
+
+function cleanAppleMusicCnUrl(url) {
+  if (typeof url !== 'string' || !/^https:\/\/music\.apple\.com\/cn\//i.test(url)) return '';
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.delete('uo');
+    return parsed.toString();
+  } catch (_) {
+    return url;
+  }
+}
+
+function normMatchText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/\([^)]*(?:remaster|deluxe|edition|mix|anniversary|expanded|bonus|mono|stereo|version)[^)]*\)/gi, '')
+    .replace(/\[[^\]]*(?:remaster|deluxe|edition|mix|anniversary|expanded|bonus|mono|stereo|version)[^\]]*\]/gi, '')
+    .replace(/^the\s+/i, '')
+    .replace(/[^a-z0-9\u4e00-\u9fa5]/g, '');
+}
+
 /**
- * 通过 iTunes Search API 拉取专辑高清封面与 30 秒试听链接（带 24h localStorage 缓存）
+ * 通过 iTunes Search / Lookup API 拉取专辑高清封面、国区直链与 30 秒试听链接（带 24h localStorage 缓存）
  */
 export async function fetchItunesMetadata(album) {
-  const cacheKey = `itunes_meta_v1_${album.id}`;
+  const cacheKey = `itunes_meta_v2_${album.id}`;
   try {
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
@@ -337,35 +364,132 @@ export async function fetchItunesMetadata(album) {
     }
   } catch (_) {}
 
-  const query = encodeURIComponent(album.itunesQuery || `${album.artist} ${album.title}`);
   const result = {
     artwork: buildFallbackCover(album),
     collectionViewUrl: '',
+    appleMusicCnUrl: cleanAppleMusicCnUrl(album.appleMusicUrl),
     previews: {},
+    indexedPreviews: {},
+  };
+
+  const applyTracks = (items, allowIndexedFallback) => {
+    const tracks = items
+      .filter((item) => item.wrapperType === 'track')
+      .sort((a, b) => (a.discNumber || 1) - (b.discNumber || 1) || (a.trackNumber || 0) - (b.trackNumber || 0));
+
+    for (const item of tracks) {
+      if (item.trackName && item.previewUrl) {
+        const norm = normalizeTrackName(item.trackName);
+        if (norm && !result.previews[norm]) {
+          result.previews[norm] = {
+            previewUrl: item.previewUrl,
+            trackViewUrl: item.trackViewUrl || '',
+          };
+        }
+      }
+    }
+
+    if (
+      allowIndexedFallback &&
+      Array.isArray(album.tracks) &&
+      album.tracks.length > 0 &&
+      tracks.length === album.tracks.length
+    ) {
+      tracks.forEach((item, idx) => {
+        if (item.previewUrl) {
+          result.indexedPreviews[idx] = {
+            previewUrl: item.previewUrl,
+            trackViewUrl: item.trackViewUrl || '',
+          };
+        }
+      });
+    }
+    return tracks.some((t) => Boolean(t.previewUrl));
   };
 
   try {
-    const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=25`);
-    if (!res.ok) return result;
-    const json = await res.json();
-    const items = json.results || [];
-    if (items.length > 0) {
-      const first = items[0];
-      if (first.artworkUrl100) {
-        result.artwork = first.artworkUrl100.replace('100x100bb', '600x600bb');
-      }
-      result.collectionViewUrl = first.collectionViewUrl || '';
-
-      for (const item of items) {
-        if (item.trackName && item.previewUrl) {
-          const norm = normalizeTrackName(item.trackName);
-          if (!result.previews[norm]) {
-            result.previews[norm] = {
-              previewUrl: item.previewUrl,
-              trackViewUrl: item.trackViewUrl || '',
-            };
-          }
+    const albumId = extractAppleAlbumId(album.appleMusicUrl);
+    if (albumId) {
+      let lookupItems = [];
+      for (const countryParam of ['', '&country=hk']) {
+        const res = await fetch(
+          `https://itunes.apple.com/lookup?id=${encodeURIComponent(albumId)}&entity=song${countryParam}`
+        );
+        if (!res.ok) continue;
+        const json = await res.json();
+        const items = json.results || [];
+        if (items.length > 0 && lookupItems.length === 0) {
+          lookupItems = items;
         }
+        const artItem = items.find((it) => it.artworkUrl100);
+        if (artItem && result.artwork.startsWith('data:')) {
+          result.artwork = artItem.artworkUrl100.replace('100x100bb', '600x600bb');
+        }
+        const colItem = items.find((it) => it.collectionViewUrl);
+        if (colItem && !result.collectionViewUrl) {
+          result.collectionViewUrl = colItem.collectionViewUrl;
+        }
+        if (applyTracks(items, true)) {
+          break;
+        }
+      }
+      if (lookupItems.length > 0) {
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: result }));
+        } catch (_) {}
+        return result;
+      }
+    }
+
+    // 兜底搜索路径（未预填 appleMusicUrl 或国区无版权专辑）
+    const query = encodeURIComponent(album.itunesQuery || `${album.artist} ${album.title}`);
+    let items = [];
+    for (const countryParam of ['', '&country=hk']) {
+      const res = await fetch(
+        `https://itunes.apple.com/search?term=${query}&entity=song&limit=25${countryParam}`
+      );
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (Array.isArray(json.results) && json.results.length > 0) {
+        items = json.results;
+        break;
+      }
+    }
+
+    if (items.length > 0) {
+      const targetArtist = normMatchText(album.artist);
+      const targetTitle = normMatchText(album.title);
+      const matched =
+        items.find((it) => {
+          const a = normMatchText(it.artistName);
+          const c = normMatchText(it.collectionName);
+          return (
+            a &&
+            c &&
+            (a.includes(targetArtist) || targetArtist.includes(a)) &&
+            (c.includes(targetTitle) || targetTitle.includes(c))
+          );
+        }) || items[0];
+
+      if (matched.artworkUrl100) {
+        result.artwork = matched.artworkUrl100.replace('100x100bb', '600x600bb');
+      }
+      result.collectionViewUrl = matched.collectionViewUrl || '';
+      applyTracks(items, false);
+
+      if (!result.appleMusicCnUrl && matched.collectionId) {
+        try {
+          const cnRes = await fetch(
+            `https://itunes.apple.com/lookup?id=${encodeURIComponent(matched.collectionId)}&country=cn`
+          );
+          if (cnRes.ok) {
+            const cnJson = await cnRes.json();
+            const cnItem = (cnJson.results || []).find((it) => it.collectionViewUrl);
+            if (cnItem) {
+              result.appleMusicCnUrl = cleanAppleMusicCnUrl(cnItem.collectionViewUrl);
+            }
+          }
+        } catch (_) {}
       }
     }
 
@@ -732,5 +856,552 @@ export async function fetchFilmPoster(film) {
     return posterUrl;
   } catch (_) {
     return '';
+  }
+}
+
+// ==================== 全站个人数据 JSON 备份 / 恢复 ====================
+export const PERSONAL_STORAGE_KEYS = [
+  'hub_time_mode_v1',
+  'dev_hub_scratchpad_v1',
+  'podcast_state_v1',
+  'vinyl_notes_v1',
+  'vinyl_quiz_best_streak',
+  'film_notes_v1',
+  'film_quiz_stats_v1',
+  'digest_read_v1',
+  'qotd_bookmarks_v1',
+  'qotd_bugs_solved_v1',
+  'nba_fav_team',
+  'nba_spoiler_free',
+  'nba_refresh_sec',
+  'nba_alerts_enabled',
+  'tools_wide_mode',
+];
+
+const JSON_STORAGE_KEYS = new Set([
+  'podcast_state_v1',
+  'vinyl_notes_v1',
+  'film_notes_v1',
+  'film_quiz_stats_v1',
+  'digest_read_v1',
+  'qotd_bookmarks_v1',
+  'qotd_bugs_solved_v1',
+]);
+
+const KEY_LABELS = {
+  hub_time_mode_v1: '界面时段氛围',
+  dev_hub_scratchpad_v1: '本地草稿便签',
+  podcast_state_v1: '一听（想听/已听/随记）',
+  vinyl_notes_v1: '一碟（已听/评分/短评）',
+  vinyl_quiz_best_streak: '一碟猜碟最高连胜',
+  film_notes_v1: '一影（已看/评分/短评）',
+  film_quiz_stats_v1: '一影色盘猜片战绩',
+  digest_read_v1: '早报已读记录',
+  qotd_bookmarks_v1: '一技收藏',
+  qotd_bugs_solved_v1: '安全找茬攻破进度',
+  nba_fav_team: 'NBA 主队偏好',
+  nba_spoiler_free: 'NBA 防剧透设置',
+  nba_refresh_sec: 'NBA 自动刷新频率',
+  nba_alerts_enabled: 'NBA 提醒开关',
+  tools_wide_mode: '工具箱宽屏偏好',
+};
+
+const SITE_ROOT_URL = new URL('../', import.meta.url);
+
+function siteUrl(relPath) {
+  return new URL(String(relPath || '').replace(/^\//, ''), SITE_ROOT_URL).href;
+}
+
+let hubToastTimer = null;
+export function showHubToast(message, duration = 2600) {
+  if (typeof document === 'undefined' || !document.body) return;
+  let el = document.getElementById('hubToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'hubToast';
+    el.className = 'hub-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.textContent = String(message ?? '');
+  el.classList.add('show');
+  clearTimeout(hubToastTimer);
+  hubToastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, duration);
+}
+
+export function buildPersonalBackupPayload() {
+  const data = {};
+  for (const key of PERSONAL_STORAGE_KEYS) {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(key);
+    } catch (_) {
+      raw = null;
+    }
+    if (raw === null) continue;
+    if (JSON_STORAGE_KEYS.has(key)) {
+      try {
+        data[key] = JSON.parse(raw);
+      } catch (_) {
+        data[key] = raw;
+      }
+    } else {
+      data[key] = raw;
+    }
+  }
+  return {
+    app: 'DEV // HUB',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    data,
+  };
+}
+
+export function exportPersonalBackup() {
+  const payload = buildPersonalBackupPayload();
+  const keyCount = Object.keys(payload.data).length;
+  const { yyyymmdd } = getShanghaiDate(0);
+  const filename = `dev-hub-backup-${yyyymmdd}.json`;
+
+  if (typeof document !== 'undefined' && typeof Blob !== 'undefined') {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  return { keyCount, filename };
+}
+
+export function importPersonalBackup(rawText) {
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (_) {
+    throw new Error('备份文件不是有效的 JSON');
+  }
+  if (!parsed || typeof parsed !== 'object' || !parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
+    throw new Error('备份文件格式不合法（缺少 data 对象）');
+  }
+
+  const allowed = new Set(PERSONAL_STORAGE_KEYS);
+  const importedKeys = [];
+
+  for (const [key, value] of Object.entries(parsed.data)) {
+    if (!allowed.has(key) || value === undefined || value === null) continue;
+    if (JSON_STORAGE_KEYS.has(key)) {
+      const serialized = typeof value === 'string' ? value : JSON.stringify(value);
+      // Verify valid JSON for JSON keys
+      JSON.parse(serialized);
+      localStorage.setItem(key, serialized);
+    } else {
+      localStorage.setItem(key, String(value));
+    }
+    importedKeys.push(key);
+  }
+
+  if (importedKeys.length === 0) {
+    throw new Error('备份文件中未找到可识别的 DEV // HUB 数据键');
+  }
+
+  applyGlobalTimeMode();
+  return { importedKeys };
+}
+
+export function triggerPersonalBackupImport({ onImported } = {}) {
+  if (typeof document === 'undefined' || !document.body) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json,.json';
+  input.style.display = 'none';
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    document.body.removeChild(input);
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const preview = JSON.parse(text);
+      if (!preview || typeof preview.data !== 'object' || !preview.data || Array.isArray(preview.data)) {
+        throw new Error('备份文件格式不合法（缺少 data 对象）');
+      }
+      const matched = Object.keys(preview.data).filter((k) => PERSONAL_STORAGE_KEYS.includes(k));
+      if (matched.length === 0) {
+        throw new Error('未识别到可恢复的数据项');
+      }
+      const summary = matched.slice(0, 6).map((k) => KEY_LABELS[k] || k).join('、');
+      const ok = window.confirm(
+        `确认从「${file.name}」恢复 ${matched.length} 项本机数据吗？\n\n包含：${summary}${matched.length > 6 ? ' 等' : ''}\n\n同名模块数据将被覆盖。`
+      );
+      if (!ok) return;
+      const result = importPersonalBackup(text);
+      if (typeof onImported === 'function') {
+        onImported(result);
+      } else {
+        showHubToast(`✓ 已恢复 ${result.importedKeys.length} 项本机数据，即将刷新...`, 2000);
+        setTimeout(() => window.location.reload(), 900);
+      }
+    } catch (err) {
+      showHubToast(`✕ 导入失败：${err.message}`, 3600);
+    }
+  });
+  document.body.appendChild(input);
+  input.click();
+}
+
+// ==================== 全站 Cmd/Ctrl + K 命令面板 ====================
+let cmdkLoadedPromise = null;
+let cmdkCatalog = { albums: [], films: [], tips: [], questions: [], bugs: [] };
+let cmdkOpen = false;
+let cmdkActiveIdx = 0;
+let cmdkItems = [];
+let cmdkKeyBound = false;
+
+function loadCmdkCatalog() {
+  if (cmdkLoadedPromise) return cmdkLoadedPromise;
+  cmdkLoadedPromise = Promise.allSettled([
+    fetch(siteUrl('data/albums.json')).then((r) => (r.ok ? r.json() : [])),
+    fetch(siteUrl('data/films.json')).then((r) => (r.ok ? r.json() : [])),
+    fetch(siteUrl('data/daily-bits.json')).then((r) => (r.ok ? r.json() : {})),
+  ]).then(([albRes, filmRes, bitsRes]) => {
+    cmdkCatalog = {
+      albums: albRes.status === 'fulfilled' && Array.isArray(albRes.value) ? albRes.value : [],
+      films: filmRes.status === 'fulfilled' && Array.isArray(filmRes.value) ? filmRes.value : [],
+      tips: bitsRes.status === 'fulfilled' && Array.isArray(bitsRes.value?.tips) ? bitsRes.value.tips : [],
+      questions: bitsRes.status === 'fulfilled' && Array.isArray(bitsRes.value?.questions) ? bitsRes.value.questions : [],
+      bugs: bitsRes.status === 'fulfilled' && Array.isArray(bitsRes.value?.bugs) ? bitsRes.value.bugs : [],
+    };
+    return cmdkCatalog;
+  });
+  return cmdkLoadedPromise;
+}
+
+function getBaseCommands() {
+  return [
+    { group: '导航直达', icon: '⌂', title: '工作台首页', sub: '/', hint: 'Home', run: () => { window.location.href = siteUrl('index.html'); } },
+    { group: '导航直达', icon: '⌘', title: '工具箱 (IT-Tools)', sub: '/tools/', hint: '1', run: () => { window.location.href = siteUrl('tools/'); } },
+    { group: '导航直达', icon: '💿', title: '今日一碟 (Daily Vinyl)', sub: '/vinyl/', hint: '2', run: () => { window.location.href = siteUrl('vinyl/'); } },
+    { group: '导航直达', icon: '🎞', title: '今日一影 (Daily Film)', sub: '/film/', hint: '3', run: () => { window.location.href = siteUrl('film/'); } },
+    { group: '导航直达', icon: '📰', title: '极客早报 (Geek Digest)', sub: '/digest/', hint: '4', run: () => { window.location.href = siteUrl('digest/'); } },
+    { group: '导航直达', icon: '🏀', title: 'NBA 赛程与战绩', sub: '/nba/', hint: '5', run: () => { window.location.href = siteUrl('nba/'); } },
+    { group: '导航直达', icon: '✦', title: 'Hana 创作空间', sub: '/hana/', hint: '6', run: () => { window.location.href = siteUrl('hana/'); } },
+    { group: '导航直达', icon: '⚡', title: '今日一技 / 一问 / 安全找茬', sub: '/qotd/', hint: '7', run: () => { window.location.href = siteUrl('qotd/'); } },
+    { group: '导航直达', icon: '🎧', title: '今日一听 (播客主题索引)', sub: '/podcast/', hint: '8', run: () => { window.location.href = siteUrl('podcast/'); } },
+    { group: '一听快捷视图', icon: '🕰', title: '历史朝代轴', sub: '/podcast/?view=timeline', hint: 'Podcast', run: () => { window.location.href = siteUrl('podcast/?view=timeline'); } },
+    { group: '一听快捷视图', icon: '👤', title: '嘉宾索引', sub: '/podcast/?view=guests', hint: 'Podcast', run: () => { window.location.href = siteUrl('podcast/?view=guests'); } },
+    { group: '快捷操作', icon: '◐', title: '界面氛围：自动（按上海时间）', sub: '早报 06-12 / 专注 12-21 / 深夜 21-06', hint: 'Theme', run: () => { setTimeModePref('auto'); showHubToast('✓ 已切换为自动时段氛围'); } },
+    { group: '快捷操作', icon: '☀', title: '界面氛围：早报模式', sub: '清爽青蓝主题', hint: 'Theme', run: () => { setTimeModePref('morning'); showHubToast('✓ 已锁定为早报模式'); } },
+    { group: '快捷操作', icon: '📻', title: '界面氛围：深夜电台', sub: '暖琥珀深夜主题', hint: 'Theme', run: () => { setTimeModePref('night'); showHubToast('✓ 已锁定为深夜电台'); } },
+    { group: '快捷操作', icon: '⬇', title: '导出全站本机数据备份 (JSON)', sub: '备份想听/已听/打卡/收藏/便签', hint: 'Backup', run: () => {
+      const { keyCount, filename } = exportPersonalBackup();
+      showHubToast(keyCount > 0 ? `✓ 已导出 ${keyCount} 项数据：${filename}` : `已导出空备份：${filename}`);
+    } },
+    { group: '快捷操作', icon: '⬆', title: '导入全站本机数据备份 (JSON)', sub: '从备份文件恢复本机记录', hint: 'Restore', run: () => { triggerPersonalBackupImport(); } },
+  ];
+}
+
+function buildCmdkItems(rawQuery) {
+  const q = rawQuery.trim();
+  const ql = q.toLowerCase();
+  const results = [];
+
+  if (q) {
+    results.push({
+      group: '跨库搜索',
+      icon: '🔍',
+      title: `在「一听」播客库中检索「${q}」`,
+      sub: `跳转至 /podcast/?q=${q}`,
+      hint: 'Enter',
+      run: () => {
+        window.location.href = siteUrl(`podcast/?q=${encodeURIComponent(q)}`);
+      },
+    });
+  }
+
+  const base = getBaseCommands();
+  const matchedBase = q
+    ? base.filter((c) => `${c.group} ${c.title} ${c.sub}`.toLowerCase().includes(ql))
+    : base;
+  results.push(...matchedBase);
+
+  if (q) {
+    const albumHits = cmdkCatalog.albums
+      .filter((a) => `${a.title} ${a.artist} ${a.genre} ${a.year}`.toLowerCase().includes(ql))
+      .slice(0, 6)
+      .map((a) => ({
+        group: '一碟 · 唱片',
+        icon: '💿',
+        title: a.title,
+        sub: `${a.artist} · ${a.year} · ${a.genre}`,
+        hint: 'Vinyl',
+        run: () => {
+          window.location.href = siteUrl(`vinyl/?album=${encodeURIComponent(a.id)}`);
+        },
+      }));
+    results.push(...albumHits);
+
+    const filmHits = cmdkCatalog.films
+      .filter((f) => `${f.title} ${f.originalTitle} ${f.director} ${f.genre} ${f.year}`.toLowerCase().includes(ql))
+      .slice(0, 6)
+      .map((f) => ({
+        group: '一影 · 电影',
+        icon: '🎞',
+        title: f.title,
+        sub: `${f.director} · ${f.year} · ${f.genre}`,
+        hint: 'Film',
+        run: () => {
+          window.location.href = siteUrl(`film/?film=${encodeURIComponent(f.id)}`);
+        },
+      }));
+    results.push(...filmHits);
+
+    const bitHits = [];
+    for (const t of cmdkCatalog.tips) {
+      if (`${t.title} ${t.subtitle} ${t.category} ${t.snippet}`.toLowerCase().includes(ql)) {
+        bitHits.push({
+          group: '一技 · 题库',
+          icon: '⚡',
+          title: t.title,
+          sub: `${t.category} · ${t.subtitle || ''}`,
+          hint: 'Tip',
+          run: () => { window.location.href = siteUrl('qotd/#tips'); },
+        });
+      }
+      if (bitHits.length >= 6) break;
+    }
+    if (bitHits.length < 6) {
+      for (const item of cmdkCatalog.questions) {
+        if (`${item.question} ${item.category}`.toLowerCase().includes(ql)) {
+          bitHits.push({
+            group: '一技 · 题库',
+            icon: '🧠',
+            title: item.question,
+            sub: item.category,
+            hint: 'Q&A',
+            run: () => { window.location.href = siteUrl('qotd/#questions'); },
+          });
+        }
+        if (bitHits.length >= 6) break;
+      }
+    }
+    if (bitHits.length < 6) {
+      for (const b of cmdkCatalog.bugs) {
+        if (`${b.title} ${b.lang} ${b.category} ${b.cwe}`.toLowerCase().includes(ql)) {
+          bitHits.push({
+            group: '一技 · 题库',
+            icon: '🐞',
+            title: b.title,
+            sub: `${b.lang} · ${b.category}`,
+            hint: 'Bug',
+            run: () => { window.location.href = siteUrl('qotd/#bugs'); },
+          });
+        }
+        if (bitHits.length >= 6) break;
+      }
+    }
+    results.push(...bitHits);
+  }
+
+  return results;
+}
+
+function renderCmdkList() {
+  const input = document.getElementById('cmdkInput');
+  const listEl = document.getElementById('cmdkList');
+  if (!input || !listEl) return;
+
+  cmdkItems = buildCmdkItems(input.value);
+  if (cmdkActiveIdx >= cmdkItems.length) cmdkActiveIdx = 0;
+  if (cmdkActiveIdx < 0) cmdkActiveIdx = Math.max(0, cmdkItems.length - 1);
+
+  if (cmdkItems.length === 0) {
+    listEl.innerHTML = `<div class="cmdk-empty">没有匹配的页面或条目</div>`;
+    return;
+  }
+
+  let html = '';
+  let lastGroup = '';
+  cmdkItems.forEach((item, idx) => {
+    if (item.group !== lastGroup) {
+      lastGroup = item.group;
+      html += `<div class="cmdk-group-label">${escapeHtml(item.group)}</div>`;
+    }
+    html += `
+      <button type="button" class="cmdk-item ${idx === cmdkActiveIdx ? 'active' : ''}" data-cmdk-idx="${idx}">
+        <span class="cmdk-item-main">
+          <span class="cmdk-item-icon">${escapeHtml(item.icon)}</span>
+          <span class="cmdk-item-text">
+            <span class="cmdk-item-title" style="display:block;">${escapeHtml(item.title)}</span>
+            ${item.sub ? `<span class="cmdk-item-sub" style="display:block;">${escapeHtml(item.sub)}</span>` : ''}
+          </span>
+        </span>
+        ${item.hint ? `<span class="cmdk-item-hint">${escapeHtml(item.hint)}</span>` : ''}
+      </button>
+    `;
+  });
+  listEl.innerHTML = html;
+
+  const activeEl = listEl.querySelector('.cmdk-item.active');
+  activeEl?.scrollIntoView?.({ block: 'nearest' });
+}
+
+function openCmdk() {
+  const backdrop = document.getElementById('cmdkBackdrop');
+  const input = document.getElementById('cmdkInput');
+  if (!backdrop || !input) return;
+  cmdkOpen = true;
+  cmdkActiveIdx = 0;
+  input.value = '';
+  backdrop.classList.add('open');
+  renderCmdkList();
+  requestAnimationFrame(() => input.focus());
+
+  loadCmdkCatalog().then(() => {
+    if (cmdkOpen) renderCmdkList();
+  });
+}
+
+function closeCmdk() {
+  const backdrop = document.getElementById('cmdkBackdrop');
+  if (!backdrop) return;
+  cmdkOpen = false;
+  backdrop.classList.remove('open');
+}
+
+function runCmdkItem(idx) {
+  const item = cmdkItems[idx];
+  if (!item) return;
+  closeCmdk();
+  item.run();
+}
+
+function mountCommandPalette(dateEl) {
+  if (typeof document === 'undefined' || !document.body) return;
+
+  const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent || '');
+  const shortLabel = isMac ? '⌘K' : 'Ctrl K';
+
+  // Mount trigger button in .clock-box
+  if (!document.getElementById('cmdkTriggerBtn')) {
+    const clockBox = dateEl?.parentElement || document.querySelector?.('.clock-box');
+    if (clockBox) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'cmdkTriggerBtn';
+      btn.className = 'cmdk-trigger-btn';
+      btn.textContent = shortLabel;
+      btn.title = `快捷命令面板 (${shortLabel})`;
+      btn.setAttribute('aria-label', '打开快捷命令面板');
+      btn.addEventListener('click', openCmdk);
+      if (typeof clockBox.prepend === 'function') {
+        clockBox.prepend(btn);
+      } else {
+        clockBox.appendChild(btn);
+      }
+    }
+  }
+
+  if (!document.getElementById('cmdkBackdrop')) {
+    const backdrop = document.createElement('div');
+    backdrop.id = 'cmdkBackdrop';
+    backdrop.className = 'cmdk-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', '快捷命令面板');
+    backdrop.innerHTML = `
+      <div class="cmdk-dialog">
+        <div class="cmdk-input-wrap">
+          <span class="cmdk-input-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            class="cmdk-input"
+            id="cmdkInput"
+            placeholder="跳页面、搜唱片/电影/播客/一技，或执行备份与切换主题..."
+            autocomplete="off"
+          />
+          <span class="kbd">Esc</span>
+        </div>
+        <div class="cmdk-list" id="cmdkList"></div>
+        <div class="cmdk-footer">
+          <span>↑↓ 选择 · Enter 执行 · ${escapeHtml(shortLabel)} 随时唤起</span>
+          <span>DEV // HUB Command</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeCmdk();
+    });
+
+    const input = document.getElementById('cmdkInput');
+    input.addEventListener('input', () => {
+      cmdkActiveIdx = 0;
+      renderCmdkList();
+    });
+
+    const listEl = document.getElementById('cmdkList');
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cmdk-idx]');
+      if (!btn) return;
+      runCmdkItem(Number(btn.dataset.cmdkIdx));
+    });
+    listEl.addEventListener('mousemove', (e) => {
+      const btn = e.target.closest('[data-cmdk-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.cmdkIdx);
+      if (idx !== cmdkActiveIdx) {
+        cmdkActiveIdx = idx;
+        listEl.querySelectorAll('.cmdk-item').forEach((el, i) => el.classList.toggle('active', i === cmdkActiveIdx));
+      }
+    });
+  }
+
+  if (!cmdkKeyBound) {
+    cmdkKeyBound = true;
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (cmdkOpen) closeCmdk();
+          else openCmdk();
+          return;
+        }
+        if (!cmdkOpen) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeCmdk();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (cmdkItems.length > 0) {
+            cmdkActiveIdx = (cmdkActiveIdx + 1) % cmdkItems.length;
+            renderCmdkList();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (cmdkItems.length > 0) {
+            cmdkActiveIdx = (cmdkActiveIdx - 1 + cmdkItems.length) % cmdkItems.length;
+            renderCmdkList();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          runCmdkItem(cmdkActiveIdx);
+        }
+      },
+      true
+    );
   }
 }

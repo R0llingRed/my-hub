@@ -19,6 +19,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SOURCES_PATH = path.join(ROOT_DIR, 'data/podcast-sources.json');
 const INDEX_PATH = path.join(ROOT_DIR, 'data/podcast-index.json');
+const META_PATH = path.join(ROOT_DIR, 'data/podcast-meta.json');
 const PENDING_PATH = path.join(ROOT_DIR, 'data/podcast-pending.json');
 
 // ==================== 基础工具 ====================
@@ -29,6 +30,35 @@ function readJson(filePath, fallback = null) {
 
 function writeJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+export function buildPodcastMeta(indexData) {
+  const shows = indexData.shows || [];
+  const episodes = indexData.episodes || [];
+  const counts = {};
+  const uniqueGuests = new Set();
+
+  for (const s of shows) counts[s.id] = 0;
+  for (const ep of episodes) {
+    if (ep.showId && counts[ep.showId] !== undefined) {
+      counts[ep.showId] += 1;
+    }
+    for (const g of ep.guests || []) {
+      if (g) uniqueGuests.add(g);
+    }
+  }
+
+  return {
+    updatedAt: indexData.meta?.updatedAt || getTodayShanghai(),
+    showCount: shows.length,
+    episodeCount: episodes.length,
+    guestCount: uniqueGuests.size,
+    shows: shows.map((s) => ({
+      id: s.id,
+      name: s.name,
+      count: counts[s.id] || 0,
+    })),
+  };
 }
 
 function getTodayShanghai() {
@@ -547,6 +577,7 @@ function cmdMerge(opts) {
       host: s.host,
       accent: s.accent,
       tagline: s.tagline,
+      appleId: s.appleId || null,
       rssUrl: s.rssUrl || '',
       xiaoyuzhouUrl: s.xiaoyuzhouUrl || '',
     })),
@@ -555,6 +586,7 @@ function cmdMerge(opts) {
   };
 
   writeJson(INDEX_PATH, nextIndex);
+  writeJson(META_PATH, buildPodcastMeta(nextIndex));
 
   const remainingPending = pending.filter(
     (p) => !consumedGuids.has(String(p.guid)) && !consumedTitleKeys.has(normalizeTitleKey(p.showId, p.title))
@@ -652,6 +684,24 @@ function cmdValidate() {
   console.log(`索引统计: ${(sources.shows || []).length} 档节目，共 ${(indexData.episodes || []).length} 期单集`);
   for (const s of sources.shows || []) {
     console.log(`  - ${s.id.padEnd(6)} ${s.name}: ${counts[s.id] || 0} 期`);
+  }
+
+  if (fs.existsSync(META_PATH)) {
+    const metaData = readJson(META_PATH);
+    if (
+      metaData.showCount !== (indexData.shows || []).length ||
+      metaData.episodeCount !== (indexData.episodes || []).length
+    ) {
+      errors.push(
+        `podcast-meta.json 与 podcast-index.json 不一致 (meta: ${metaData.showCount}/${metaData.episodeCount}, index: ${(indexData.shows || []).length}/${(indexData.episodes || []).length})`
+      );
+    } else {
+      console.log(
+        `轻量索引: data/podcast-meta.json 一致 (${metaData.showCount} 档 / ${metaData.episodeCount} 期 / ${metaData.guestCount} 位嘉宾)`
+      );
+    }
+  } else {
+    console.log('提示: 尚未生成 data/podcast-meta.json');
   }
 
   if (errors.length > 0) {

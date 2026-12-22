@@ -4,6 +4,7 @@ import {
   buildFallbackCover,
   copyText,
   escapeHtml,
+  exportPersonalBackup,
   fetchCuratedDigest,
   fetchFilmPoster,
   fetchGeekDigest,
@@ -17,7 +18,9 @@ import {
   isSameNbaTeam,
   onTimeModeChange,
   setTimeModePref,
+  showHubToast,
   startClock,
+  triggerPersonalBackupImport,
 } from './common.js';
 
 // 1. 渲染基础配置与顶部时钟
@@ -555,6 +558,18 @@ async function initPodcastWidget() {
   }
 
   try {
+    const metaPath = SITE_CONFIG.podcast?.metaPath || './data/podcast-meta.json';
+    const metaRes = await fetch(metaPath);
+    if (metaRes.ok) {
+      const meta = await metaRes.json();
+      if (statsEl && Number.isFinite(meta?.showCount) && Number.isFinite(meta?.episodeCount)) {
+        statsEl.textContent = `${meta.showCount} 档节目 · ${meta.episodeCount} 期`;
+        return;
+      }
+    }
+  } catch (_) {}
+
+  try {
     const indexPath = SITE_CONFIG.podcast?.indexPath || './data/podcast-index.json';
     const res = await fetch(indexPath);
     if (!res.ok) return;
@@ -563,6 +578,63 @@ async function initPodcastWidget() {
       statsEl.textContent = `${data.shows.length} 档节目 · ${data.episodes.length} 期`;
     }
   } catch (_) {}
+}
+
+// 9.6 首页 Hana 卡片联动最新周更（解析同源 hana/index.html）
+async function initHanaWidget() {
+  const titleEl = document.getElementById('hanaCardTitle');
+  const descEl = document.getElementById('hanaCardDesc');
+  const dateEl = document.getElementById('hanaCardDate');
+  const countEl = document.getElementById('hanaCardCount');
+  if (!titleEl || typeof DOMParser === 'undefined') return;
+
+  try {
+    const res = await fetch('./hana/index.html', { cache: 'no-store' });
+    if (!res.ok) return;
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const latestTitle = doc.querySelector('.hana-title')?.textContent?.trim();
+    const latestDate = doc.querySelector('.hana-piece-date')?.textContent?.trim();
+    const latestExcerpt = (
+      doc.querySelector('#hana-root .hana-prose p')?.textContent ||
+      doc.querySelector('#hana-root .hana-poem')?.textContent ||
+      ''
+    )
+      .replace(/\s+/g, ' ')
+      .trim();
+    const archiveCount = doc.querySelectorAll('.hana-archive-item').length;
+    const totalCount = latestTitle ? 1 + archiveCount : archiveCount;
+
+    if (latestTitle) titleEl.textContent = latestTitle;
+    if (latestExcerpt && descEl) descEl.textContent = latestExcerpt;
+    if (latestDate && dateEl) {
+      const shortMeta = latestDate.split('·').map((s) => s.trim()).slice(0, 2).join(' · ');
+      dateEl.textContent = shortMeta || latestDate;
+    }
+    if (totalCount > 0 && countEl) {
+      countEl.textContent = `共 ${totalCount} 篇 →`;
+    }
+  } catch (_) {}
+}
+
+// 9.7 首页本机备份导出/导入按钮
+const btnExportBackup = document.getElementById('btnExportBackup');
+const btnImportBackup = document.getElementById('btnImportBackup');
+if (btnExportBackup) {
+  btnExportBackup.addEventListener('click', () => {
+    const { keyCount, filename } = exportPersonalBackup();
+    showHubToast(keyCount > 0 ? `✓ 已导出 ${keyCount} 项数据：${filename}` : `已导出空备份：${filename}`);
+  });
+}
+if (btnImportBackup) {
+  btnImportBackup.addEventListener('click', () => {
+    triggerPersonalBackupImport({
+      onImported: ({ importedKeys }) => {
+        showHubToast(`✓ 已恢复 ${importedKeys.length} 项本机数据，即将刷新...`, 2000);
+        setTimeout(() => window.location.reload(), 900);
+      },
+    });
+  });
 }
 
 // 10. 键盘快捷键 (1 - 8)
@@ -600,3 +672,4 @@ initDigestWidget();
 initQotdWidget();
 initNbaWidget();
 initPodcastWidget();
+initHanaWidget();

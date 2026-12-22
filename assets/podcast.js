@@ -37,6 +37,15 @@ let activeDrawerEpId = null;
 let drawerNoteTimer = null;
 let visibleCount = PAGE_SIZE;
 
+const GUEST_PREVIEW_LIMIT = 6;
+const expandedGuests = new Set();
+const fullExpandedGuests = new Set();
+let onlyMultiEpGuests = false;
+
+const ERA_PREVIEW_LIMIT = 6;
+const expandedEras = new Set();
+const fullExpandedEras = new Set();
+
 function flushDrawerNote() {
   if (drawerNoteTimer) {
     clearTimeout(drawerNoteTimer);
@@ -82,6 +91,37 @@ function patchEpState(epId, patch) {
 
 function isSafeHttpUrl(url) {
   return typeof url === 'string' && /^https?:\/\//i.test(url);
+}
+
+function resolveCnApplePodcastLink(rawUrl, showMeta) {
+  if (isSafeHttpUrl(rawUrl)) {
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.hostname.toLowerCase() === 'podcasts.apple.com') {
+        const pathParts = parsed.pathname.split('/').filter(Boolean);
+        if (pathParts[0] && pathParts[0].toLowerCase() === 'cn') {
+          return { url: parsed.toString(), isShowFallback: false };
+        }
+        if (pathParts[0] && /^[a-z]{2}$/i.test(pathParts[0])) {
+          pathParts[0] = 'cn';
+          parsed.pathname = `/${pathParts.join('/')}`;
+        } else {
+          parsed.pathname = `/cn/${pathParts.join('/')}`;
+        }
+        return { url: parsed.toString(), isShowFallback: false };
+      }
+      return { url: parsed.toString(), isShowFallback: false };
+    } catch (_) {
+      return { url: rawUrl, isShowFallback: false };
+    }
+  }
+  if (showMeta?.appleId) {
+    return {
+      url: `https://podcasts.apple.com/cn/podcast/id${encodeURIComponent(showMeta.appleId)}`,
+      isShowFallback: true,
+    };
+  }
+  return { url: '', isShowFallback: false };
 }
 
 // ==================== 文本高亮与检索引擎 ====================
@@ -531,28 +571,89 @@ function renderTimelineView(results) {
     (e) => !orderedEras.includes(e)
   );
   const allEras = [...orderedEras, ...extraEras];
+  const expandedCount = allEras.filter((era) => expandedEras.has(era)).length;
+  const allExpanded = allEras.length > 0 && expandedCount === allEras.length;
 
   return `
+    <div class="guests-toolbar">
+      <div class="guests-toolbar-info">
+        共 ${allEras.length} 个时代 · ${withEra.length} 期单集 · 已展开 ${expandedCount} 个
+      </div>
+      <div class="guests-toolbar-actions">
+        <button type="button" class="btn btn-sm" id="btnExpandAllEras" ${allExpanded ? 'disabled' : ''}>全部展开</button>
+        <button type="button" class="btn btn-sm" id="btnCollapseAllEras" ${expandedEras.size === 0 ? 'disabled' : ''}>全部收起</button>
+      </div>
+    </div>
+    <div class="era-jump-bar" aria-label="朝代快速跳转">
+      ${allEras
+        .map((era) => {
+          const count = withEra.filter((r) => r.ep.era === era).length;
+          return `<button type="button" class="podcast-chip ${expandedEras.has(era) ? 'active' : ''}" data-jump-era="${escapeHtml(era)}">${escapeHtml(era)} (${count})</button>`;
+        })
+        .join('')}
+    </div>
     <div class="timeline-section">
       ${allEras
         .map((era) => {
           const items = withEra.filter((r) => r.ep.era === era);
-          const shown = items.slice(0, 8);
+          const isExpanded = expandedEras.has(era);
+          const isFullExpanded = fullExpandedEras.has(era);
+          const shown = isFullExpanded ? items : items.slice(0, ERA_PREVIEW_LIMIT);
+          const extraCount = items.length - ERA_PREVIEW_LIMIT;
+
+          const showNames = Array.from(new Set(items.map((r) => r.ep.show).filter(Boolean)));
+          const tagCounts = new Map();
+          for (const r of items) {
+            for (const t of r.ep.tags || []) {
+              tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+            }
+          }
+          const topTags = Array.from(tagCounts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 4)
+            .map(([t]) => `#${t}`);
+          const previewText = [`节目：${showNames.slice(0, 4).join('、')}${showNames.length > 4 ? '等' : ''}`];
+          if (topTags.length > 0) previewText.push(`热词：${topTags.join(' ')}`);
+
           return `
-            <section class="era-band">
+            <section class="era-band ${isExpanded ? 'is-expanded' : ''}" data-era-section="${escapeHtml(era)}">
               <div class="era-band-head">
-                <h2 class="era-title">
-                  <span>🕰 ${escapeHtml(era)}</span>
-                  <span class="tag">${items.length} 期</span>
-                </h2>
-                <button type="button" class="podcast-chip" data-filter-term="${escapeHtml(era)}">按「${escapeHtml(era)}」检索 →</button>
-              </div>
-              <div class="podcast-list">
-                ${shown.map(renderEpisodeCard).join('')}
+                <button
+                  type="button"
+                  class="era-band-toggle"
+                  data-toggle-era="${escapeHtml(era)}"
+                  aria-expanded="${isExpanded ? 'true' : 'false'}"
+                >
+                  <h2 class="era-title">
+                    <span class="era-chevron" aria-hidden="true">▸</span>
+                    <span>🕰 ${escapeHtml(era)}</span>
+                    <span class="tag">${items.length} 期</span>
+                  </h2>
+                  <div class="era-meta-preview">${escapeHtml(previewText.join(' · '))}</div>
+                </button>
+                <button type="button" class="podcast-chip" style="flex-shrink:0;" data-filter-term="${escapeHtml(era)}">按「${escapeHtml(era)}」检索 →</button>
               </div>
               ${
-                items.length > 8
-                  ? `<div style="text-align:center;margin-top:10px;"><button type="button" class="btn btn-sm" data-filter-term="${escapeHtml(era)}">按「${escapeHtml(era)}」查看全部 ${items.length} 期 →</button></div>`
+                isExpanded
+                  ? `
+                    <div class="era-body">
+                      <div class="podcast-list">
+                        ${shown.map(renderEpisodeCard).join('')}
+                      </div>
+                      <div class="era-body-actions">
+                        ${
+                          extraCount > 0
+                            ? `<button type="button" class="btn btn-sm" data-toggle-era-full="${escapeHtml(era)}">${
+                                isFullExpanded
+                                  ? `收起至前 ${ERA_PREVIEW_LIMIT} 期 ▴`
+                                  : `展开其余 ${extraCount} 期 ▾`
+                              }</button>`
+                            : ''
+                        }
+                        <button type="button" class="btn btn-sm" data-filter-term="${escapeHtml(era)}">在主题检索中查看全部 ${items.length} 期 →</button>
+                      </div>
+                    </div>
+                  `
                   : ''
               }
             </section>
@@ -580,42 +681,109 @@ function renderGuestsView(results) {
     `;
   }
 
-  const entries = Array.from(guestMap.entries()).sort((a, b) => b[1].length - a[1].length);
+  const allEntries = Array.from(guestMap.entries()).sort(
+    (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'zh-CN')
+  );
+  const multiGuestCount = allEntries.filter(([, eps]) => eps.length >= 2).length;
+  const entries = onlyMultiEpGuests ? allEntries.filter(([, eps]) => eps.length >= 2) : allEntries;
+
+  if (entries.length === 0) {
+    return `
+      <div class="guests-toolbar">
+        <div class="guests-toolbar-info">当前筛选下暂无出现 ≥2 期的常驻嘉宾（共 ${allEntries.length} 位单期嘉宾）</div>
+        <div class="guests-toolbar-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="btnToggleMultiGuests">查看全部 ${allEntries.length} 位嘉宾</button>
+        </div>
+      </div>
+    `;
+  }
+
   const visibleEntries = entries.slice(0, visibleCount);
   const remaining = entries.length - visibleEntries.length;
+  const expandedVisibleCount = visibleEntries.filter(([g]) => expandedGuests.has(g)).length;
+  const allVisibleExpanded = visibleEntries.length > 0 && expandedVisibleCount === visibleEntries.length;
 
   return `
+    <div class="guests-toolbar">
+      <div class="guests-toolbar-info">
+        共 ${entries.length} 位嘉宾${onlyMultiEpGuests ? '（仅常驻）' : ''} · 当前显示 ${visibleEntries.length} 位 · 已展开 ${expandedVisibleCount} 位
+      </div>
+      <div class="guests-toolbar-actions">
+        <button type="button" class="btn btn-sm ${onlyMultiEpGuests ? 'btn-primary' : ''}" id="btnToggleMultiGuests">
+          ★ 仅看常驻 (≥2期 · ${multiGuestCount})
+        </button>
+        <button type="button" class="btn btn-sm" id="btnExpandAllGuests" ${allVisibleExpanded ? 'disabled' : ''}>展开当前页</button>
+        <button type="button" class="btn btn-sm" id="btnCollapseAllGuests" ${expandedGuests.size === 0 ? 'disabled' : ''}>全部收起</button>
+      </div>
+    </div>
     <div class="guest-grid">
       ${visibleEntries
         .map(([guest, eps]) => {
+          const isExpanded = expandedGuests.has(guest);
+          const isFullExpanded = fullExpandedGuests.has(guest);
+          const shows = Array.from(new Set(eps.map((e) => e.show).filter(Boolean)));
           const books = Array.from(new Set(eps.flatMap((e) => e.books || [])));
+          const metaParts = [`节目：${shows.join('、')}`];
+          if (books.length > 0) metaParts.push(`著作：${books.join(' / ')}`);
+          const shownEps = isFullExpanded ? eps : eps.slice(0, GUEST_PREVIEW_LIMIT);
+          const extraCount = eps.length - GUEST_PREVIEW_LIMIT;
+
           return `
-            <section class="guest-card">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <h3 style="margin:0;font-size:16px;font-weight:600;">👤 ${escapeHtml(guest)}</h3>
-                <button type="button" class="podcast-chip" data-filter-term="${escapeHtml(guest)}">${eps.length} 期</button>
-              </div>
+            <section class="guest-card ${isExpanded ? 'is-expanded' : ''}">
+              <button
+                type="button"
+                class="guest-card-toggle"
+                data-toggle-guest="${escapeHtml(guest)}"
+                aria-expanded="${isExpanded ? 'true' : 'false'}"
+              >
+                <div class="guest-head-row">
+                  <div class="guest-name-wrap">
+                    <span class="guest-chevron" aria-hidden="true">▸</span>
+                    <h3 style="margin:0;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">👤 ${escapeHtml(guest)}</h3>
+                  </div>
+                  <span class="podcast-chip" style="pointer-events:none;flex-shrink:0;">${eps.length} 期</span>
+                </div>
+                <div class="guest-meta-line">${escapeHtml(metaParts.join(' · '))}</div>
+              </button>
               ${
-                books.length > 0
-                  ? `<div style="font-size:12px;color:var(--text-muted);">关联著作：${escapeHtml(books.join(' / '))}</div>`
+                isExpanded
+                  ? `
+                    <div class="guest-body">
+                      ${
+                        books.length > 0
+                          ? `<div style="font-size:12px;color:var(--text-muted);line-height:1.5;">关联著作：${escapeHtml(books.join(' / '))}</div>`
+                          : ''
+                      }
+                      ${shownEps
+                        .map(
+                          (ep) => `
+                            <button type="button" class="guest-ep-item" data-open-ep="${escapeHtml(ep.id)}">
+                              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:3px;">
+                                ${escapeHtml(ep.show)} · ${escapeHtml(ep.ep)} · ${escapeHtml(ep.date)}
+                              </div>
+                              <div style="font-size:13px;font-weight:500;color:var(--text);line-height:1.45;">
+                                ${escapeHtml(ep.title)}
+                              </div>
+                            </button>
+                          `
+                        )
+                        .join('')}
+                      <div class="guest-body-actions">
+                        ${
+                          extraCount > 0
+                            ? `<button type="button" class="btn btn-sm" data-toggle-guest-full="${escapeHtml(guest)}">${
+                                isFullExpanded
+                                  ? `收起至最近 ${GUEST_PREVIEW_LIMIT} 期 ▴`
+                                  : `展开其余 ${extraCount} 期 ▾`
+                              }</button>`
+                            : '<span></span>'
+                        }
+                        <button type="button" class="podcast-chip" data-filter-term="${escapeHtml(guest)}">🔍 主题检索全部 ${eps.length} 期 →</button>
+                      </div>
+                    </div>
+                  `
                   : ''
               }
-              <div style="display:flex;flex-direction:column;gap:7px;">
-                ${eps
-                  .map(
-                    (ep) => `
-                      <button type="button" class="guest-ep-item" data-open-ep="${escapeHtml(ep.id)}">
-                        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:3px;">
-                          ${escapeHtml(ep.show)} · ${escapeHtml(ep.ep)} · ${escapeHtml(ep.date)}
-                        </div>
-                        <div style="font-size:13px;font-weight:500;color:var(--text);line-height:1.45;">
-                          ${escapeHtml(ep.title)}
-                        </div>
-                      </button>
-                    `
-                  )
-                  .join('')}
-              </div>
             </section>
           `;
         })
@@ -685,7 +853,7 @@ function openDrawer(epId) {
   const guestsLine = (ep.guests || []).length > 0 ? ep.guests.join('、') : '单口 / 主播对谈';
   const booksLine = (ep.books || []).length > 0 ? ep.books.join('、') : '';
   const safeXyz = isSafeHttpUrl(ep.showXyzUrl) ? ep.showXyzUrl : '';
-  const safeApple = isSafeHttpUrl(ep.appleUrl) ? ep.appleUrl : '';
+  const appleLink = resolveCnApplePodcastLink(ep.appleUrl, showMeta);
   const queryToCopy = ep.searchQuery || `${ep.show} ${ep.title}`;
 
   drawerBody.innerHTML = `
@@ -777,8 +945,10 @@ function openDrawer(epId) {
             : ''
         }
         ${
-          safeApple
-            ? `<a class="btn btn-sm" href="${escapeHtml(safeApple)}" target="_blank" rel="noopener noreferrer">Apple Podcasts ↗</a>`
+          appleLink.url
+            ? `<a class="btn btn-sm" href="${escapeHtml(appleLink.url)}" target="_blank" rel="noopener noreferrer">${
+                appleLink.isShowFallback ? 'Apple Podcasts 节目页 ↗' : 'Apple Podcasts 国区 ↗'
+              }</a>`
             : ''
         }
       </div>
@@ -786,6 +956,7 @@ function openDrawer(epId) {
   `;
 
   drawerBackdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
 
   const noteEl = document.getElementById('drawerNoteInput');
   noteEl.addEventListener('input', () => {
@@ -828,6 +999,7 @@ function closeDrawer() {
   flushDrawerNote();
   activeDrawerEpId = null;
   drawerBackdrop.classList.remove('open');
+  document.body.style.overflow = '';
 }
 
 // ==================== 事件绑定 ====================
@@ -857,7 +1029,16 @@ exampleBtns.forEach((btn) => {
 
 viewTabs.forEach((btn) => {
   btn.addEventListener('click', () => {
-    activeView = btn.dataset.view || 'search';
+    const nextView = btn.dataset.view || 'search';
+    if (activeView === 'guests' && nextView !== 'guests') {
+      expandedGuests.clear();
+      fullExpandedGuests.clear();
+    }
+    if (activeView === 'timeline' && nextView !== 'timeline') {
+      expandedEras.clear();
+      fullExpandedEras.clear();
+    }
+    activeView = nextView;
     visibleCount = PAGE_SIZE;
     render();
   });
@@ -904,7 +1085,132 @@ contentEl.addEventListener('click', async (e) => {
     activeStatus = 'all';
     activeView = 'search';
     visibleCount = PAGE_SIZE;
+    onlyMultiEpGuests = false;
+    expandedGuests.clear();
+    fullExpandedGuests.clear();
+    expandedEras.clear();
+    fullExpandedEras.clear();
     render();
+    return;
+  }
+
+  const expandAllErasBtn = e.target.closest('#btnExpandAllEras');
+  if (expandAllErasBtn) {
+    contentEl.querySelectorAll('[data-toggle-era]').forEach((btn) => {
+      const era = btn.dataset.toggleEra;
+      if (era) expandedEras.add(era);
+    });
+    render();
+    return;
+  }
+
+  const collapseAllErasBtn = e.target.closest('#btnCollapseAllEras');
+  if (collapseAllErasBtn) {
+    expandedEras.clear();
+    fullExpandedEras.clear();
+    render();
+    return;
+  }
+
+  const jumpEraBtn = e.target.closest('[data-jump-era]');
+  if (jumpEraBtn) {
+    const era = jumpEraBtn.dataset.jumpEra;
+    if (era) {
+      expandedEras.add(era);
+      render();
+      const target = contentEl.querySelector(`[data-era-section="${CSS.escape(era)}"]`);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
+
+  const toggleEraFullBtn = e.target.closest('[data-toggle-era-full]');
+  if (toggleEraFullBtn) {
+    e.stopPropagation();
+    const era = toggleEraFullBtn.dataset.toggleEraFull;
+    if (era) {
+      if (fullExpandedEras.has(era)) {
+        fullExpandedEras.delete(era);
+      } else {
+        expandedEras.add(era);
+        fullExpandedEras.add(era);
+      }
+      render();
+    }
+    return;
+  }
+
+  const toggleEraBtn = e.target.closest('[data-toggle-era]');
+  if (toggleEraBtn) {
+    e.stopPropagation();
+    const era = toggleEraBtn.dataset.toggleEra;
+    if (era) {
+      if (expandedEras.has(era)) {
+        expandedEras.delete(era);
+        fullExpandedEras.delete(era);
+      } else {
+        expandedEras.add(era);
+      }
+      render();
+    }
+    return;
+  }
+
+  const toggleMultiGuestsBtn = e.target.closest('#btnToggleMultiGuests');
+  if (toggleMultiGuestsBtn) {
+    onlyMultiEpGuests = !onlyMultiEpGuests;
+    visibleCount = PAGE_SIZE;
+    render();
+    return;
+  }
+
+  const expandAllBtn = e.target.closest('#btnExpandAllGuests');
+  if (expandAllBtn) {
+    contentEl.querySelectorAll('[data-toggle-guest]').forEach((btn) => {
+      const g = btn.dataset.toggleGuest;
+      if (g) expandedGuests.add(g);
+    });
+    render();
+    return;
+  }
+
+  const collapseAllBtn = e.target.closest('#btnCollapseAllGuests');
+  if (collapseAllBtn) {
+    expandedGuests.clear();
+    fullExpandedGuests.clear();
+    render();
+    return;
+  }
+
+  const toggleGuestFullBtn = e.target.closest('[data-toggle-guest-full]');
+  if (toggleGuestFullBtn) {
+    e.stopPropagation();
+    const guest = toggleGuestFullBtn.dataset.toggleGuestFull;
+    if (guest) {
+      if (fullExpandedGuests.has(guest)) {
+        fullExpandedGuests.delete(guest);
+      } else {
+        expandedGuests.add(guest);
+        fullExpandedGuests.add(guest);
+      }
+      render();
+    }
+    return;
+  }
+
+  const toggleGuestBtn = e.target.closest('[data-toggle-guest]');
+  if (toggleGuestBtn) {
+    e.stopPropagation();
+    const guest = toggleGuestBtn.dataset.toggleGuest;
+    if (guest) {
+      if (expandedGuests.has(guest)) {
+        expandedGuests.delete(guest);
+        fullExpandedGuests.delete(guest);
+      } else {
+        expandedGuests.add(guest);
+      }
+      render();
+    }
     return;
   }
 

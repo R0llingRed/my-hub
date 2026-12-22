@@ -39,6 +39,7 @@ export const SITE_CONFIG = {
   },
 
   podcast: {
+    metaPath: './data/podcast-meta.json',
     indexPath: './data/podcast-index.json',
   },
 

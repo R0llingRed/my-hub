@@ -24,6 +24,7 @@ const progressTrack = document.getElementById('progressTrack');
 const progressFill = document.getElementById('progressFill');
 const audioTimeLabel = document.getElementById('audioTimeLabel');
 const btnToday = document.getElementById('btnToday');
+const btnAutoplayAlbum = document.getElementById('btnAutoplayAlbum');
 const btnToggleShelf = document.getElementById('btnToggleShelf');
 const shelfDrawer = document.getElementById('shelfDrawer');
 const btnCloseShelf = document.getElementById('btnCloseShelf');
@@ -41,10 +42,54 @@ let albums = [];
 let currentAlbumIdx = 0;
 let todayAlbumIdx = 0;
 let currentPreviews = {};
+let currentIndexedPreviews = {};
 let currentCoverUrl = '';
 let activeTrackIdx = -1;
 let isScrubbing = false;
+let albumAutoplay = false;
 let shelfMode = 'recent'; // 'recent' | 'all'
+
+function syncAlbumUrl(album, idx) {
+  if (!album) return;
+  const nextUrl =
+    idx === todayAlbumIdx
+      ? window.location.pathname
+      : `${window.location.pathname}?album=${encodeURIComponent(album.id)}`;
+  try {
+    history.replaceState(null, '', nextUrl);
+  } catch (_) {}
+}
+
+function getTrackPreview(album, trackIdx) {
+  const track = album?.tracks?.[trackIdx];
+  if (!track) return null;
+  return findTrackPreview(track.title, currentPreviews) || currentIndexedPreviews[trackIdx] || null;
+}
+
+function findFirstPlayableTrack(album, fromIdx = 0) {
+  const tracks = album?.tracks || [];
+  for (let i = fromIdx; i < tracks.length; i++) {
+    if (getTrackPreview(album, i)?.previewUrl) return i;
+  }
+  return -1;
+}
+
+function updateAutoplayBtn() {
+  if (!btnAutoplayAlbum) return;
+  const album = albums[currentAlbumIdx];
+  const hasPlayable = album ? findFirstPlayableTrack(album, 0) >= 0 : false;
+  btnAutoplayAlbum.style.display = hasPlayable ? 'inline-flex' : 'none';
+  btnAutoplayAlbum.classList.toggle('btn-primary', albumAutoplay);
+  btnAutoplayAlbum.textContent = albumAutoplay ? '⏹ 停止连播' : '▶ 巡礼连播';
+}
+
+function buildAppleMusicCnSearchUrl(album) {
+  return `https://music.apple.com/cn/search?term=${encodeURIComponent(`${album.artist} ${album.title}`)}`;
+}
+
+function isSafeCnAppleMusicUrl(url) {
+  return typeof url === 'string' && /^https:\/\/music\.apple\.com\/cn\//i.test(url);
+}
 
 // ==================== 个人听过打卡与笔记 ====================
 function loadAllNotes() {
@@ -156,6 +201,7 @@ function startMidnightCountdown() {
 }
 
 function stopPlayback() {
+  albumAutoplay = false;
   audio.pause();
   audio.currentTime = 0;
   vinylRecord.classList.remove('spinning');
@@ -164,6 +210,7 @@ function stopPlayback() {
   audioTimeLabel.textContent = '0:00 / 0:30';
   activeTrackIdx = -1;
   document.querySelectorAll('.track-item.active').forEach((el) => el.classList.remove('active'));
+  updateAutoplayBtn();
 }
 
 async function renderAlbum(idx, badgeText) {
@@ -191,6 +238,7 @@ async function renderAlbum(idx, badgeText) {
 
   renderPersonalLog(album);
   renderLineage(album);
+  syncAlbumUrl(album, idx);
 
   const fallbackCover = buildFallbackCover(album);
   currentCoverUrl = fallbackCover;
@@ -198,14 +246,18 @@ async function renderAlbum(idx, badgeText) {
   coverEl.src = fallbackCover;
 
   const q = encodeURIComponent(`${album.artist} ${album.title}`);
+  const hasDirectCnApple = isSafeCnAppleMusicUrl(album.appleMusicUrl);
+  const initialAppleHref = hasDirectCnApple ? album.appleMusicUrl : buildAppleMusicCnSearchUrl(album);
+  const initialAppleTitle = hasDirectCnApple ? '直达 Apple Music 国区专辑页' : '在 Apple Music 国区搜索此专辑';
   document.getElementById('listenLinks').innerHTML = `
     <a class="btn btn-sm" href="https://music.163.com/#/search/m/?s=${q}&type=10" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a>
     <a class="btn btn-sm" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
-    <a class="btn btn-sm" href="https://music.apple.com/search?term=${q}" target="_blank" rel="noopener noreferrer">Apple Music ↗</a>
+    <a class="btn btn-sm" id="appleMusicLink" href="${escapeHtml(initialAppleHref)}" title="${escapeHtml(initialAppleTitle)}" target="_blank" rel="noopener noreferrer">Apple Music 国区 ↗</a>
     <a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${q}+full+album" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
   `;
 
   currentPreviews = {};
+  currentIndexedPreviews = {};
   renderTracks(album, {});
 
   const meta = await fetchItunesMetadata(album);
@@ -214,7 +266,15 @@ async function renderAlbum(idx, badgeText) {
     currentCoverUrl = meta.artwork;
     coverEl.src = meta.artwork;
   }
+  if (!hasDirectCnApple && isSafeCnAppleMusicUrl(meta.appleMusicCnUrl)) {
+    const amEl = document.getElementById('appleMusicLink');
+    if (amEl) {
+      amEl.href = meta.appleMusicCnUrl;
+      amEl.title = '直达 Apple Music 国区专辑页';
+    }
+  }
   currentPreviews = meta.previews || {};
+  currentIndexedPreviews = meta.indexedPreviews || {};
   renderTracks(album, currentPreviews);
 }
 
@@ -222,7 +282,7 @@ function renderTracks(album, previews) {
   const listEl = document.getElementById('tracklist');
   listEl.innerHTML = album.tracks
     .map((track, i) => {
-      const matched = findTrackPreview(track.title, previews);
+      const matched = findTrackPreview(track.title, previews) || currentIndexedPreviews[i];
       const isActive = i === activeTrackIdx;
       return `
         <li class="track-item ${matched ? 'playable' : ''} ${isActive ? 'active' : ''}" data-idx="${i}">
@@ -244,6 +304,8 @@ function renderTracks(album, previews) {
       playTrack(Number(item.dataset.idx));
     });
   });
+
+  updateAutoplayBtn();
 }
 
 // ==================== 音乐血统与影响脉络 ====================
@@ -336,7 +398,7 @@ lineageCard?.addEventListener('click', (e) => {
 function playTrack(trackIdx) {
   const album = albums[currentAlbumIdx];
   const track = album.tracks[trackIdx];
-  const matched = findTrackPreview(track.title, currentPreviews);
+  const matched = findTrackPreview(track.title, currentPreviews) || currentIndexedPreviews[trackIdx];
   if (!matched?.previewUrl) return;
 
   // 与猜碟音频互斥
@@ -367,6 +429,16 @@ audio.addEventListener('pause', () => {
 });
 
 audio.addEventListener('ended', () => {
+  if (albumAutoplay) {
+    const album = albums[currentAlbumIdx];
+    const nextIdx = findFirstPlayableTrack(album, activeTrackIdx + 1);
+    if (nextIdx >= 0) {
+      playTrack(nextIdx);
+      return;
+    }
+    albumAutoplay = false;
+    updateAutoplayBtn();
+  }
   vinylRecord.classList.remove('spinning');
   progressFill.style.width = '0%';
   btnPlayPause.textContent = '▶ 重播';
@@ -432,6 +504,28 @@ btnPlayPause.addEventListener('click', () => {
     audio.pause();
   }
 });
+
+if (btnAutoplayAlbum) {
+  btnAutoplayAlbum.addEventListener('click', () => {
+    const album = albums[currentAlbumIdx];
+    if (!album) return;
+    if (albumAutoplay) {
+      albumAutoplay = false;
+      audio.pause();
+      updateAutoplayBtn();
+      return;
+    }
+    const firstIdx = findFirstPlayableTrack(album, 0);
+    if (firstIdx < 0) return;
+    albumAutoplay = true;
+    updateAutoplayBtn();
+    if (activeTrackIdx < 0 || audio.ended) {
+      playTrack(firstIdx);
+    } else if (audio.paused) {
+      audio.play().catch(() => {});
+    }
+  });
+}
 
 // ==================== 盲听猜碟小游戏 ====================
 const quizPanel = document.getElementById('quizPanel');
@@ -1176,6 +1270,17 @@ shelfDrawer.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && shelfDrawer.classList.contains('open')) {
     closeShelfDrawer();
+    return;
+  }
+  if (e.code === 'Space' && activeTrackIdx >= 0 && quizPanel.style.display === 'none') {
+    const tag = (e.target?.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'a') return;
+    e.preventDefault();
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
   }
 });
 
@@ -1183,7 +1288,13 @@ async function init() {
   const res = await fetch('../data/albums.json');
   albums = await res.json();
   todayAlbumIdx = getDailyAlbumIndex(albums.length, 0);
-  renderAlbum(todayAlbumIdx);
+  const albumParam = new URLSearchParams(window.location.search).get('album');
+  const requestedIdx = albumParam ? albums.findIndex((a) => a.id === albumParam) : -1;
+  if (requestedIdx >= 0 && requestedIdx !== todayAlbumIdx) {
+    renderAlbum(requestedIdx, `🔗 直达唱片 · #${String(requestedIdx + 1).padStart(2, '0')}`);
+  } else {
+    renderAlbum(todayAlbumIdx);
+  }
   renderShelf();
   startMidnightCountdown();
 }

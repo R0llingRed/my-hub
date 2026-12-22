@@ -1066,7 +1066,10 @@
 
           <div class="card-header" style="margin-bottom:8px;">
             <span class="card-kicker">Tracklist · 曲目表</span>
-            <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="trackCount">0 首</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn btn-sm" id="btnAutoplayAlbum" style="display:none;padding:3px 9px;font-size:11px;">▶ 巡礼连播</button>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="trackCount">0 首</span>
+            </div>
           </div>
 
           <ul class="tracklist" id="tracklist"></ul>
