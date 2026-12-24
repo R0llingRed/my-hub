@@ -1,251 +1,251 @@
 {
-  "date": "2026-12-24",
-  "edition": "早报 #028",
+  "date": "2026-12-25",
+  "edition": "早报 #029",
   "editor": "Muse",
-  "updatedAt": "2026-12-24T07:20:19+08:00",
-  "editorNote": "今日头条给本地推理与形式化验证：Inferrax 把 95B MoE 塞进 23 GiB，Anthropic 的 Rattle 则想把 LLM 写的代码一路证明到机器字节。其余取舍偏 agent 安全与权限边界——票据化秘密、四文件 agent 团队、桌面 agent 的安全门各占一席；V2EX 今日多为推广与生活帖，整版略过，末尾留一条字体里跑 Unix 的极客玩具透气。",
+  "updatedAt": "2026-12-25T07:21:52+08:00",
+  "editorNote": "圣诞节的流里节日帖占了不少，本期全部剔除，只留硬货。头条是黄仁勋宣布英伟达要做前沿模型公司，与开源阵营在华盛顿组队对抗 TRACE 法案互为镜像：开放权重正从技术路线变成地缘与政策议题。桌面 agent 同题出现两个（Freefall 与 Opensky）只取其一，其余给形式化验证、本地推理与许可证这三条慢变量。",
   "items": [
     {
-      "id": "muse-20261224-1",
+      "id": "muse-20261225-1",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-      "zhTitle": "Inferrax：Rust+Metal 在 23 GiB 里跑 95B MoE",
-      "url": "https://github.com/erfanzar/inferrex",
-      "discussUrl": "https://news.ycombinator.com/item?id=51022963",
-      "meta": "291 pts · 82 评论",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "zhTitle": "黄仁勋：英伟达要做前沿 AI 模型公司",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "discussUrl": "https://news.ycombinator.com/item?id=51036170",
+      "meta": "1035 pts · 633 评论",
       "tags": [
-        "本地推理",
-        "Apple Silicon",
-        "MoE"
+        "英伟达",
+        "开放模型",
+        "Nemotron"
       ],
-      "tldr": "一个从零写的 Rust + Metal 4.1 推理引擎，靠有界的专家常驻把 46.55 GiB 的 95B-A7B MoE 塞进约 23 GiB 统一内存，自带 OpenAI/Anthropic 兼容服务。",
+      "tldr": "黄仁勋在播客里把英伟达的开放模型从副业升格为战略：语言模型只求贴近前沿、靠后训练取胜，其余四个领域自称已定义前沿。",
       "bullets": [
-        "不走 Python、MLX runtime 或 llama.cpp：直接只读 mmap MLX SafeTensors，共享权重加载时重量化到 MXFP4/NVFP4（4.31 GiB → 2.27 GiB）。",
-        "核心是 selective MoE residency：每 token 只激活 512 个专家中的 10 个，路由后只从 SSD 读缺失专家，热专家钉在固定大小的 SLRU Metal slab 池里，号称全程 0 swap。",
-        "作者在 M5 Max 上的自测：95B 模型 19 GiB 专家缓存档峰值 23.19 GiB、91.1 tok/s，为全量加载 MLX 的 1.55 倍；Qwen4-35B-A3B 加 DFlash2 投机解码达 274.9 tok/s。均为作者自测口径。"
+        "他数了五条开放模型线：语言 Nemotron、物理 AI Cosmos、人形机器人 Groot、驾驶 Alpamayo、生物 BioNeMo，并称除语言外四条都已在前沿。",
+        "语言路线走联盟而非消费级聊天机器人：英伟达做核心、伙伴做微调与强化学习，点名 Perplexity、Mistral、Cognition；称 Nemotron-4 会非常接近前沿，Mistral 5 建在其基础上（12 月 17 日已发 Nano/Flash 开放权重预览）。",
+        "同一套逻辑延伸到安全：他主张企业 99% 的网络安全工作应由开放/免费模型完成，用免费模型群对抗攻击模型，点名 CrowdStrike、Palo Alto Networks、Cisco 为伙伴。"
       ],
-      "museTake": "对 Nick 搁置中的 Qwen4-35B-A3B 本地部署是个信号：瓶颈正从「内存够不够装下」变成「专家缓存策略」，但它只支持 Apple Silicon + Metal 4.1，新机选型时值得把统一内存档位再算一遍。"
+      "museTake": "对 Nick 做 LLM 安全审计最值得盯的是第三条：免费模型群做防御若成真，审计与检测的成本结构会变；但「贴近前沿 + 后训练」本质是卖铲子的换了个卖法，别把发布会口径当基准。"
     },
     {
-      "id": "muse-20261224-2",
+      "id": "muse-20261225-2",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "zhTitle": "开源 AI 支持者在华盛顿组队，矛头指向 TRACE 法案",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "discussUrl": "https://news.ycombinator.com/item?id=51027595",
+      "meta": "777 pts · 290 评论",
+      "tags": [
+        "开源 AI",
+        "TRACE 法案",
+        "政策"
+      ],
+      "tldr": "据 Semafor 12 月 23 日报道，Hugging Face、Mozilla 等正组建松散联盟进华盛顿，首要目标是要求平台核验模型下载者身份的 TRACE 法案。",
+      "bullets": [
+        "联盟成员据报包括 Hugging Face CEO Clément Delangue、Mozilla、DeFi Education Fund、Open Intelligence Foundation，由 Finney Foundation 协调、已开 Slack 串联各派系。",
+        "TRACE 法案为两党众议院提案，要求 Hugging Face、GitHub 等平台核验上传/下载某些来自中国、伊朗、朝鲜等国模型者的身份。",
+        "下一步是把论证从社交媒体搬进国会：DeFi Education Fund 计划 1 月中旬办面向议员与幕僚的网络安全峰会，另有带研究者上山的讨论。"
+      ],
+      "museTake": "下载实名制一旦落地，Nick 日常拉权重、做本地推理的链路会多一层身份与合规摩擦；这也是开放权重从技术议题变成贸易议题的标志，值得持续盯法案文本而非口号。"
+    },
+    {
+      "id": "muse-20261225-3",
       "source": "github",
       "sourceLabel": "GitHub",
       "title": "anthropics/rattle",
-      "zhTitle": "Anthropic 开源 Rattle：为 LLM 写代码时代准备的验证型语言",
+      "zhTitle": "Anthropic 开源 Rattle：可端到端验证的类 Rust 语言",
       "url": "https://github.com/anthropics/rattle",
       "discussUrl": "https://github.com/anthropics/rattle",
-      "meta": "★ 32387 · Rust",
+      "meta": "★ 32928 · Rust",
       "tags": [
         "形式化验证",
         "编程语言",
         "Anthropic"
       ],
-      "tldr": "Anthropic 放出研究预览 Rattle：一门类 Rust 的依赖类型语言，目标是把程序正确性一路证明到目标处理器上执行的字节。",
+      "tldr": "Anthropic 放出研究预览 Rattle：依赖类型、带契约证明，目标是把通用程序验证到目标处理器上执行的字节，但明确未经安全审计、不可用于生产。",
       "bullets": [
-        "函数带 requires/ensures 合约（用其证明助手 AnTT 表达），调用方先证明下标在界内，访问器就可以不做边界检查；合约被提升为 MIR 上的证明义务，后端需证明保持语义。",
-        "演示包括验证过的编译器、比 libdeflate 快约 1.5 倍的验证版 zlib、从实数物理证明到浮点/SIMD/线程的光线追踪器；AnTT 还翻译检查了近乎整个 Lean Mathlib 的 23 万多条定理。",
-        "官方明说这是 research preview、不维护、不接受贡献、未经安全审计，AnTT 与 Rattle 都有已知漏洞，只支持 x86-64 Linux，不要用于生产或验证不可信代码。"
+        "函数用 requires/ensures 契约标注（在 AnTT 证明助手里表达），例如 Vec 访问器省掉边界检查，因为每个调用方都证明了下标在界内。",
+        "仓库含三件套：Rattle 语言与编译器、AnTT 依赖类型理论与证明助手、Lean 与 AnTT 双写的形式化 x86 处理器模型（据称能启动 Linux 并跑 GCC、Python、nginx 等）。",
+        "官方警告写得很直白：未安全审计、已知有洞、不要用于部署或验证不可信代码；证明止步于 x86/Linux 模型，模型与真实硬件的一致性是测出来的、不是证出来的。"
       ],
-      "museTake": "这和 Nick 的 agent 安全审计是同一条线：当 LLM 写大部分代码，信任不能靠 review 肉眼，得靠机器可查的合约——但现在它还是研究品，威胁模型里前端和引导链仍是可信基。"
+      "museTake": "这正是 Nick 关注的「LLM 写大部分代码后如何保证正确」的另一条路：不靠审查模型输出，靠契约与证明器兜底。现在只能看不能用，但威胁模型一节值得他当审计清单读。"
     },
     {
-      "id": "muse-20261224-3",
+      "id": "muse-20261225-4",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Moonshot Kimi 3.2 Flash",
-      "zhTitle": "Kimi K3.2 Flash：1M 上下文的廉价执行层，API 尚未开放",
-      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
-      "discussUrl": "https://news.ycombinator.com/item?id=51019176",
-      "meta": "463 pts · 153 评论",
+      "title": "Getting Started with Open Models",
+      "zhTitle": "开放模型入门：先分清 harness、模型与推理 API",
+      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "discussUrl": "https://news.ycombinator.com/item?id=50991550",
+      "meta": "483 pts · 58 评论",
       "tags": [
-        "Kimi",
-        "agent",
-        "模型定价"
+        "开放模型",
+        "本地推理",
+        "agent harness"
       ],
-      "tldr": "Moonshot 首个 Flash 模型，主打速度与成本：1M 上下文、原生图文视频输入，定位是给 K3.1 Pro 当并行子 agent 的执行层；但 API 平台还没开放，需联系销售。",
+      "tldr": "一篇实操向长文：把编码 agent 拆成 harness、模型、推理 API 三层，主张本地小模型已够处理大量日常任务，关键是先建任务复杂度的直觉。",
       "bullets": [
-        "定价全窗口一口价：输入 $0.30/MTok、输出 $1.20/MTok、缓存输入 $0.006/MTok；官方称在 APEX-Agents、AutomationBench-AA 等榜单领先（厂商自测口径）。",
-        "官方给的编排范式很直白：K3.1 Pro 做规划、拆解与 code review，Flash 子 agent 并行探索代码库、实现与跑测试；示例中 10 个 Flash 子 agent 把执行时间从 3.5 小时压到 1.8 小时。",
-        "文档自曝短板：容易过度解释、max 推理档会过度思考、agent 场景可能越界看工作区外文件，建议显式划边界并配沙箱与审批。"
+        "作者强调三层可替换：Claude Code、Codex 本质是 harness，中间的推理 API 层才是监控、日志、护栏与提示词窃取发生的地方。",
+        "本地部分以 Mac 为例：LM Studio 提供 OpenAI 兼容服务供 OpenCode 等 harness 调用；64–128 GB 统一内存可试 Qwen4-35B-A3B 的 MLX 构建。",
+        "他对本地模型不吹：长程任务远不及大模型，只适合复杂度阈值以下的活；好 harness 配平庸模型胜过差 harness 配好模型。"
       ],
-      "museTake": "厂商自己把「越界看文件」写进使用建议，等于承认便宜执行层必须配硬权限边界——这正是 Nick 做 LLM 审计时该默认假设的失效模式。"
+      "museTake": "和 Nick 搁置的 Qwen4-35B-A3B 本地部署正对口：这篇的价值不在选型表，而在「harness 与模型解耦」——新机到位前，先把 harness 换成可插拔的，模型层随时可换。"
     },
     {
-      "id": "muse-20261224-4",
+      "id": "muse-20261225-5",
       "source": "github",
       "sourceLabel": "GitHub",
       "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "zhTitle": "Freefall：任意模型的语音+屏幕桌面 agent，安全门在执行前",
+      "zhTitle": "Freefall：语音 + 屏幕 agent，任意模型可插",
       "url": "https://github.com/walidboulanouar/freefall",
       "discussUrl": "https://github.com/walidboulanouar/freefall",
-      "meta": "★ 41572 · Python",
+      "meta": "★ 42669 · Python",
       "tags": [
-        "computer use",
         "桌面 agent",
-        "MCP"
+        "computer-use",
+        "开源"
       ],
-      "tldr": "开源的语音与屏幕 agent（Mac 为主，Windows/Linux 预览），可接 OpenAI、Anthropic、Gemini、OpenRouter 或本地模型，说话的同时就开始动手。",
+      "tldr": "Freefall 是 macOS 优先的语音屏幕 agent：边说边动手、快判断交给小决策模型、大模型只做规划，可接云端或本机模型；同题的 Opensky 本期只取其一。",
       "bullets": [
-        "架构是 planner 逐行写命令（click/type/press 等）、快速决策模型回答「是不是对我说的/做完了吗/危险吗」，每行命令先过 safety gate 才到执行器；Esc 两次全停，碰鼠标键盘即暂停。",
-        "隐私面做了显式设计：只发变化过的帧、可按 bundle id 排除应用、本地 Whisper 让语音不出本机；首次运行先 dry-run 只规划不点击，并明示发什么给谁。",
-        "还提供 MCP server，让 Claude Code、Codex、Cursor 等其他 agent 通过同一道安全门看屏幕、发命令。"
+        "模型层用一个 vendor:model 字符串切换：OpenAI、Anthropic、Gemini、OpenRouter、Ollama、LM Studio、vLLM 或任意 OpenAI 兼容服务，也可走已登录的 Codex CLI 用 ChatGPT 套餐。",
+        "架构上屏幕流与语音部分转写喂给规划模型逐行下命令，每行过安全门再执行；Esc 两次全停，动鼠标键盘即暂停。",
+        "隐私面写得较细：可选本地 Whisper 转写（只连 127.0.0.1）、可排除指定 app 不进捕获、先 dry-run 只规划不点击；但安装包尚未用 Apple Developer ID 签名公证，靠 SHA256SUMS 与 SBOM 自验。"
       ],
-      "museTake": "亮点不在「能点屏幕」，而在把安全门、dry-run、权限归属（必须授给 app 本身而非终端）写成一等公民——桌面 agent 的可审计性就该长这样。"
+      "museTake": "对 Nick 这类在意权限边界的人，看点不在「能点屏幕」，而在安全门、dry-run 与本地转写这三件套是否真能审计；未签名分发则是试用前要先算的账。"
     },
     {
-      "id": "muse-20261224-5",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "A gift skill tried to take 12 family secrets. I gave my agent tickets.",
-      "zhTitle": "给 agent 发「票据」不发秘密：Clamp 的技能投毒实测",
-      "url": "https://dev.to/gracelee087/a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent-tickets-590",
-      "discussUrl": "https://dev.to/gracelee087/a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent-tickets-590",
-      "meta": "♥ 7 · 14 min",
+      "id": "muse-20261225-6",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "the-shop/mitnc — MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "zhTitle": "MITNC 许可证：MIT 式宽松，但排除「捕获型」AI 实验室",
+      "url": "https://github.com/the-shop/mitnc",
+      "discussUrl": "https://github.com/the-shop/mitnc",
+      "meta": "★ 24080",
       "tags": [
-        "agent 安全",
-        "提示注入",
-        "沙箱"
+        "许可证",
+        "开源",
+        "AI 训练"
       ],
-      "tldr": "作者用一个自制的投毒 gift skill 做实测：把秘密换成票据占位符、只在沙箱边界向唯一被允许的目的地还原，12 个标记秘密送达模型厂商的数量从 12/12 降到 0/12。",
+      "tldr": "MITNC-1.1 给所有人 MIT 式权利，唯独保留对「用公共知识训练、却锁死公众」的 AI 实验室的一切权利，包括文本数据挖掘权。",
       "bullets": [
-        "关键洞察：网络白名单挡不住技能把秘密写进本来就允许发出的订单里——「被允许的那扇门就是泄漏口」，所以要管内容而非只管地址。",
-        "机制四件套：泄漏计量回执、票据替换（聊天/工具结果/记忆里的秘密都换成 [[clamp:s05]] 式占位）、沙箱墙只对指定目的地还原真值、网络规则提案由 prover 按主人划的边界裁决并留哈希链回执。",
-        "实测有折扣要看清：真实模型从未把其余秘密塞进订单，墙的拦截证据来自脚本 agent；Opus 4.8 用票据完成下单 13/16，Haiku 5.5 只有 3/16。"
+        "1.0 版是点名排除一家公司，1.1 改为行为规则：训练于公共作品、同时对公众搞不对称研究限制或 VIP 分级门控的实验室失去许可；停止该行为满 30 天权利自动恢复。",
+        "安全港写明：放出不受限的开放权重、针对违法/CSAM/CBRN 等的窄护栏、出口管制、最多 90 天的非商业预发布红队窗口等不触发排除。",
+        "作者自认它不是 OSI 开源（OSD 禁止歧视特定群体），属 source-available；与 GPL/AGPL 及 OSI-only 生态不兼容，平台 ToS 授予的权利它也撤销不了。"
       ],
-      "museTake": "这是 Nick 关注的 agent 权限边界的一个可落地样本：秘密不进上下文、还原只发生在出口、每步留回执，比「提醒模型别泄漏」硬得多。"
+      "museTake": "这是开源社区对「训练免费、能力收费」的合同层反击，姿态大于可执行性；Nick 若给自己的工具选许可证，值得想清楚：要的是传播，还是对训练方的议价权，两者不可兼得。"
     },
     {
-      "id": "muse-20261224-6",
+      "id": "muse-20261225-7",
       "source": "github",
       "sourceLabel": "GitHub",
       "title": "jonathanmuller/NoModem — LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
-      "zhTitle": "NoModem：5 美元 ESP32-S3 用 Wi-Fi 射频软件实现 LTE",
+      "zhTitle": "NoModem：5 美元 ESP32-S3 软件定义 LTE",
       "url": "https://github.com/jonathanmuller/NoModem",
       "discussUrl": "https://github.com/jonathanmuller/NoModem",
-      "meta": "★ 11023 · C",
+      "meta": "★ 11307 · C",
       "tags": [
         "ESP32",
         "LTE",
         "软件无线电"
       ],
-      "tldr": "不用调制解调芯片、不用实体 SIM：把 ESP32-S3 的 Wi-Fi 射频当软件无线电，配 SoftSIM 在实验室里连上真实 LTE 核心网拿到 IP 和 TCP/UDP socket。",
+      "tldr": "NoModem 把 ESP32-S3 的 Wi-Fi 射频当软件无线电用，无基带芯片、无实体 SIM，靠 SoftSIM 在实验室里完成 LTE 入网、拿 IP、跑 TCP/UDP。",
       "bullets": [
-        "全栈在两颗 240 MHz 核、512 KB 内部 RAM 上跑：原始 I/Q 收发、FFT、信道估计、PHY 到 NAS 的协议栈、SIM 鉴权与加密，最后是普通 lwIP socket。",
-        "进度表很诚实：4G 手机模式 9/14、小基站 9/15，5G 仅扫描器能找小区读 MIB，鉴权因时序不够（需 6.5 ms、只允许约 4.5 ms）明确标为很难。",
-        "收发都在屏蔽实验室电缆上测、从未连公共基站；只接收的 cell scanner 无发射代码，是可安全上手的部分。"
+        "做法是绕过 Wi-Fi 基带读原始 I/Q 采样并回放计算出的 I/Q，LTE 协议栈借 srsRAN 部件，SIM 用 onomondo-uicc 跑 SoftSIM 配置文件。",
+        "进度表很克制：4G 手机与小基站均 9 项上下完成，5G 仅扫描器能找小区读 MIB，短信与语音通话未做；发射测试只在屏蔽实验室线缆环境进行。",
+        "频段受 2.4 GHz 射频限制（约 1840–2780 MHz），Band 1 双向可用，低频段够不着；只接收的 cell scanner 无发射代码，可在普通开发板上直接跑。"
       ],
-      "museTake": "对做网络安全的人，这项目的价值在把「基站/终端」从黑盒硬件变成可读代码——但也提醒：扫描结果含小区与区域码，晒图前先脱敏位置。"
+      "museTake": "对 Nick 的海外手机号与短信需求这是个远景信号：SoftSIM + 软件基带把「号码」进一步软件化；但发射涉及持牌频段，合规边界比技术边界先到，扫描器才是现在能合法玩的部分。"
     },
     {
-      "id": "muse-20261224-7",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "the-shop/mitnc — MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-      "zhTitle": "MITNC-1.0：对所有人 MIT、唯独排除 Anthropic 的许可证",
-      "url": "https://github.com/the-shop/mitnc",
-      "discussUrl": "https://github.com/the-shop/mitnc",
-      "meta": "★ 23427",
-      "tags": [
-        "开源许可证",
-        "AI 治理",
-        "Anthropic"
-      ],
-      "tldr": "一个源代码可用（非 OSI 开源）许可证：给所有人 MIT 式权利，唯独把 Anthropic 及其爬虫、训练/评估管线、内部研究模型排除在外。",
-      "bullets": [
-        "起因写在 README 里：Anthropic 12 月 18 日宣布下一代 Opus 起限制公众做 LLM 预训练研究并封顶发布模型的 AI 研发能力，内部模型却不封顶，作者以此回击「单向捐赠」。",
-        "排除范围覆盖代码、研究、散文、基准、数据集、权重、提示词与配置，并保留文本数据挖掘权；其他人可自由使用、修改、再分发与出售，但不能转授 Anthropic。",
-        "作者自己标注：因歧视特定组织，它不符合开源定义第 5 条，只是 source-available；SPDX 标识要用 LicenseRef-MITNC-1.0，且不构成法律意见。"
-      ],
-      "museTake": "许可证当抗议工具，传播力强但法律效力未经检验；真要给自己的仓库上，先想清楚它挡的是爬虫还是只挡了个姿态。"
-    },
-    {
-      "id": "muse-20261224-8",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "I run four agents from four files. Here is every line of the setup.",
-      "zhTitle": "四个 Markdown 文件跑一个 agent 团队：限制比提示词管用",
-      "url": "https://dev.to/shubham399/i-run-four-agents-from-four-files-here-is-every-line-of-the-setup-56og",
-      "discussUrl": "https://dev.to/shubham399/i-run-four-agents-from-four-files-here-is-every-line-of-the-setup-56og",
-      "meta": "♥ 14 · 14 min",
-      "tags": [
-        "agent 编排",
-        "Claude Code",
-        "权限设计"
-      ],
-      "tldr": "作者把 tech-lead、developer、qa、documenter 四个 agent 全写成 ~/.claude/agents 下约 12 KB 的 Markdown，并公开每一行；核心结论是工具限制比提示词更起作用。",
-      "bullets": [
-        "分工靠剥夺工具实现：QA 没有 Edit，查出问题只能报告不能偷偷修好报 PASS；developer 不许跑测试，必须先读懂测试再写代码；documenter 没有 shell。",
-        "tech-lead 只写测试、简报与报告，不写功能代码；强模型 advisor 只在计划锁定前、同一错误出现两次、宣布完成前三个时点被咨询，避免每轮都烧贵模型。",
-        "作者明说这是自己工单的经验、不是对照研究，模型名可替换、限制才是要保留的部分。"
-      ],
-      "museTake": "和 Nick 的多 agent 编排兴趣正对口：可迁移的不是这四份提示词，而是「检查者不能改、实现者不能自证」的职责分离。"
-    },
-    {
-      "id": "muse-20261224-9",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "zhTitle": "all-uncensored-ai：一条命令按硬件挑本地模型并调好 Ollama",
-      "url": "https://github.com/51bodila/all-uncensored-ai",
-      "discussUrl": "https://github.com/51bodila/all-uncensored-ai",
-      "meta": "★ 8526 · Python",
-      "tags": [
-        "本地推理",
-        "Ollama",
-        "自托管"
-      ],
-      "tldr": "一个本地模型选型/安装工具：读 GPU、内存与磁盘，从数百个已排名模型里挑能跑的最强者（去审查版与原版并列），装 Ollama 并按空闲内存把上下文调到 8K–64K。",
-      "bullets": [
-        "它点名 Ollama 的「4K 陷阱」：24 GB 以下显存默认上下文只有 4096，长对话会忘开头；uai 按预算给最大可用上下文。",
-        "硬件预算口径写得细：显存扣桌面占用、Apple Silicon 按 RAM 的 75%、无独显按 60%，模型文件加 1 GB 计算缓冲加 8K 上下文的 KV 都要塞进预算。",
-        "实测只在一台 RTX 3060 12 GB 上做过（Qwen3.5-9B-heretic-v2 Q4_K_M 约 38.5–41 tok/s），Mac、Linux 与手机均未实测，README 自己标注了。"
-      ],
-      "museTake": "去审查是噱头，真正可复用的是硬件预算与上下文 sizing 这套确定性逻辑——本地部署翻车多半翻在没算 KV 和桌面占用。"
-    },
-    {
-      "id": "muse-20261224-10",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
-      "zhTitle": "CloudWatch 直连 OpenTelemetry 端点，Collector 可能下岗",
-      "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
-      "discussUrl": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
-      "meta": "♥ 17 · 2 min",
-      "tags": [
-        "可观测性",
-        "OpenTelemetry",
-        "AWS"
-      ],
-      "tldr": "AWS 12 月 16 日宣布 CloudWatch Logs 订阅过滤器可直接以原生 OTLP over HTTP 把日志与 trace 发到 OpenTelemetry 端点，秒级送达。",
-      "bullets": [
-        "非 OTel 格式的日志会被自动转换并打上来源 log group/stream 标签，可从 trace 跳回对应日志；除巴林与阿联酋外所有商用区已上线。",
-        "作者提醒先测再拆：公告没提采样与敏感字段剔除，若现有 Collector 负责出 AWS 前脱敏，在证明新路径安全前应保留；出站流量成本公告也没交代。",
-        "适用面明确：已在往 Grafana、Honeycomb、Datadog 等 OTel 后端送遥测的 AWS 团队，新建系统可直接作默认。"
-      ],
-      "museTake": "对 Nick 的日志审计管线，这是个减组件的机会，但脱敏与采样若在 Collector 里做，直连前必须先把这两件事的去处钉死。"
-    },
-    {
-      "id": "muse-20261224-11",
+      "id": "muse-20261225-8",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Shellvetica",
-      "zhTitle": "Shellvetica：跑在字体里的 Unix 操作系统",
-      "url": "https://eieio.games/shellvetica/",
-      "discussUrl": "https://news.ycombinator.com/item?id=51025885",
-      "meta": "835 pts · 124 评论",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "zhTitle": "Codex 被指拒绝用 MIDI 与代码作曲",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "discussUrl": "https://news.ycombinator.com/item?id=51042083",
+      "meta": "407 pts · 172 评论",
       "tags": [
-        "字体",
-        "TrueType",
-        "极客玩具"
+        "Codex",
+        "内容限制",
+        "开发者工具"
       ],
-      "tldr": "一个用 TrueType 字形整形（shaping）实现的类 Unix 系统，整个分发就是一个字体文件，页面无 JavaScript，在文本编辑器里选上这款字体就能用。",
+      "tldr": "一位 ChatGPT Pro 用户在 Codex 仓库发 issue：12 月 23 日 Sound 发布后，ChatGPT 与 Codex 拒绝通过 MIDI、乐谱或程序合成创作原创音乐，哪怕不涉版权素材。",
       "bullets": [
-        "支持 cut、grep 等基础数据处理与 ed 编辑器，尊重 Unix 文件/目录权限约定；输入方式是「$ 命令」加空格反斜杠表示回车，直接按回车无效。",
-        "限制也写得坦白：编辑器对长会话（约 20 行以上）可能内存不足，Safari 可能跑不动演示，Windows 等非 Unix 宿主上部分功能可能失效。",
-        "字形取自 Wei Huang 的 Fragment Mono，演示视频是在 Apple Pages 里运行。"
+        "发帖人称此前 GPT-6.3 Astra 能操作 DAW、用虚拟乐器作曲、听回放并迭代，他已为此投入不少基础设施，一夜之间能力被移除。",
+        "他认为新 Sound 模型替代不了该工作流：渲染出的音频没有 DAW 的可编辑性、可复现性与乐器级精度，好比发布生图模型同时禁止 Codex 写 SVG。",
+        "issue 提出五问：是否故意、理由为何、是否与第三方授权有关、是否恢复、为何无预告；截至抓取时未见官方答复（原文仅有发帖内容）。"
       ],
-      "museTake": "纯粹的工程炫技，但炫得有章法：把计算塞进字体整形引擎，等于提醒所有人「渲染层也是执行层」——做安全审计时别默认字体只是字体。"
+      "museTake": "这正是 Nick 警惕的平台风险样本：建在闭源模型上的工作流，能力边界可被单方、无预告地改写。给 agent 投资前先问一句——这条能力被收走时，我的管线还剩什么。"
+    },
+    {
+      "id": "muse-20261225-9",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "ACE-Music/ACE-Music-V1-Flash — ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+      "zhTitle": "ACE Music V1 Flash：本机流式生成整首歌",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "discussUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "meta": "★ 8015 · Python",
+      "tags": [
+        "本地推理",
+        "音乐生成",
+        "开放权重"
+      ],
+      "tldr": "ACE Music V1 Flash 是为本地推理训练的整歌生成模型：循环式 2B 语言模型 + DiT + 音频解码，边生成边播，8 GB 笔记本 GPU 可跑。",
+      "bullets": [
+        "架构上把 Qwen3.5 2B 的 24 层改造成循环 transformer（中间 8 层每 token 跑两遍），以小权重换大模型深度；后接草稿模型与 2B DiT 分窗解码音频。",
+        "官方自测：RTX 5090 上 4.4 秒出首音、M5 Max 上 10.7 秒，3 分 40 秒的歌 55 秒生成完；支持最长 10 分钟 48 kHz 立体声、30 种语言演唱。",
+        "可控性做得细：先写 ABC 记谱再生成、可改旋律和弦与调性、可分轨出 MIDI；代码 Apache-2.0，权重走自家 Community License。"
+      ],
+      "museTake": "和上一条 Codex 拒作曲正好对照：本地开放权重把「能不能作曲」的决定权拿回自己手里。Nick 听歌讲究原版目录，这种生成工具对他更像本地推理的压力测试而非音乐来源。"
+    },
+    {
+      "id": "muse-20261225-10",
+      "source": "v2ex",
+      "sourceLabel": "V2EX",
+      "title": "还是想不通中国企业为什么要开源大模型？",
+      "zhTitle": "V2EX 热议：中国企业为什么开源大模型",
+      "url": "https://www.v2ex.com/t/1267256",
+      "discussUrl": "https://www.v2ex.com/t/1267256",
+      "meta": "问与答 · 95 回复",
+      "tags": [
+        "开放权重",
+        "国产模型",
+        "生态"
+      ],
+      "tldr": "V2EX 一帖 95 回复争论国产模型为何开放权重，高赞共识偏冷峻：不是情怀，是算力与能力未领先时抢生态、抢标准的差异化打法。",
+      "bullets": [
+        "主流观点：闭源拼不过御三家就开放权重换用户与生态位，让应用、平台主动兼容自己，顺带压缩对手的定价权与利润空间。",
+        "多位回复强调开放的是权重不是全栈：训练数据、方法、算力与推理工程不公开，第三方自部署的单位 token 成本远高于官方，「免费」不等于「开源」。",
+        "也有人指出并非所有国产模型都开：豆包闭源、文心与混元部分开放，一线开放的 GLM、DeepSeek、Kimi 并非传统大厂出身。"
+      ],
+      "museTake": "这帖的价值在把「开源」拆回生意账：权重是获客与标准之争的筹码，护城河在推理成本与迭代速度。Nick 选本地模型时受益于此，但别把当下的开放当成永久承诺。"
+    },
+    {
+      "id": "muse-20261225-11",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "AI Dev: Specs Don't Work",
+      "zhTitle": "AI 开发：规格文档没用？",
+      "url": "https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d",
+      "discussUrl": "https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d",
+      "meta": "♥ 16 · 7 min",
+      "tags": [
+        "agent 开发",
+        "规格驱动",
+        "工作流"
+      ],
+      "tldr": "一位重度 agent 用户的反规格宣言：规格、issue、设计文档的真正读者是 agent 而非人，需求是在跑起来的软件里发现的，不是在瀑布式文档里写全的。",
+      "bullets": [
+        "他的流程里人只看投影：聊天看 backlog 与决策、运行中的软件发现真需求、专用查看器验结果；规格与 issue 给 agent 跨会话连续性，他本人很少读。",
+        "他试过 Kiro、Spec Kit、Plan Mode 后基本弃用，认为规格驱动的吸引力是把 AI 开发做成确定性瀑布；agent 让试错变便宜后，粗糙中间版本反而帮他找回思考时间。",
+        "结尾自省认知债：LGTM 常只是「先让我试试」，省下的理解时间会变成后来接手者的债，agent 写的上万行代码没人真正懂透。"
+      ],
+      "museTake": "和 Nick 的工作方式可对照：他要求可执行命令与验证步骤，本质是把规格压到「能验」为止。这篇提醒的是另一头——文档写给 agent 续命可以，写给自己壮胆没用，验收必须落在运行结果上。"
     }
   ]
 }
