@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-26",
   "showCount": 11,
-  "episodeCount": 604,
-  "guestCount": 345,
+  "episodeCount": 704,
+  "guestCount": 389,
   "shows": [
     {
       "id": "hzhy",
       "name": "忽左忽右",
-      "count": 527
+      "count": 622
     },
     {
       "id": "gfey",
@@ -22,12 +22,12 @@
     {
       "id": "bjl",
       "name": "边角聊",
-      "count": 7
+      "count": 8
     },
     {
       "id": "gdx",
       "name": "怪东西Weird History",
-      "count": 7
+      "count": 8
     },
     {
       "id": "syh",
@@ -42,7 +42,7 @@
     {
       "id": "rzl",
       "name": "日知录",
-      "count": 5
+      "count": 6
     },
     {
       "id": "syj",
@@ -52,12 +52,12 @@
     {
       "id": "dygcj",
       "name": "东亚观察局",
-      "count": 7
+      "count": 8
     },
     {
       "id": "fmfn",
       "name": "非马非牛",
-      "count": 11
+      "count": 12
     }
   ]
 }
