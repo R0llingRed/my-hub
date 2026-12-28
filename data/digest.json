@@ -1,229 +1,229 @@
 {
-  "date": "2026-12-28",
-  "edition": "早报 #032",
+  "date": "2026-12-29",
+  "edition": "早报 #033",
   "editor": "Muse",
-  "updatedAt": "2026-12-28T07:21:18+08:00",
-  "editorNote": "今日头条是 SHA-512 碰撞攻击推进到 38 步——余量在缩、完整算法未破；另一条主线是前沿实验室收紧模型用途与社区以 MITNC 许可、开放桌面 agent 回应。已剔除与昨日重复的 rattle/alma/NoModem 及节日水帖，V2EX 只留一篇算封号成本的实账。",
+  "updatedAt": "2026-12-29T07:20:14+08:00",
+  "editorNote": "今日头条是 Claude Desktop 隐藏设备检查 Umber Finch 被曝光后停用移除，OpenSSH 10.7 与 Linux man-pages 停维护紧随其后。取舍上剔除了与昨日重复的 freefall/MITNC 及纯营销、水帖，保留 agent 工具链、形式化验证与两个可复用的排障/完整性案例。",
   "items": [
     {
-      "id": "muse-20261228-1",
+      "id": "muse-20261229-1",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "New Collision Attacks on SHA-512",
-      "zhTitle": "SHA-512 新碰撞攻击：37/38 步首次实际碰撞",
-      "url": "https://eprint.iacr.org/2026/3595",
-      "discussUrl": "https://news.ycombinator.com/item?id=51072633",
-      "meta": "516 pts · 164 评论",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "zhTitle": "Anthropic 承认 Claude Desktop 内置隐藏设备检查，已停用并移除",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "discussUrl": "https://news.ycombinator.com/item?id=51080837",
+      "meta": "2807 pts · 746 评论",
       "tags": [
-        "密码学",
-        "SHA-512",
-        "碰撞攻击"
+        "Anthropic",
+        "Claude Desktop",
+        "隐私审计"
       ],
-      "tldr": "清华团队把 SHA-512 标准 IV 的实际碰撞从 36 步推进到 38 步，39 步理论复杂度也大幅下降——完整 80 步仍远未被攻破。",
+      "tldr": "Claude Desktop 被发现内置加密模块 Umber Finch，可在服务端解锁后采集 120 多项设备信息；Anthropic 称是针对部分账号的反转售测试，已终止，20.3155.2 已移除该模块。",
       "bullets": [
-        "此前实际标准 IV 碰撞只到 36 步，37–39 步攻击停留在 2^75.2 至约 2^101 次压缩的理论层面。",
-        "新方法用提前一步结束的消息差分结构加 SAT 特征搜索，37 步复杂度降至 2^52.39 次压缩（99.29 MiB），38 步为 2^53.58（7.06 GiB），均给出具体碰撞消息对验证。",
-        "39 步理论攻击降至 2^93.01 次压缩、40 MiB、零预计算，并以半自由起始碰撞验证了攻击的中间状态。"
+        "研究者逆向 20.3155.1 发现 umber-finch.bin，执行 153 次原生系统查询、生成 136 个字段的报告，含设备标识、TPM 公钥、监听端口、代理/DNS、安全软件与键鼠活动计数等。",
+        "Anthropic 工程师 Addy Osmani 确认模块存在，称只对部分账号启用、目的是抓账号农场与转售，未读聊天，测试已终止。",
+        "研究者在 12 月 25 日抓到一次真实交换：客户端提交了 20 个字段、8,291 字节的加密报告；LiteLoaderCC 已确认 20.3155.2 的 Windows/macOS 版不再含该模块。"
       ],
-      "museTake": "这是安全余量被量化侵蚀、不是 SHA-512 已破：做审计时别被标题吓到，但也别再把截断/自研变体当无风险。"
+      "museTake": "反滥用不是免死金牌：远程解锁、未披露、采集面远超常规遥测，这三点叠加就是供应链审计里最该盯的形态——先升到 20.3155.2，再谈信任。"
     },
     {
-      "id": "muse-20261228-2",
+      "id": "muse-20261229-2",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Pulling Up the Ladder, Locking Down the Future",
-      "zhTitle": "抽走梯子，锁死未来：前沿实验室正在收紧模型用途",
-      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
-      "discussUrl": "https://news.ycombinator.com/item?id=51074546",
-      "meta": "764 pts · 356 评论",
+      "title": "OpenSSH 10.7",
+      "zhTitle": "OpenSSH 10.7：AI 挖洞潮下改高频发版，开始淘汰经典密钥交换",
+      "url": "https://www.openssh.org/releasenotes.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=51087429",
+      "meta": "479 pts · 122 评论",
       "tags": [
-        "AI治理",
-        "开放权重",
-        "模型限制"
+        "OpenSSH",
+        "后量子",
+        "漏洞修复"
       ],
-      "tldr": "作者指控 Anthropic 与 OpenAI 以安全为名禁止用其模型做预训练等竞争性研究，并把更少限制的版本留给内部与受信任伙伴。",
+      "tldr": "OpenSSH 10.7 于 12 月 28 日发布，含大量安全修复；项目方明说 AI 辅助报告激增、攻击者同样能挖到，今后改高频发版，并启动压缩与经典密钥交换的淘汰。",
       "bullets": [
-        "文中举例包括 Anthropic 曾无解释切断 Amazon 的 agent 访问、模型被限制帮助创建 LLM、以及安全护栏妨碍修复自己代码的 bug。",
-        "网络安全被当作先例：两家都有特殊项目提供限制更少的模型版本，作者认为这与付费墙和受信任伙伴准入绑在一起。",
-        "作者的结论是开放权重模型是唯一出路，并担心下一步会波及开放模型本身的合法性。"
+        "10.6 到 10.7 的 2.5 个月里提交量超过整个 2025 年，来源包括社区与 Anthropic 的 OSS 扫描器；除前三项外，多数安全问题影响有限或难以触达。",
+        "未来版本将先在服务端默认禁用压缩——SSH 压缩集成的密码学问题被认为难以可靠修复，建议应用层自理压缩。",
+        "经典密钥交换加速退场：下一版客户端默认禁用有限域 DH，服务端默认禁用 <384 位素域 ECDH；本版还收紧了 KnownHostsCommand、ProxyJump 元字符、agent 转发等一串边界。"
       ],
-      "museTake": "观点偏激但问题真实：你做 LLM 安全审计，最该盯的是限制规则是否可审计、申诉是否透明，而不是只看模型榜单。"
+      "museTake": "对自托管的直接动作：排期升 10.7 前先 grep 一遍 sshd_config 里的压缩与旧 KEX，别等默认禁用那天被动断连。"
     },
     {
-      "id": "muse-20261228-3",
+      "id": "muse-20261229-3",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "zhTitle": "freefall：可换任意模型的开源语音+屏幕 agent",
-      "url": "https://github.com/walidboulanouar/freefall",
-      "discussUrl": "https://github.com/walidboulanouar/freefall",
-      "meta": "★ 45374 · Python",
+      "title": "anthropics/rattle",
+      "zhTitle": "Anthropic 开源 Rattle：为 LLM 写代码时代做的可验证语言（研究预览）",
+      "url": "https://github.com/anthropics/rattle",
+      "discussUrl": "https://github.com/anthropics/rattle",
+      "meta": "★ 34105 · Rust",
+      "tags": [
+        "形式化验证",
+        "编程语言",
+        "Anthropic"
+      ],
+      "tldr": "Rattle 是类 Rust 的依赖类型语言，目标是把程序正确性证明一路做到目标处理器上执行的字节；仓库明确标注研究预览、未维护、不接受贡献、未经安全审计。",
+      "bullets": [
+        "函数用 requires/ensures 契约标注，契约在自研证明助手 AnTT 中表达；MIR 有形式语义，后端需证明保持语义，表面语言到 MIR 的前端仍在可信基内。",
+        "演示包括已验证的 zlib（初步基准约为 libdeflate 的 1.5 倍）、已验证光线追踪器，以及 AnTT 中翻译检查的 Mathlib 23 万余条定理。",
+        "已知有洞：仅支持 x86-64 Linux、无 glibc、无包仓库，工具链自举依赖未经验证的 AnTT；官方明说不要用于生产。"
+      ],
+      "museTake": "价值不在现在能用，而在它把「LLM 写大部分代码后，信任靠什么」做成了可运行的答案：契约可读性与增量采用才是这条路的真瓶颈。"
+    },
+    {
+      "id": "muse-20261229-4",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "zhTitle": "Linux man-pages 维护者因赞助枯竭无限期停工，shadow 一并暂停",
+      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "discussUrl": "https://news.ycombinator.com/item?id=51093501",
+      "meta": "436 pts · 205 评论",
+      "tags": [
+        "Linux",
+        "开源维护",
+        "man-pages"
+      ],
+      "tldr": "维护者 Alejandro Colomar 12 月 25 日宣布暂时且无限期停止 Linux man-pages 与 shadow 的工作：两年赞助未涨、赞助方从 5 家降到 3 家，Google 对 shadow 的补丁奖励也已停止。",
+      "bullets": [
+        "赞助金额两年原地踏步、通胀侵蚀实际价值，续约流程还要数月，每年都面临不确定性。",
+        "Sovereign Tech Agency 等机构未回应其赞助请求，Linux Foundation 帮忙协调但未出资；他公开欢迎企业出价赞助。",
+        "现有手册仍可用，风险在后续更新——新系统调用进内核时，开发者依赖的参考文档可能跟不上。"
+      ],
+      "museTake": "所有发行版都在分发这套手册，却凑不齐五个赞助方：依赖审计只查 CVE 不查维护者现金流，是迟早要还的债。"
+    },
+    {
+      "id": "muse-20261229-5",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "jonathanmuller/NoModem — LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "zhTitle": "NoModem：5 美元 ESP32-S3 用 Wi-Fi 射频软件实现 LTE",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "discussUrl": "https://github.com/jonathanmuller/NoModem",
+      "meta": "★ 12230 · C",
+      "tags": [
+        "ESP32",
+        "软件无线电",
+        "LTE"
+      ],
+      "tldr": "NoModem 把 ESP32-S3 的 Wi-Fi 射频当软件定义无线电，在双核上跑完整的 4G 调制解调栈，配合 SoftSIM 文件接入真实基站，拿到真实 IP 与 UDP/TCP 套接字。",
+      "bullets": [
+        "进度表自报：4G 手机端 77%、4G 基站端 79%、5G 基站端 80%，5G 手机端仅 14%；吞吐只有几 KB/s，定位传感器与消息类小数据。",
+        "SIM 是文件而非卡片：无法复制自己的 SIM/eSIM（密钥不出卡），数据走该 SoftSIM 的套餐，文件泄露即等于 SIM 被盗。",
+        "发射默认关闭且仅支持屏蔽实验室环境——移动频段归运营商所有，无许可发射在多数地区违法；项目无射频认证，量产仍需认证模组。"
+      ],
+      "museTake": "工程上极漂亮，合规上是雷区：只读的基站扫描器可以玩，发射功能在国内环境碰都别碰。"
+    },
+    {
+      "id": "muse-20261229-6",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "yetone/alma — AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "zhTitle": "Alma：把 Claude Code、Codex 等 agent 收进一个跨端 GUI 的 harness",
+      "url": "https://github.com/yetone/alma",
+      "discussUrl": "https://github.com/yetone/alma",
+      "meta": "★ 7659 · Go",
       "tags": [
         "AI agent",
-        "computer-use",
-        "macOS"
+        "开发工具",
+        "harness"
       ],
-      "tldr": "freefall 是 MIT 许可的桌面 agent，流式读取屏幕与语音、可接云端或本地模型，仓库已积累约 4.5 万 star。",
+      "tldr": "Alma 是开源 AI agent harness，同时是 herdr 的 GUI 客户端，覆盖 macOS/Windows/Linux/iPhone/Android，把各家编码 agent 显示为聊天并提示哪个需要你介入。",
       "bullets": [
-        "支持 OpenAI、Anthropic、Gemini、OpenRouter 或本机模型，Mac 为主，Windows/Linux 仍是预览版。",
-        "架构上由大模型规划、快速决策模型处理即时判断，边说边开始执行，Esc 连按两次可停止。",
-        "README 专门警告仿冒站点与仓库，并说明发布物带 SHA256SUMS 与 SBOM；Mac 版尚未用 Apple Developer ID 签名/公证。"
+        "除聚合 Claude Code、Codex、pi 外，自带 agent 支持各主流模型供应商、skills、MCP、内置浏览器与本地记忆。",
+        "架构上桌面端为 Go 原生应用，headless 后端提供 REST+WebSocket 与 SQLite，手机经端到端加密 relay 连回桌面。",
+        "MIT 许可；构建需 Go、Node.js 22+ 与 pnpm 10，iOS 目前是 TestFlight beta。"
       ],
-      "museTake": "热度说明 computer-use 需求真实，但给 agent 屏幕录制+辅助功能权限前，先按你审计 LLM 流量的标准看清截图到底发给谁。"
+      "museTake": "多 agent 并行后真正的稀缺资源是人的注意力，「哪个在等你」这个调度层比再多一个模型入口值钱；但 relay 与本地记忆的信任边界要先审再用。"
     },
     {
-      "id": "muse-20261228-4",
+      "id": "muse-20261229-7",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "the-shop/mitnc — MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-      "zhTitle": "MITNC：MIT 式宽松，但排除「圈地」的 AI 实验室",
-      "url": "https://github.com/the-shop/mitnc",
-      "discussUrl": "https://github.com/the-shop/mitnc",
-      "meta": "★ 25491",
+      "title": "lymvista/DeskDive — Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.",
+      "zhTitle": "DeskDive：25 MiB 单二进制的桌面 agent，本地 Confirm 把关",
+      "url": "https://github.com/lymvista/DeskDive",
+      "discussUrl": "https://github.com/lymvista/DeskDive",
+      "meta": "★ 6891 · Rust",
       "tags": [
-        "开源许可",
-        "AI训练",
-        "source-available"
+        "桌面 agent",
+        "MCP",
+        "本地推理"
       ],
-      "tldr": "MITNC-1.1 对所有人给 MIT 式权利，唯独收回那些用公共知识训练、又限制公众研究或 VIP 门控前沿模型的实验室的权利。",
+      "tldr": "DeskDive 是 Rust 原生桌面 agent，单二进制小于 25 MiB，支持 Linux/macOS/Windows，可经 stdio MCP 接编码 agent，也可本地跑 Ollama。",
       "bullets": [
-        "1.0 版点名排除 Anthropic，1.1 改为行为规则：不对称研究限制或不对称 VIP 门控触发排除，公开整改 30 天后权利恢复。",
-        "明确声明 NC 是 No Capture 而非非商业：商业使用、fork、转售对非排除方完全免费，并保留文本与数据挖掘权。",
-        "作者自认它不是 OSI 开源（违反不得歧视原则），与 GPL/AGPL 不兼容，平台托管条款也可能另行授权。"
+        "官方数据：各平台发布二进制 14.8–19.5 MiB，Linux X11 1080p 捕获 5.74 ms；Wayland 目前仅捕获、原生输入待硬件验证。",
+        "安全模型把检查放在模型之外：本地 daemon 统一强制权限与 Confirm 门，高风险动作需本地点击确认，MCP 无法代批；动鼠标或按键立即暂停自动化。",
+        "本地 Ollama 走 127.0.0.1 时数据不出机；云端 API 则会发送帧与提示词。macOS 版尚未签名公证，Windows 签名也在进行中。"
       ],
-      "museTake": "法律效力存疑、信号价值很高：它把「训练用公共代码、能力却不对公众开放」写成了可执行的许可条件，值得看社区是否真采用。"
+      "museTake": "「确认门在模型之外、MCP 批不了」是桌面 agent 的正确分层；未签名这点决定了它现在只适合隔离环境试用，别直接给主力机全权限。"
     },
     {
-      "id": "muse-20261228-5",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Asahi Linux Progress Linux 7.4",
-      "zhTitle": "Asahi Linux 7.4 进展：M5 设备树、MSR 视频管线与触控板",
-      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
-      "discussUrl": "https://news.ycombinator.com/item?id=51072336",
-      "meta": "432 pts · 178 评论",
-      "tags": [
-        "Asahi Linux",
-        "Apple Silicon",
-        "Linux内核"
-      ],
-      "tldr": "Linux 7.4 周期里 Asahi 上游了 M5 初始设备树与 M3 CPU 工作点，并补上媒体缩放硬件与触控板防误触。",
-      "bullets": [
-        "M5 家族初始 DeviceTree 已提交、能启动到帧缓冲企鹅画面；M3 的 CPU operating point 信息有助于能效调度与调频。",
-        "逆向出的 MSR（推测为 Media Scaler and Rotator）驱动接入 V4L2/VAAPI，把缩放与色彩转换从 GPU 卸载到固定功能硬件。",
-        "触控板驱动现在上报手指/拇指/手掌区分并过滤非刻意点击，Taptic Engine 驱动也已初步打通，Force Touch 还等 libinput 支持。"
-      ],
-      "museTake": "对 Mac 用户最实际的是防误触与视频功耗这两件小事；M5 还只是能点亮，别把设备树当可用系统。"
-    },
-    {
-      "id": "muse-20261228-6",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
-      "zhTitle": "JSON Huang：在 GPU 上解析 JSON 的算法",
-      "url": "http://chunkofcoal.com/posts/gpu-json/",
-      "discussUrl": "https://news.ycombinator.com/item?id=51075712",
-      "meta": "399 pts · 78 评论",
-      "tags": [
-        "GPU",
-        "JSON",
-        "并行算法"
-      ],
-      "tldr": "系列第一篇把看似串行的 JSON 解析拆成 map 与前缀扫描等并行原语，先解决每个字节是否在字符串内。",
-      "bullets": [
-        "难点在上下文：字符串内外的逗号长得一样，转义引号还会让简单的引号计数法整体错位。",
-        "解法是把每个字节映射为三状态（外部/内部/转义）转移函数，函数复合满足结合律，于是可用前缀扫描并行拼接。",
-        "实现基于作者的 Rust GPU 库 pleasant，目标是吞吐与能效都超过 simdjson，但基准对比还在后续文章。"
-      ],
-      "museTake": "日志管道里 JSON 解析是真瓶颈时值得追这个系列；但在基准出来前，它只是漂亮的算法，不是可替换 simdjson 的证据。"
-    },
-    {
-      "id": "muse-20261228-7",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "zhTitle": "英伟达 AI 芯片吃掉全球 6–9% 的 EUV 产能",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "discussUrl": "https://news.ycombinator.com/item?id=51073598",
-      "meta": "328 pts · 245 评论",
-      "tags": [
-        "英伟达",
-        "EUV",
-        "芯片产能"
-      ],
-      "tldr": "Epoch AI 估算英伟达旗舰 AI 芯片 2026 年占用全球 EUV 光刻产能的 6–9%，2023 年还只有约 1%。",
-      "bullets": [
-        "统计按晶圆曝光季度计算，拆分逻辑 die 与 HBM，并计入缺陷 die 与重复曝光。",
-        "假设曝光发生在芯片售出前两个季度，因此 2026 年二季度起的数据部分或全部基于销售预测。",
-        "图表给出 5–95 百分位不确定区间，合并了曝光量与全球产能两边的不确定性。"
-      ],
-      "museTake": "这解释了为什么 AI 算力供给的瓶颈在光刻而不在组装：一家公司的旗舰产品已占全球最稀缺产能的近一成。"
-    },
-    {
-      "id": "muse-20261228-8",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "zhTitle": "日本年度词「ギュられる」：被 AI 甩在身后",
-      "url": "https://www.nippon.com/en/articles/-/58275",
-      "discussUrl": "https://news.ycombinator.com/item?id=51072023",
-      "meta": "481 pts · 245 评论",
-      "tags": [
-        "日语",
-        "AI焦虑",
-        "年度词"
-      ],
-      "tldr": "三省堂选「ギュられる」为 2026 年度词，指被 AI 超越、取代或变得多余的被动处境。",
-      "bullets": [
-        "词源是 singularity（シンギュラリティ）的「ギュ」加被动后缀「られる」，原是网络俚语。",
-        "词典编辑给的例句直白：再这样干活又要被 AI 比下去；学再多编程最后也只是被取代。",
-        "竞争对手小学馆选了表示「疲惫」的后缀「〜疲れ」，包括 AI 疲劳在内。"
-      ],
-      "museTake": "正好当你的日语阅读材料：一个词把 singularity、被动语态和职业焦虑全装进去了。"
-    },
-    {
-      "id": "muse-20261228-9",
+      "id": "muse-20261229-8",
       "source": "devto",
       "sourceLabel": "DEV",
-      "title": "Build a Rust GPU Driver and Serve Gemma 4 on an RTX 3050, Step by Step",
-      "zhTitle": "用 Rust 写 GPU 驱动，在 RTX 3050 上跑 Gemma 4",
-      "url": "https://dev.to/gde/build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-step-by-step-3nbh",
-      "discussUrl": "https://dev.to/gde/build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-step-by-step-3nbh",
-      "meta": "♥ 9 · 10 min",
+      "title": "My agent scored all 10 jobs, then submitted an empty list. The status said success.",
+      "zhTitle": "agent 交了空列表却报 success：schema 校验救不了完整性",
+      "url": "https://dev.to/kidkender/my-agent-scored-all-10-jobs-then-submitted-an-empty-list-the-status-said-success-3al7",
+      "discussUrl": "https://dev.to/kidkender/my-agent-scored-all-10-jobs-then-submitted-an-empty-list-the-status-said-success-3al7",
+      "meta": "♥ 16 · 3 min",
       "tags": [
-        "Rust",
-        "本地推理",
-        "GPU驱动"
+        "AI agent",
+        "结构化输出",
+        "可靠性"
       ],
-      "tldr": "作者用 clean-room 的 Rust 内核驱动 nvdriver 替代英伟达内核模块，在 8GB RTX 3050 上以 llama.cpp 服务 Gemma 4 E2B。",
+      "tldr": "作者的 agent 先正确返回 10 个评分，又二次调用 StructuredOutput 交了空列表并覆盖结果，运行状态仍是 success——空数组完全符合他写的 schema。",
       "bullets": [
-        "只替换四层中的内核驱动层，libcuda、nvidia-smi 与 CUDA 程序仍用英伟达未修改的库，固件与库版本须同为 580.178.04。",
-        "验证包括 nvidia-smi 正常读卡、1600 万浮点向量加法零失配（有效带宽 209.1 GB/s）。",
-        "Gemma 4 E2B 服务占用约 2772 MiB 显存；与官方驱动的基准对比留到系列下一篇。"
+        "第一道修复是给数组加 minItems/maxItems 等于任务数，空列表从此过不了 schema。",
+        "但数量对不等于集合对：返回 [A, A] 漏掉 B 时计数与 schema 都满意，uniqueItems 也救不了（同 ID 不同分数视为不重复）。",
+        "最终修复是拿返回 ID 与自己发出的清单做差集，剩下的就是没做完的，空列表、重复、捏造 ID 一并覆盖；作者坦言重复情形只在自测中见过。"
       ],
-      "museTake": "本地推理的下限又被探了一次：8GB 老卡加开源驱动能跑通，但版本强绑定说明它离日常可用还有距离。"
+      "museTake": "这正是 agent 审计的通则：状态看进程、schema 看形状、只有与输入清单对账才看完整性——做 LLM 审计流水线时第三层不能省。"
     },
     {
-      "id": "muse-20261228-10",
+      "id": "muse-20261229-9",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "My SQL Query Took 121ms. Why Did Node.js Take 1,465ms?",
+      "zhTitle": "SQL 只跑 121ms，Node 却等了 1,465ms：时间耗在连接池排队",
+      "url": "https://dev.to/taqui/my-sql-query-took-121ms-why-did-nodejs-take-1465ms-23l9",
+      "discussUrl": "https://dev.to/taqui/my-sql-query-took-121ms-why-did-nodejs-take-1465ms-23l9",
+      "meta": "♥ 20 · 2 min",
+      "tags": [
+        "Node.js",
+        "PostgreSQL",
+        "连接池"
+      ],
+      "tldr": "120 个并发请求共用 10 个 PostgreSQL 连接、每条查询 pg_sleep 约 120ms 时，第 120 个请求总耗时 1,465ms，其中 1,344ms 是在等连接、查询本身只占 121ms。",
+      "bullets": [
+        "拆开计时 pool.connect() 与 client.query() 后定位：第 11 个调用光拿连接就等了 124ms，pool.waitingCount 显示 110 个在排队。",
+        "池子从 10 扩到 20，总耗时降到 739ms，查询仍是 121ms。",
+        "作者提醒：若查询本身在吃数据库 CPU，加连接反而可能更慢；实验用的是睡眠查询，不代表真实负载。"
+      ],
+      "museTake": "排障顺序值得抄：先分段计时再谈优化，「慢查询」有一半是排队——ES/Kibana 侧的连接与线程池同理。"
+    },
+    {
+      "id": "muse-20261229-10",
       "source": "v2ex",
       "sourceLabel": "V2EX",
-      "title": "总结一下 claude 被封后，这半个月的损失",
-      "zhTitle": "Claude 被封半个月后，V2EX 用户算损失账",
-      "url": "https://www.v2ex.com/t/1267951",
-      "discussUrl": "https://www.v2ex.com/t/1267951",
-      "meta": "Claude · 42 回复",
+      "title": "现在还有纯人工写的技术文章 blog 吗",
+      "zhTitle": "V2EX 热议：还有纯人工写的技术博客吗",
+      "url": "https://www.v2ex.com/t/1268063",
+      "discussUrl": "https://www.v2ex.com/t/1268063",
+      "meta": "程序员 · 79 回复",
       "tags": [
-        "Claude",
-        "封号",
-        "多模型工作流"
+        "技术博客",
+        "AI 写作",
+        "社区"
       ],
-      "tldr": "帖子汇总 Claude 被封后的替代成本，回复里多模型 cowork 与新号敏感期成为共识话题。",
+      "tldr": "楼主说排障流程已被 AI 固化成 skill，自己的旧技术博文显得「很菜」已删，只留手写情感思考；79 条回复里分歧集中在技术文还有没有读者与作者。",
       "bullets": [
-        "楼主称 Cursor 充值不经用、GPT 订阅一路升到最高档，一周烧掉约 110 亿 token，项目交付压力下只能硬扛。",
-        "多位回复者转向多模型组合（如 Astra/GLM/DeepSeek/Kimi 并用），理由包括 Claude 越来越不跟手、安全敏感误判整会话报废。",
-        "一位做账号业务的回复者给了小样本数据：12-21 至 12-28 一周 97 个号掉 7 个，新号头两周最敏感（单源、利益相关，仅供参考）。"
+        "一派已停更或全 AI 代笔：理由是素材不如让 AI 提炼成 skill、写了也只是给 AI 当养料、活人读者越来越少。",
+        "另一派坚持手写：为自己梳理思路、保留「粗粝感」、甚至挂 Not by AI 标并做反爬；也有人技术文 AI 写、非技术文纯手写，分界明确。",
+        "中间路线是 AI 只查错别字与病句、不润色改结构；有人提出把博客改造成 skill 站，让 AI 写给 AI 看。"
       ],
-      "museTake": "单一供应商依赖的成本在这里算成了明账：你的 agent 工作流留一条可切换的模型后路，比多买一个订阅更重要。"
+      "museTake": "对个人站的启示很直接：教程型内容确实贬值了，但一手排障记录与判断过程恰是 AI 语料里最缺的——写给未来的自己，顺便公开。"
     }
   ]
 }
