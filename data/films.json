@@ -1230,5 +1230,117 @@
       "戛纳评审团奖"
     ],
     "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzEyMzQ1OTktZTljZi00OWQzLWE2ZmUtZjQyNzBjYjE1NTc0XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "taxi-driver",
+    "title": "出租车司机",
+    "originalTitle": "Taxi Driver",
+    "director": "马丁·斯科塞斯",
+    "year": 1976,
+    "country": "美国",
+    "runtime": "114 min",
+    "genre": "Crime / Drama",
+    "rating": "8.6",
+    "accentColor": "#eab308",
+    "palette": [
+      "#111827",
+      "#eab308",
+      "#991b1b",
+      "#374151",
+      "#fef9c3"
+    ],
+    "quote": "你是在跟我说话吗？",
+    "review": "失眠的退伍兵开着夜班出租车，在七十年代纽约的霓虹与蒸汽里一步步滑向暴力。德尼罗的独白、赫尔曼的萨克斯、斯科塞斯的城市夜景，共同拍出孤独的极致。戛纳金棕榈，夜里看最对味。",
+    "tags": [
+      "马丁·斯科塞斯",
+      "罗伯特·德尼罗",
+      "纽约夜景",
+      "戛纳金棕榈"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BZDNhMGYwM2UtMTdlZS00MGQ1LWI2YzAtODY5YWI1MjYyNzRmXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "love-letter",
+    "title": "情书",
+    "originalTitle": "Love Letter",
+    "director": "岩井俊二",
+    "year": 1995,
+    "country": "日本",
+    "runtime": "117 min",
+    "genre": "Romance / Drama",
+    "rating": "8.9",
+    "accentColor": "#38bdf8",
+    "palette": [
+      "#0c4a6e",
+      "#38bdf8",
+      "#e0f2fe",
+      "#fda4af",
+      "#ffffff"
+    ],
+    "quote": "你好吗？我很好。",
+    "review": "一封寄往天国的信，意外牵出少年时代未说出口的暗恋。中山美穗一人分饰两角，北海道的雪、图书馆的借书卡、反复喊出的那句问候，构成亚洲纯爱片的原点。冬天重温最合适。",
+    "tags": [
+      "岩井俊二",
+      "中山美穗",
+      "北海道",
+      "暗恋"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWY3M2NmNDAtYTllMy00ZmFhLTkxMWUtNzU1MDJiYWQ1ZjNlXkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "amelie",
+    "title": "天使爱美丽",
+    "originalTitle": "Le Fabuleux destin d'Amélie Poulain",
+    "director": "让-皮埃尔·热内",
+    "year": 2001,
+    "country": "法国",
+    "runtime": "123 min",
+    "genre": "Romance / Comedy",
+    "rating": "8.7",
+    "accentColor": "#16a34a",
+    "palette": [
+      "#14532d",
+      "#16a34a",
+      "#dc2626",
+      "#facc15",
+      "#fefce8"
+    ],
+    "quote": "至少你不会变成植物人，连朝鲜蓟都有心。",
+    "review": "蒙马特的害羞女侍悄悄替周围人安排小惊喜，自己却不敢靠近爱情。红绿撞色、童话旁白、扬·蒂尔森的手风琴，把普通人的善意拍成节日。心情低落时的一剂良药，建议配热饮看。",
+    "tags": [
+      "让-皮埃尔·热内",
+      "奥黛丽·塔图",
+      "蒙马特",
+      "扬·蒂尔森"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BOTNmYzY0MWQtZGZmNy00Y2Y4LWFmMDQtMTZjYTdiYzEwZGQ2XkEyXkFqcGc@._V1_UX600_.jpg"
+  },
+  {
+    "id": "roma",
+    "title": "罗马",
+    "originalTitle": "Roma",
+    "director": "阿方索·卡隆",
+    "year": 2018,
+    "country": "墨西哥 / 美国",
+    "runtime": "135 min",
+    "genre": "Drama",
+    "rating": "8.2",
+    "accentColor": "#6b7280",
+    "palette": [
+      "#030712",
+      "#374151",
+      "#6b7280",
+      "#d1d5db",
+      "#ffffff"
+    ],
+    "quote": "不管他们怎么说，女人永远是孤单的。",
+    "review": "卡隆用黑白宽银幕重构童年：女佣克莱奥的日常、雇主家庭的裂痕、墨西哥城的动荡，在长镜头里缓缓流动。威尼斯金狮奖，奥斯卡最佳外语片。适合关灯用大屏幕沉浸式看完。",
+    "tags": [
+      "阿方索·卡隆",
+      "黑白摄影",
+      "墨西哥城",
+      "威尼斯金狮奖"
+    ],
+    "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTU0OTc3ODk4Ml5BMl5BanBnXkFtZTgwMzM4NzI5NjM@._V1_UX600_.jpg"
   }
 ]

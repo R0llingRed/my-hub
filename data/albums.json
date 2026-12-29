@@ -3982,5 +3982,322 @@
       }
     ],
     "appleMusicUrl": "https://music.apple.com/cn/album/whats-going-on/1538081586"
+  },
+  {
+    "id": "axis-bold-as-love",
+    "title": "Axis: Bold as Love",
+    "artist": "The Jimi Hendrix Experience",
+    "year": 1967,
+    "genre": "Psychedelic Rock",
+    "accentColor": "#7c3aed",
+    "itunesQuery": "The Jimi Hendrix Experience Axis Bold as Love",
+    "review": "三部曲里最内向的一张：吉他不再只炫技，《Little Wing》像一阵风，《Castles Made of Sand》把迷幻写成寓言，录音室实验与歌曲性平衡得最好。适合戴耳机整张听，留意左右声道的相位游戏。",
+    "tracks": [
+      {
+        "title": "EXP",
+        "duration": "1:54"
+      },
+      {
+        "title": "Up From the Skies",
+        "duration": "3:01"
+      },
+      {
+        "title": "Spanish Castle Magic",
+        "duration": "3:08"
+      },
+      {
+        "title": "Wait Until Tomorrow",
+        "duration": "3:06"
+      },
+      {
+        "title": "Ain’t No Telling",
+        "duration": "1:52"
+      },
+      {
+        "title": "Little Wing",
+        "duration": "2:30"
+      },
+      {
+        "title": "If 6 Was 9",
+        "duration": "5:35"
+      },
+      {
+        "title": "You Got Me Floatin’",
+        "duration": "2:44"
+      },
+      {
+        "title": "Castles Made of Sand",
+        "duration": "2:49"
+      },
+      {
+        "title": "She’s So Fine",
+        "duration": "2:43"
+      },
+      {
+        "title": "One Rainy Wish",
+        "duration": "3:45"
+      },
+      {
+        "title": "Little Miss Lover",
+        "duration": "2:25"
+      },
+      {
+        "title": "Bold as Love",
+        "duration": "4:08"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Jimi Hendrix Experience",
+        "albumId": "are-you-experienced",
+        "note": "首张的爆发力转为内省"
+      },
+      {
+        "name": "蓝调吉他传统",
+        "note": "《Little Wing》的抒情底子"
+      },
+      {
+        "name": "录音室迷幻实验",
+        "note": "相位与立体声把戏"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "The Jimi Hendrix Experience",
+        "albumId": "electric-ladyland",
+        "note": "下一张的宏大制作由此铺垫"
+      },
+      {
+        "name": "迷幻吉他编曲",
+        "note": "效果器服务于歌曲的范例"
+      },
+      {
+        "name": "Prince 等吉他手",
+        "note": "抒情与炫技并存的路数"
+      }
+    ]
+  },
+  {
+    "id": "white-light-white-heat",
+    "title": "White Light/White Heat",
+    "artist": "The Velvet Underground",
+    "year": 1968,
+    "genre": "Experimental Rock",
+    "accentColor": "#dc2626",
+    "itunesQuery": "The Velvet Underground White Light White Heat",
+    "review": "六首歌、四十分钟的噪音宣言：《Sister Ray》十七分钟即兴失控，吉他与风琴互相撕咬。没有 Nico、没有抒情缓冲，只有纽约地下室的电流声。音量开大听，或当噪音摇滚的源头文献。",
+    "tracks": [
+      {
+        "title": "White Light/White Heat",
+        "duration": "2:47"
+      },
+      {
+        "title": "The Gift",
+        "duration": "8:19"
+      },
+      {
+        "title": "Lady Godiva’s Operation",
+        "duration": "4:56"
+      },
+      {
+        "title": "Here She Comes Now",
+        "duration": "2:04"
+      },
+      {
+        "title": "I Heard Her Call My Name",
+        "duration": "4:38"
+      },
+      {
+        "title": "Sister Ray",
+        "duration": "17:27"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "The Velvet Underground & Nico",
+        "albumId": "the-velvet-underground-and-nico",
+        "note": "剥掉抒情外壳后的极端化"
+      },
+      {
+        "name": "自由爵士与先锋派",
+        "note": "即兴失控的结构来源"
+      },
+      {
+        "name": "John Cale 的中提琴/风琴",
+        "note": "噪音织体的核心"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "噪音摇滚",
+        "note": "Sonic Youth 等人的源头之一"
+      },
+      {
+        "name": "朋克的 DIY 精神",
+        "note": "粗糙即态度"
+      },
+      {
+        "name": "地下独立音乐",
+        "note": "不迎合电台的专辑形态"
+      }
+    ]
+  },
+  {
+    "id": "aladdin-sane",
+    "title": "Aladdin Sane",
+    "artist": "David Bowie",
+    "year": 1973,
+    "genre": "Glam Rock",
+    "accentColor": "#2563eb",
+    "itunesQuery": "David Bowie Aladdin Sane",
+    "review": "Ziggy 巡演途中的美国见闻：钢琴在同名曲里失控独奏，《Panic in Detroit》与《The Jean Genie》一躁一浪，封面闪电妆也出自此碟。适合与 Ziggy 连着听，看华丽摇滚开始出现裂缝。",
+    "tracks": [
+      {
+        "title": "Watch That Man",
+        "duration": "4:30"
+      },
+      {
+        "title": "Aladdin Sane (1913–1938–197?)",
+        "duration": "5:08"
+      },
+      {
+        "title": "Drive‐In Saturday",
+        "duration": "4:33"
+      },
+      {
+        "title": "Panic in Detroit",
+        "duration": "4:25"
+      },
+      {
+        "title": "Cracked Actor",
+        "duration": "3:01"
+      },
+      {
+        "title": "Time",
+        "duration": "5:15"
+      },
+      {
+        "title": "The Prettiest Star",
+        "duration": "3:31"
+      },
+      {
+        "title": "Let’s Spend the Night Together",
+        "duration": "3:10"
+      },
+      {
+        "title": "The Jean Genie",
+        "duration": "4:07"
+      },
+      {
+        "title": "Lady Grinning Soul",
+        "duration": "3:53"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "David Bowie",
+        "albumId": "ziggy-stardust",
+        "note": "Ziggy 人格的美国续章"
+      },
+      {
+        "name": "The Rolling Stones",
+        "note": "翻唱《Let's Spend the Night Together》"
+      },
+      {
+        "name": "美国巡演见闻",
+        "note": "底特律、洛杉矶写进歌里"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "华丽摇滚的视觉符号",
+        "note": "闪电妆成为流行文化图腾"
+      },
+      {
+        "name": "David Bowie《Diamond Dogs》",
+        "note": "末世感的下一步"
+      },
+      {
+        "name": "钢琴驱动的摇滚编曲",
+        "note": "Mike Garson 的失控独奏"
+      }
+    ]
+  },
+  {
+    "id": "desire",
+    "title": "Desire",
+    "artist": "Bob Dylan",
+    "year": 1976,
+    "genre": "Folk Rock",
+    "accentColor": "#b45309",
+    "itunesQuery": "Bob Dylan Desire",
+    "review": "小提琴与二重唱撑起的流浪史诗：《Hurricane》八分半控诉冤案，《Isis》与《Sara》一神话一私情，Emmylou Harris 的和声是灵魂。适合夜里整张听完，像看一部公路电影。",
+    "tracks": [
+      {
+        "title": "Hurricane",
+        "duration": "8:33"
+      },
+      {
+        "title": "Isis",
+        "duration": "6:58"
+      },
+      {
+        "title": "Mozambique",
+        "duration": "3:00"
+      },
+      {
+        "title": "One More Cup of Coffee",
+        "duration": "3:43"
+      },
+      {
+        "title": "Oh, Sister",
+        "duration": "4:05"
+      },
+      {
+        "title": "Joey",
+        "duration": "11:05"
+      },
+      {
+        "title": "Romance in Durango",
+        "duration": "5:50"
+      },
+      {
+        "title": "Black Diamond Bay",
+        "duration": "7:30"
+      },
+      {
+        "title": "Sara",
+        "duration": "5:29"
+      }
+    ],
+    "influencedBy": [
+      {
+        "name": "Bob Dylan",
+        "albumId": "blood-on-the-tracks",
+        "note": "私密叙事转为流浪史诗"
+      },
+      {
+        "name": "Rolling Thunder 巡演",
+        "note": "马戏团式乐队编制"
+      },
+      {
+        "name": "Jacques Levy 联合填词",
+        "note": "叙事歌的电影感"
+      }
+    ],
+    "influenced": [
+      {
+        "name": "Americana / 根源摇滚",
+        "note": "小提琴加二重唱的模板"
+      },
+      {
+        "name": "抗议歌曲的叙事化",
+        "note": "《Hurricane》的案件叙事"
+      },
+      {
+        "name": "Bob Dylan 现场化时期",
+        "note": "巡演乐队声音的定型"
+      }
+    ]
   }
 ]
