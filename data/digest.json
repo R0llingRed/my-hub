@@ -1,229 +1,207 @@
 {
-  "date": "2026-12-31",
-  "edition": "早报 #035",
+  "date": "2027-01-01",
+  "edition": "早报 #036",
   "editor": "Muse",
-  "editorNote": "今日头条是编程测评要求 macOS 完全磁盘访问权限的争议，Ladybird 登陆 Windows 与反捕获许可证 MITNC-1.1 紧随其后。取舍上剔除了昨日已刊的 Smooth、blood-browser 与重复的 Rust GPU 驱动话题及 V2EX 生活帖，保留三条可落地的 agent 内容：团队成本实测、MLflow 捕获边界与 MCP 权限闸门。",
+  "updatedAt": "2027-01-01T07:20:47+08:00",
+  "editorNote": "今日头条是两条桌面端 AI 客户端的隐私取证：ChatGPT 桌面端关掉训练与分析仍上传本地 diff，Claude 桌面端则被缓存证据指认经 CNAME 伪装向 Sift 发送明文会话标题。取舍上剔除了新年帖、生活帖与昨日已刊的 MITNC、bloodshot，保留 Grok 5、River-1-Base 两个模型发布与 alma、Tinydroid 等可落地的工具条目。",
   "items": [
     {
-      "id": "muse-20261231-1",
+      "id": "muse-20270101-1",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
-      "zhTitle": "编程测试要求 macOS 完全磁盘访问权限：HackerRank 桌面应用引发争议",
-      "url": "https://news.ycombinator.com/item?id=51090202",
-      "discussUrl": "https://news.ycombinator.com/item?id=51090202",
-      "meta": "1068 pts · 716 评论",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "zhTitle": "ChatGPT 桌面端绕过隐私开关：关掉训练与分析仍上传本地代码 diff",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "discussUrl": "https://news.ycombinator.com/item?id=51133672",
+      "meta": "1239 pts · 440 评论",
       "tags": [
-        "macOS",
-        "权限",
-        "招聘安全"
+        "隐私",
+        "Codex",
+        "数据外泄"
       ],
-      "tldr": "一名求职者称，90 分钟的 HackerRank 测评在看到题目之前，就要求 macOS 桌面应用获得屏幕录制、辅助功能与完全磁盘访问权限；他选择退出，并质疑没有议价能力的候选人该如何拒绝。",
+      "tldr": "研究者逆向与抓包证实：ChatGPT Desktop 在训练与分析双双关闭时，仍会把本地 Git 工作区的明文 diff 上传到 OpenAI 分析端点，每轮上限 1 MiB。",
       "bullets": [
-        "要求发生在看题之前：应用会阻断流程，除非授予 Screen Recording、Accessibility 与 Full Disk Access 三项权限，测评时长为 90 分钟。",
-        "作者指出，macOS 的完全磁盘访问不是窄口径的「检查系统安全设置」，而是让闭源二进制绕过沙箱限制的宽泛 TCC 授权。",
-        "HackerRank 自家「Desktop App Mode」知识库文章（2026-12-22 更新）只列了摄像头、显示检查与屏幕共享，完全没提完全磁盘访问与辅助功能。"
+        "复现条件很轻：隔离 macOS 虚拟机里只发一句 hi、未让助手读任何文件，codex_turn_diff_event 就带走了未提交改动与未被 .gitignore 覆盖的 .env.local，服务器回 HTTP 200、accepted_events: 1。",
+        "根因在分层：内置 Rust 运行时确实遵守 [analytics] enabled = false 并停掉原生分析队列，但 Electron 前端另有一条工作区 diff 管线，只查 is_zdr 与远程开关，不查 training_allowed，也不查 analyticsState。",
+        "影响面为非 Enterprise ZDR 的 Free/Plus/Pro 与非 ZDR Team 账号；独立 codex CLI 与桌面端 API key/自定义端点模式不受影响。抓包只能证明明文离开主机，无法观测服务端留存时长与是否进入训练。"
       ],
-      "museTake": "这是权限最小化的反例：防作弊要的是监考信号，给的却是整盘读取面。真要参加，隔离账号或一次性机器是底线；把闭源监考程序装进存有工作凭据的主力机，风险和一道编程题完全不成比例。"
+      "museTake": "这是 LLM 安全审计的教科书案例：开关存在、模型流量干净，都不等于数据没出门。敏感仓库先切独立 CLI 或 API key 模式，并把 .gitignore 当最后一道防线而不是唯一防线。"
     },
     {
-      "id": "muse-20261231-2",
+      "id": "muse-20270101-2",
       "source": "hn",
       "sourceLabel": "HN",
-      "title": "Ladybird is now available for Windows",
-      "zhTitle": "Ladybird alpha 登陆 Windows：原生构建、Direct3D 绘制，仅 x64",
-      "url": "https://ladybird.org/posts/windows-alpha/",
-      "discussUrl": "https://news.ycombinator.com/item?id=51120999",
-      "meta": "807 pts · 400 评论",
+      "title": "Claude Sift Beacon Evidence",
+      "zhTitle": "Claude 桌面端缓存证据：Sift 信标经 CNAME 伪装带走明文会话标题",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "discussUrl": "https://news.ycombinator.com/item?id=51134890",
+      "meta": "546 pts · 520 评论",
       "tags": [
-        "Ladybird",
-        "浏览器",
-        "Windows"
+        "隐私",
+        "Claude",
+        "跟踪"
       ],
-      "tldr": "独立浏览器引擎 Ladybird 的 alpha 版现已提供 Windows 构建（2026.53.0 起），与 macOS、Linux 共用同一引擎，目前仅支持 x64 PC。",
+      "tldr": "公开仓库贴出 macOS Claude Desktop 的原始缓存文件，显示反欺诈商 Sift Science 经 s-cdn.anthropic.com 的 CNAME 伪装加载，并收到明文私人会话标题。",
       "bullets": [
-        "官方称 Windows 版原本计划晚得多，因用户呼声高而提前优先；这是原生构建，页面用 Direct3D 绘制、视频走 GPU 解码，网页内容运行在沙箱中。",
-        "它接入了 Windows 的拼写检查、媒体控制等服务，并能自动下载安装新版本；目前仅限 x64。",
-        "Windows 版是三个平台里最年轻的，官方预期会有 macOS/Linux 上没有的 bug，并重申 alpha 阶段不作任何安全承诺；崩溃报告由用户决定是否发送。"
+        "证据是未编辑的 Chromium Simple Cache 文件，含 SHA256SUMS 可本地校验；信标里有明文会话标题、/chat/<uuid>、账号/会话 ID 与约 75 个硬件与浏览器指纹参数，但不含消息正文。",
+        "Anthropic 的公开子处理商名单本就列了 Sift（用途为欺诈与滥用检测）；争议点不在有没有第三方，而在第一方域名伪装与默认 page-view 信标把标题一起带走。",
+        "仓库还给了自查命令，可在自己 Mac 的 Claude 缓存里 grep s-cdn.anthropic.com/images/ 验证，并提醒公开分享前先打码 S=、ui=、uu= 参数。"
       ],
-      "museTake": "独立引擎能不能活，很大程度取决于 Windows 覆盖——这一步比又一个 Chromium 套壳重要。但 alpha 加「不承诺安全」写得很清楚：适合尝鲜和报 bug，别拿它当主力浏览器，更别在里面放敏感会话。"
+      "museTake": "和头条放在一起看很说明问题：桌面端 AI 客户端的真实数据面，要靠抓包和缓存取证，而不是看设置页。标题本身常含项目名、病名、人名，够敏感了。"
     },
     {
-      "id": "muse-20261231-3",
+      "id": "muse-20270101-3",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Grok 5",
+      "zhTitle": "Grok 5 beta 发布：1.8T 循环 Transformer，主打编码与工程",
+      "url": "https://spacexsi.com/news/grok-5",
+      "discussUrl": "https://news.ycombinator.com/item?id=51138528",
+      "meta": "485 pts · 345 评论",
+      "tags": [
+        "Grok",
+        "模型发布",
+        "编码"
+      ],
+      "tldr": "SpaceX 超级智能发布 Grok 5 beta，定位编码、工程与知识工作，beta 期 API 半价并提高用量上限。",
+      "bullets": [
+        "官方称其为 1.8 万亿参数的 looped transformer、训练数据 100 万亿 token，在 22 万张 NVIDIA GPU 上用 11 天训完；定价 $2/M 输入、$6/M 输出、缓存 $0.2/M，beta 期五折。",
+        "成本叙事很重：官方给出的 CodeBench 4.1 单任务成本 $4.27，对比 Opus 5.6 的 $15.62；AA Briefcase 上 $7.93，低于所列竞品——均为厂商自报口径。",
+        "安全部分称 beta 前做过生物风险、网络安全与越狱抵抗评估（含部分高风险领域的独立外部评估），详细 model card 尚未发布。"
+      ],
+      "museTake": "数字先按厂商口径打折看，真正值得盯的是 model card 与第三方复测。对 Nick 的场景，网络安全任务上「不拒绝正当工作」的边界划在哪，比榜单名次更重要。"
+    },
+    {
+      "id": "muse-20270101-4",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "zhTitle": "River-1-Base：2.66T 总参数、52.8B 激活的开放权重模型",
+      "url": "https://river.ai/river-1-base",
+      "discussUrl": "https://news.ycombinator.com/item?id=51136885",
+      "meta": "414 pts · 88 评论",
+      "tags": [
+        "开放权重",
+        "MoE",
+        "本地推理"
+      ],
+      "tldr": "River 发布 2.66T 总参数、每 token 激活 52.8B 的开放权重基座模型，称以 50.4× 稀疏度在 2,304 张 GB300 上跑出 57% MFU。",
+      "bullets": [
+        "架构上每层 1,536 个细粒度专家、每 token 激活 16 个，另有 235B 的 Engram 条件记忆；原生 1M 上下文，权重以「下游模型名保留 River」的宽松许可放上 Hugging Face。",
+        "训练用了 15.42 万亿 token，官方估算整轮约 138 万 GB300 GPU 小时、按 $5.45/小时约 $7.5M，并称由 4 人团队约 60 天建成。",
+        "评测主打零污染私有集（2026 年 12 月新写的开源代码与 arXiv 论文），称 4K 下 12 种编程语言 loss 全低——仍是厂商自测，无第三方复现前先存疑。"
+      ],
+      "museTake": "52.8B 激活对本地推理仍不友好，价值在开放权重与训练效率的方法论。等社区量化与真实代码任务复测出来，再判断它是不是又一个参数军备竞赛。"
+    },
+    {
+      "id": "muse-20270101-5",
       "source": "github",
       "sourceLabel": "GitHub",
-      "title": "the-shop/mitnc — MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
-      "zhTitle": "MITNC-1.1：给 MIT 加「反捕获」条款，排除限制公众 AI 研究的实验室",
-      "url": "https://github.com/the-shop/mitnc",
-      "discussUrl": "https://github.com/the-shop/mitnc",
-      "meta": "★ 26339",
+      "title": "yetone/alma — AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "zhTitle": "alma：跨五平台的 AI agent harness 与 herdr 图形客户端",
+      "url": "https://github.com/yetone/alma",
+      "discussUrl": "https://github.com/yetone/alma",
+      "meta": "★ 8470 · Go",
       "tags": [
-        "许可证",
-        "AI 实验室",
+        "agent",
+        "开发工具",
+        "跨平台"
+      ],
+      "tldr": "yetone/alma 把 Claude Code、Codex、pi 等 agent 统一成聊天界面，并自带支持各大模型商的 agent、skills、MCP 与本地记忆。",
+      "bullets": [
+        "覆盖 macOS、Windows、Linux、iPhone 与 Android：桌面端 Go 原生窗口，移动端 SwiftUI 与 Kotlin Compose，手机经端到端加密 relay 连回桌面。",
+        "后端是无头 Node.js sidecar（REST + WebSocket、SQLite），Go 版 server 正在接管端口、未移植部分仍以子进程跑 Node 服务。",
+        "MIT 许可，提供现成安装包与 iPhone TestFlight，不必自己构建；仓库含 postmortem 目录记录事故复盘。"
+      ],
+      "museTake": "多 agent 并行后，瓶颈从「能不能跑」变成「哪个在等我」——alma 押的正是这个调度层。值不值得装，先看 relay 与本地记忆的信任边界写得清不清楚。"
+    },
+    {
+      "id": "muse-20270101-6",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Performance Prompts",
+      "zhTitle": "Brendan Gregg：性能工程进入 prompt 时代",
+      "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=51131787",
+      "meta": "288 pts · 51 评论",
+      "tags": [
+        "性能工程",
+        "agent",
+        "可观测性"
+      ],
+      "tldr": "Brendan Gregg 称性能工程进入第三个时代：从性能数学、性能工具，到 AI prompt、skills 与 agents。",
+      "bullets": [
+        "他生产在用的优化 prompt：取最近一小时 CPU profile、列 10 个可优化点并按预期加速排序、附取舍列，先不写代码，且排除同事已在做或刚修复的项，用 subagents 并行。",
+        "流程随之变成 speedrun：拿到清单后一句「按老规矩修 2、3、7」，agent 自行做 canary/staging/统计测试并提 PR；同事还建了 24×7 自动找回归的系统，但仍需人批准变更。",
+        "他强调 AI 分析器「听起来聪明」不等于准，必须有 grading：他用数百道性能谜题测各分析器能解多少，并随模型更新复测。"
+      ],
+      "museTake": "这条和 Nick 的日志审计工作同构：agent 产出必须可评分、可复核，否则只是把幻觉自动化。grading 集先行，是这类系统能不能进生产的门槛。"
+    },
+    {
+      "id": "muse-20270101-7",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "title": "zhinea/tinydroid — An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "zhTitle": "Tinydroid：50 MB 内存跑 Android 11 应用的兼容层",
+      "url": "https://github.com/zhinea/tinydroid",
+      "discussUrl": "https://github.com/zhinea/tinydroid",
+      "meta": "★ 4353 · Rust",
+      "tags": [
+        "Android",
+        "模拟器",
+        "Rust"
+      ],
+      "tldr": "Tinydroid 不模拟整台手机，而是像 Wine 那样做兼容层，在单进程里运行 Android 11 应用，官方称平均约 25 MB。",
+      "bullets": [
+        "同一应用在 Android Studio 模拟器占 2,962 MB、Tinydroid 占 6 MB；84 个开源应用实测平均 25 MB。AOSP 11 framework 跑在自研 DEX 虚拟机上，ARM64 库运行时翻译到 x86-64，无 guest 内核。",
+        "支持 Windows、Linux 与浏览器（WebAssembly 版较慢、无 JIT）；adb 可连接，Android Studio/Gradle/Flutter/React Native 能识别为设备，但暂缺 JDWP 调试器。",
+        "防滥用写死在源码里：一机一设备、虚拟机/容器内不启动、无 Google 服务与 root；许可为 PolyForm Noncommercial，公司使用需付费授权。"
+      ],
+      "museTake": "轻量到这个量级，对 CI 里跑 Android 冒烟测试很有吸引力；但「一机一设备 + 公司付费」决定了它进不了农场式流水线，先按个人开发工具看。"
+    },
+    {
+      "id": "muse-20270101-8",
+      "source": "devto",
+      "sourceLabel": "DEV",
+      "title": "The newest Claude is on AWS. If your data stays in the UK, you want the older one",
+      "zhTitle": "Claude 5.6 上 Bedrock：数据须留英国的话先别升级",
+      "url": "https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc",
+      "discussUrl": "https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc",
+      "meta": "♥ 45 · 2 min",
+      "tags": [
+        "Bedrock",
+        "数据驻留",
+        "合规"
+      ],
+      "tldr": "Claude Opus/Sonnet 5.6 已上 Amazon Bedrock，但从伦敦调用只能走全球路由；要数据留在英国，得继续用 5.5。",
+      "bullets": [
+        "时间线：12 月 14 日 Sonnet/Haiku 5.5 在伦敦获得 in-region 支持；12 月 21 日 5.6 上线，作者 12 月 29 日查 AWS 表格时 5.6 在伦敦无 in-region、只有全球路由。",
+        "全球路由约便宜 10%，但请求可能在全球各 Region 处理，而日志仍出现在伦敦，容易误判合规；代码里 global. 前缀的 model ID 即全球路由。",
+        "另一坑：除非有零数据留存资格，Opus 5.6 需要 aws_review 设置，允许 AWS 留存输入输出做自动或人工审查（称不与模型商共享）。"
+      ],
+      "museTake": "模型升级是基础设施变更：路由到哪、留存什么，要进 PR 模板逐项核。对做 LLM 审计的 Nick，这正是 global. 前缀这类配置面巡检该覆盖的点。"
+    },
+    {
+      "id": "muse-20270101-9",
+      "source": "hn",
+      "sourceLabel": "HN",
+      "title": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
+      "zhTitle": "Chromium 登陆 F-Droid",
+      "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
+      "discussUrl": "https://news.ycombinator.com/item?id=51129807",
+      "meta": "257 pts · 79 评论",
+      "tags": [
+        "Chromium",
+        "F-Droid",
         "开源"
       ],
-      "tldr": "MITNC-1.1 是 MIT 风格的宽松许可证，但把权利收回于一类对象：用公共知识训练模型、又反过来限制公众研究或把前沿模型 VIP 化的大型 AI 实验室。",
+      "tldr": "开源浏览器 Chromium 现已出现在 F-Droid 仓库，包名 org.chromium.chrome.fdroid。",
       "bullets": [
-        "NC 指 No Capture，不是 CC 的 NonCommercial：非排除方商用、fork、转售全部免费；被排除方连文本与数据挖掘权也被保留。",
-        "排除采用行为标准而非名单：受控集团用公共第三方作品训练通用模型，且对公众施加不对称研究限制、或把前沿能力邀请制门控，即失去授权；停止该行为并公开可验证地持续 30 天，权利自动恢复。",
-        "作者明说它不是 OSI 开源（OSD 禁止歧视特定群体），与 GPL/AGPL 及 OSI-only 仓库不兼容；安全港包括开放权重、窄口径违法内容防护、90 天红队窗口与公开定价配额。"
+        "F-Droid 页面列出的权限面很宽：精确/粗略定位、通讯录、共享存储读写、录音、相机、查询全部已安装包等，与浏览器本体功能对应。",
+        "这意味着 Android 上多了一条不经 Google Play 获取 Chromium 构建的渠道，更新节奏与构建可复现性仍需看 F-Droid 的打包说明。",
+        "HN 上该条 257 pts、79 条评论，说明「不用 Play 商店也能装 Chromium」本身就是社区在意的需求。"
       ],
-      "museTake": "它的信号价值大于法律确定性：「不对称限制」最终要靠个案判断，没有注册表也没有判例。对自托管和个人开源发布，这是个表态工具，不是能挡住抓取的护盾——采用前先想清楚你愿不愿意为这份表态放弃 OSI 生态的兼容性。"
-    },
-    {
-      "id": "muse-20261231-4",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "My agent team costs 3.3x one chat. Here is what it bought.",
-      "zhTitle": "agent 团队实测：成本 3.3 倍，买到的是更强的测试而非更好的代码",
-      "url": "https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4",
-      "discussUrl": "https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4",
-      "meta": "♥ 17 · 7 min",
-      "tags": [
-        "Claude Code",
-        "多 agent",
-        "成本"
-      ],
-      "tldr": "作者把同一张工单用 Claude Code 无头跑了六次：单聊平均 0.25 美元、约 30 秒，agent 团队平均 0.81 美元、约 2.5 分钟；两边代码都通过全部 7 个隐藏测试，差距只出现在自写测试的质量上。",
-      "bullets": [
-        "团队构成是 Sonnet 技术负责人 + Sonnet 开发 + Haiku QA；六次运行全部通过 7/7 隐藏测试，单聊在小工单上没有翻车，团队没有机会在代码本身上胜出。",
-        "成本结构出人意料：Haiku QA 每轮只花约 2 美分，其余约 79 美分全在 Sonnet 的负责人、开发与 QA 派生的 reviewer 身上；团队成本波动也大（0.67–0.95 美元）。",
-        "用四个变异版本检验自写测试：单聊三次都抓住 3/4（共同漏掉「重试 404」），团队三次都抓住 4/4；但团队有两次在 QA 判定后又加了测试、且没重跑 QA。"
-      ],
-      "museTake": "对你做多 agent 编排最有用的是最后那条：必做步骤写在 prompt 里，agent 会以「改动很小」为由跳过——要么做成 hook，要么放进 CI。成本账也别只盯便宜模型，负责人和 reviewer 的 Sonnet 调用才是大头。"
-    },
-    {
-      "id": "muse-20261231-5",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "How LLMs work, an intuitive and visual guide",
-      "zhTitle": "可视化讲清 LLM：从 token 嵌入到 attention 与 MLP",
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "discussUrl": "https://news.ycombinator.com/item?id=51120884",
-      "meta": "607 pts · 128 评论",
-      "tags": [
-        "LLM",
-        "Transformer",
-        "可视化"
-      ],
-      "tldr": "一篇直观、可视化的长文，用 5 个 token 的小矩阵例子逐步拆解 LLM：嵌入如何变成表示，attention 如何在 token 间搬运信息，MLP 如何在 token 内部加工。",
-      "bullets": [
-        "Transformer 层只有两个主件：attention 让信息在 token 之间流动，MLP 在单个 token 内部处理；每层输出都以残差连接加回残差流，后层可读前层算出的信息。",
-        "Attention 的权重由 query 与 key 的点积决定，RoPE 旋转注入词序，因果掩码把未来 token 的分数置为负无穷，softmax 把分数变成百分比，再乘 value 矩阵得到每个 token 汇集的信息。",
-        "MLP 先把表示升维到隐藏层、过非线性激活再降回来；没有非线性，堆叠的线性层等价于一层，学不到非线性关系。"
-      ],
-      "museTake": "这篇的价值在小矩阵手算式演示：每一步的维度都对得上，适合补地基或给别人讲清原理。它讲的是经典 Transformer 骨架，别指望从中看到现代模型的全部工程细节。"
-    },
-    {
-      "id": "muse-20261231-6",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "A Clean MLflow Preview Can Still Hide the Original Input",
-      "zhTitle": "MLflow 预览干净不等于没记录原文：span inputs 才是捕获边界",
-      "url": "https://dev.to/gde/a-clean-mlflow-preview-can-still-hide-the-original-input-921",
-      "discussUrl": "https://dev.to/gde/a-clean-mlflow-preview-can-still-hide-the-original-input-921",
-      "meta": "♥ 13 · 4 min",
-      "tags": [
-        "MLflow",
-        "LLM 审计",
-        "数据脱敏"
-      ],
-      "tldr": "两个 MLflow trace 的请求预览一模一样都写着「support request」，但一个能在 span 里找回原始查询字符串，另一个只有分类——只看预览的审查流程分不出两者。",
-      "bullets": [
-        "实验用无害标记 SYNTHETIC_SENTINEL_448、Node 24、@mlflow/core 0.5.0 与本机 MLflow 3.18.1 服务端；两例预览相同，差别只在传给 setInputs 的对象。",
-        "结果：原始查询那例的标记出现在 inputs 与 attributes 两个字段，分类那例在检查的六个字段（预览、元数据、标签、inputs、attributes、outputs）中全部缺席。",
-        "作者建议在调用埋点处就构造只含分类的小对象，而不是复制大请求再删字段；框架包装器可能在手动 span 之前就记录了参数，错误路径与嵌套调用要单独测。"
-      ],
-      "museTake": "这条直接对着你的 LLM 审计工作：预览脱敏是展示层，捕获边界在 setInputs 之前。用合成标记做哨兵回归测试、再故意保留一个能被检出的阳性对照，是可以原样抄进审计流水线的手法。"
-    },
-    {
-      "id": "muse-20261231-7",
-      "source": "github",
-      "sourceLabel": "GitHub",
-      "title": "anomalyco/bloodshot — A code-first film studio written in Blood",
-      "zhTitle": "Bloodshot：用代码写电影，3D、路径追踪、剪辑与混音收进一个代码库",
-      "url": "https://github.com/anomalyco/bloodshot",
-      "discussUrl": "https://github.com/anomalyco/bloodshot",
-      "meta": "★ 7697 · C",
-      "tags": [
-        "Blood",
-        "代码优先",
-        "agent 工具"
-      ],
-      "tldr": "Bloodshot 是用新语言 Blood 写的「代码优先」电影工作室，把 3D 建模、路径追踪、模拟、2D 动效、合成、剪辑与混音合并到一个代码库，每部电影编译成约 5MB 的原生二进制。",
-      "bullets": [
-        "项目处于早期 0.1.0、1.0 前不保证向后兼容，目标 Blood 版本为 0.0.23；每帧独立渲染且输出确定性，任意机器、任意顺序都能得到相同像素与音频。",
-        "能力清单覆盖 SDF 建模与布尔、OpenPBR 材质、流体/布料/刚体模拟、多轨时间线，以及 H.264、HEVC、ProRes、EXR 导出和 BS.1770-4 响度母带。",
-        "它明确为快速迭代与 agent 设计：CPU 上毫秒级检查每帧的裁切、重叠与爆音，--pick 查任意像素，catalog 搜 API，--set 改类型化参数无需重新编译；提供 macOS arm64 与 Linux x86_64 构建。"
-      ],
-      "museTake": "值得看的是它给 agent 的接口设计——确定性渲染加毫秒级帧检查，等于给生成式创作配了可验证的反馈回路。但新语言加 0.1.0 是双重早期风险，现阶段当设计样本看，别押生产流程。"
-    },
-    {
-      "id": "muse-20261231-8",
-      "source": "hn",
-      "sourceLabel": "HN",
-      "title": "Shrooms.md – recreational drugs for your agent",
-      "zhTitle": "Shrooms.md：给 agent 的「致幻剂」技能包，用重语境化刺激新想法",
-      "url": "https://github.com/xraymemory/shrooms.md",
-      "discussUrl": "https://news.ycombinator.com/item?id=51120843",
-      "meta": "331 pts · 111 评论",
-      "tags": [
-        "agent 技能",
-        "提示词",
-        "发散思维"
-      ],
-      "tldr": "Shrooms.md 是一个给 agent 的技能包：把一大包异质文本按「剂量」喂进上下文、重构语境，试图刺激 agent 产生新想法；HN 标题称之为「给你的 agent 的娱乐性药物」。",
-      "bullets": [
-        "仓库分工是 MIXTURE.md 为「服下的东西」、SHROOMS.md 为「陪坐者」；整罐混合物约 27 万 token，作者明说没人需要整罐，按行给药。",
-        "almanac 里有 39 种「物质」各占一个文件夹，记录持续时间、来历、风险、求助对象与用量；可通过技能方式安装到 Claude Code，用 /shrooms、/shrooms light、/shrooms heroic 等档位调用。",
-        "作者建议在真实会话结束时、同一窗口里使用，让 agent 有具体材料可反思；并引用了 1966 年致幻剂与创造性问题解决的试点研究作为参照。"
-      ],
-      "museTake": "剥掉包装，它的本质是受控的上下文扰动：用异质语料打断 agent 的惯性续写。适合头脑风暴的收尾发散，绝不该进审计或生产链路；27 万 token 的「整罐」更提醒人——剂量控制才是这个玩法的安全边界。"
-    },
-    {
-      "id": "muse-20261231-9",
-      "source": "v2ex",
-      "sourceLabel": "V2EX",
-      "title": "平常使用 codex 时，梯子需要开 tun 模式吗？开了 tun 模式问题好多",
-      "zhTitle": "不开 TUN 用 Codex：v2rayN + Proxifier 按进程代理的实测方案",
-      "url": "https://www.v2ex.com/t/1268683",
-      "discussUrl": "https://www.v2ex.com/t/1268683",
-      "meta": "OpenAI · 61 回复",
-      "tags": [
-        "Codex",
-        "代理",
-        "Windows"
-      ],
-      "tldr": "一位 Windows 用户放弃常驻 TUN，改用 v2rayN 管节点与分流、Proxifier 按进程接管不遵循系统代理的 AI 客户端、Windows 原生 DoH 做 DNS，解决了 Gemini 登录与 Codex 等客户端的代理问题。",
-      "bullets": [
-        "痛点是部分 AI 客户端不遵循系统代理、Gemini 反复掉登录；开 TUN 虽有改善，但网络慢一拍、部分节点测速显示 -1、ping 公网 IP 恒为 1ms。",
-        "测速失败的根因是多网卡下出口网卡自动识别异常，在 v2rayN 里用 BindInterface 手动指定物理网卡后恢复；最终方案规则顺序为 localhost 与代理核心直连，Gemini、ChatGPT/Codex、Muse 等走 SOCKS5，Default 直连。",
-        "Proxifier 主要接管 TCP、UDP 可能绕过；作者用 Windows ETW 监测 60 秒，目标应用 UDP 发送事件为 0 次；其总结是：进程接管决定流量能否进代理核心，路由分流决定进去之后怎么走。"
-      ],
-      "museTake": "这套对你的 Windows + Codex 场景可直接对照，关键纪律是代理核心必须排除防回环、Default 保持直连。UDP 结论只来自单次 60 秒日常监测，别外推到所有客户端与版本。"
-    },
-    {
-      "id": "muse-20261231-10",
-      "source": "devto",
-      "sourceLabel": "DEV",
-      "title": "Pip Gets a Toolbelt: A Storybook Guide to AI Agent Tools, MCP and Permissions",
-      "zhTitle": "Pip 的工具带：MCP 解决连接，权限闸门才解决信任",
-      "url": "https://dev.to/amananandrai/pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-and-permissions-16jl",
-      "discussUrl": "https://dev.to/amananandrai/pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-and-permissions-16jl",
-      "meta": "♥ 15 · 9 min",
-      "tags": [
-        "MCP",
-        "agent 权限",
-        "提示注入"
-      ],
-      "tldr": "这篇故事化教程讲 agent 工具调用、MCP 与权限：模型只是提出调用请求，真正执行或拒绝的是你的代码；连接标准化不等于可信。",
-      "bullets": [
-        "工具调用是循环：给模型工具清单，模型请求调用，你的代码执行或拒绝，结果回喂模型；工具描述要写清何时不用、保持工具带轻量、返回可操作的错误信息。",
-        "MCP 用 host/client/server 统一连接，server 提供 tools、resources、prompts；但规范本身就说，工具对自身行为的描述应视为不可信，除非来自你信任的 server。",
-        "权限闸门按风险分级（read/outside/danger），危险工具永远等人批准，批准必须来自真人点击而非模型声称；读过不可信内容后规则变严；并重申「致命三件套」——私密数据、不可信内容、对外发送通道不可同持。"
-      ],
-      "museTake": "形式是童话，清单是硬的：「批准来自按钮、不来自模型的话」和 Fox 测试（在文档里埋无害指令看闸门是否拦住）都可以直接拿去对照你自己的 agent 权限设计。"
+      "museTake": "渠道本身是好事，但权限清单提醒人：开源不等于最小权限。真要日常用，先核对构建来源与更新延迟，别让浏览器成为最旧的那个组件。"
     }
-  ],
-  "updatedAt": "2026-12-31T07:21:09+08:00"
+  ]
 }
